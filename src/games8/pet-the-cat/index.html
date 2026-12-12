@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pet the Cat</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="../index.html">← Games 8</a>
+      <h1>Pet the Cat</h1>
+    </header>
+    <main>
+      <section class="pet" aria-label="Pet the cat">
+        <div class="balance">
+          <div id="fur">0 fur</div>
+          <p id="rates"></p>
+        </div>
+        <div id="portal" aria-hidden="true"></div>
+        <button id="bed" aria-label="Pet the sleeping tabby">
+          <canvas width="920" height="560">A sleeping tabby curled up on a pillow.</canvas>
+        </button>
+        <p>Tap or stroke the tabby to earn fur.</p>
+        <div id="kittens" aria-hidden="true"></div>
+        <p id="crowd" role="status"></p>
+      </section>
+      <section class="shop" aria-labelledby="shop">
+        <h2 id="shop">Fur Shop</h2>
+        <div class="mode" role="group" aria-label="Shop mode">
+          <label><input type="radio" name="mode" checked />Buy</label>
+          <label><input type="radio" name="mode" id="refund" />Refund 100%</label>
+        </div>
+        <h3>Upgrades</h3>
+        <button id="buy" disabled>
+          <span class="icon" aria-hidden="true">🥖</span>
+          <span>Breadstick<small>10 fur per click</small><strong id="price"></strong></span>
+        </button>
+        <button id="toothbrush" disabled>
+          <span class="icon" aria-hidden="true">🪥</span>
+          <span>Wet Toothbrush<small>100 fur per click</small><strong id="brush-price"></strong></span>
+        </button>
+        <div class="helper-bar">
+          <h3>Helpers</h3>
+          <select id="batch" aria-label="Helpers per purchase"></select>
+        </div>
+        <button id="hire" disabled>
+          <span class="icon" aria-hidden="true">👵</span>
+          <span>Cat Lady<small id="lady-rate">1 fur per second each</small><strong id="cost"></strong></span>
+          <span id="quantity"></span>
+        </button>
+        <div id="cosmos"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

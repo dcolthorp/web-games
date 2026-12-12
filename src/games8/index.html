@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games 8</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="games8-hub">
+    <main class="menu-shell">
+      <section class="hero-panel">
+        <p class="eyebrow">Oscar's after-hours arcade</p>
+        <div class="title-row">
+          <h1>Games 8</h1>
+          <a class="hub-toggle" href="../index.html" aria-label="Back to Oscar's Games">
+            <svg viewBox="0 0 32 24" aria-hidden="true">
+              <path d="M3 5 L16 18 L29 5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <p class="subtitle" id="fortune" aria-live="polite">Ask the 8 ball if you can trust the floor.</p>
+        <button id="oracle" aria-label="Ask the 8 ball"><span>8</span></button>
+        <div class="hero-stripes"></div>
+      </section>
+      <section class="menu-container" aria-labelledby="games-heading">
+        <div class="section-header"><h2 id="games-heading">Choose your disaster</h2></div>
+        <ul class="game-list" id="game-list">
+          <li>
+            <a class="game-card" data-game-id="pet-the-cat" href="./pet-the-cat/index.html" aria-label="Pet the Cat">
+              <span class="game-card-top"><span class="game-tag">Cozy</span><span class="game-arrow">→</span></span>
+              <span class="game-title">Pet the Cat</span>
+              <span class="game-blurb">Collect fur to hire Cat Ladies or save up for a breadstick.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="menu-container" aria-labelledby="game-list-heading">
+        <div class="section-header">
+          <h2 id="game-list-heading">Pocket Panic</h2>
+          <p id="score" aria-live="polite"></p>
+        </div>
+        <p id="help">Tap where you want the 8 ball to go. Sink it in the gold pocket in as few shots as possible.</p>
+        <canvas width="960" height="360" tabindex="0" aria-label="Pocket Panic pool table" aria-describedby="help keys"></canvas>
+        <div class="controls">
+          <p id="keys">Aim with ← → and shoot with Space.</p>
+          <button id="restart">Restart</button>
+        </div>
+      </section>
+      <button class="trap-floor" type="button" aria-pressed="false">Do not tilt the floor</button>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

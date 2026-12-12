@@ -9,6 +9,10 @@
 // whose turn it is.
 
 import { lessonSteps, roboDraw, ROBO_MS, ROBO_THEMES, type LessonStep } from "./robo";
+import { unlockEndOfTheWorld } from "../../shared/endOfTheWorld";
+
+// With yay! on, Drawing Switch also unlocks End of the World (Games 7).
+unlockEndOfTheWorld();
 
 const TURN_MS = 60_000;
 const HELLO_MS = 2000;

@@ -12,6 +12,8 @@ export default defineConfig({
           return html.replace(
             "</body>",
             [
+              // Settings first, so its sound volume is in place before any game makes a noise.
+              '  <script type="module" src="/shared/settings.ts"></script>',
               '  <script type="module" src="/shared/domGallery.ts"></script>',
               // The way into the lost games: type the word on any page.
               '  <script type="module" src="/shared/lostDoor.ts"></script>',
@@ -179,9 +181,12 @@ export default defineConfig({
         games5: resolve(__dirname, "src/games5/index.html"),
         games6: resolve(__dirname, "src/games6/index.html"),
         games7: resolve(__dirname, "src/games7/index.html"),
+        petTheCat: resolve(__dirname, "src/games8/pet-the-cat/index.html"),
+        games8: resolve(__dirname, "src/games8/index.html"),
         makeElements: resolve(__dirname, "src/games7/make-elements/index.html"),
         destroyTheGame: resolve(__dirname, "src/games7/destroy-the-game/index.html"),
         makeFractals: resolve(__dirname, "src/games7/make-fractals/index.html"),
+        endOfTheWorld: resolve(__dirname, "src/games7/end-of-the-world/index.html"),
         factQuest: resolve(__dirname, "src/games6/fact-quest/index.html"),
         gameFactory: resolve(__dirname, "src/games6/game-factory/index.html"),
         makeYourOwnMaze: resolve(__dirname, "src/games6/make-your-own-maze/index.html"),

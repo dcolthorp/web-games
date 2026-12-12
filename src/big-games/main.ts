@@ -8,7 +8,7 @@ installForceRefreshHotkey();
 // Every game from every hub in one big list. Secret games only show up once
 // you've found them, and the lost ones only once you've been lost.
 
-type Hub = "Games 1" | "Games 2" | "Games 3" | "Games 4" | "Games 5" | "Penelope's Games" | "BIG games" | "Lost";
+type Hub = "Games 1" | "Games 2" | "Games 3" | "Games 4" | "Games 5" | "Games 6" | "Games 7" | "Games 8" | "Penelope's Games" | "BIG games" | "Lost";
 
 interface BigGame {
   id: string;
@@ -66,6 +66,18 @@ const GAMES: BigGame[] = [
   { id: "draw-switch", name: "Drawing Switch", path: "../games/draw-switch/index.html", hubs: ["Penelope's Games"], blurb: "Draw with a friend on another computer. One minute each, then switch!" },
   { id: "things-i-love", name: "Things I Love", path: "../games/things-i-love/index.html", hubs: ["Penelope's Games"], blurb: "Boxes all over the room. Open one and write something you love inside." },
 
+  { id: "fact-quest", name: "Fact Quest", path: "../games6/fact-quest/index.html", hubs: ["Games 6"], blurb: "Rebuilt from Dad's, with a remainder box for division." },
+  { id: "game-factory", name: "Game Factory", path: "../games6/game-factory/index.html", hubs: ["Games 6"], blurb: "Paint sprites, give them rules, and make any game you want." },
+  { id: "make-your-own-maze", name: "Make Your Own Maze", path: "../games6/make-your-own-maze/index.html", hubs: ["Games 6"], blurb: "Balls bounce through your maze and every block they hit pays you. Merge blocks to level them up." },
+  { id: "dads-fact-quest", name: "Dad's Fact Quest", path: "https://oscar-fact-quest.fizzycat4.chatgpt.site", hubs: ["Games 6"], blurb: "Times tables and division, facts 1 to 12. Made by Dad." },
+  { id: "make-elements", name: "Make Elements", path: "../games7/make-elements/index.html", hubs: ["Games 7"], blurb: "Spawners, conveyor belts and combiners. Mix elements into new ones and fill the Elemepiedia." },
+  { id: "destroy-the-game", name: "Destroy the Game", path: "../games7/destroy-the-game/index.html", hubs: ["Games 7"], blurb: "Hit D to dash. Fly over spikes and smash through cracked walls." },
+  { id: "make-fractals", name: "Make Fractals", path: "../games7/make-fractals/index.html", hubs: ["Games 7"], blurb: "Menger sponges, dragon curves, H-trees and more. Crank up the level, or make your own." },
+  { id: "end-of-the-world", name: "End of the World", path: "../games7/end-of-the-world/index.html", hubs: ["Games 7"], blurb: "A giant meteor hits in one hour. Dig a bunker big enough for everybody in the world.", secret: () => flag("end-of-the-world-unlocked") },
+
+  { id: "pet-the-cat", name: "Pet the Cat", path: "../games8/pet-the-cat/index.html", hubs: ["Games 8"], blurb: "Collect fur to hire Cat Ladies or save up for a breadstick." },
+  { id: "pocket-panic", name: "Pocket Panic", path: "../games8/index.html", hubs: ["Games 8"], blurb: "Bounce past the bumpers and sink the 8 ball in the gold pocket. Can you clear all eight tables?" },
+
   { id: "gem-smasher", name: "Gem Smasher", path: "./gem-smasher/index.html", hubs: ["BIG games"], blurb: "Smash the gems in the dark before they fade away!", secret: () => false },
 
   { id: "holdens-game", name: "Holden's Game", path: "../games3/holdens-game/index.html", hubs: ["Lost"], blurb: "Holden's own game, with a shop and eleven worlds." },
@@ -102,6 +114,9 @@ function filterChoices(): { value: Filter; label: string }[] {
     { value: "Games 3", label: "Games 3" },
     { value: "Games 4", label: "Games 4" },
     { value: "Games 5", label: "Games 5" },
+    { value: "Games 6", label: "Games 6" },
+    { value: "Games 7", label: "Games 7" },
+    { value: "Games 8", label: "Games 8" },
     { value: "Penelope's Games", label: "Penelope's Games" },
     { value: "secret", label: "Secret games" },
   ];

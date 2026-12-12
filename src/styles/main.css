@@ -273,7 +273,7 @@ h1.is-glitching::after {
 }
 
 .hub-dropdown.is-open {
-  max-height: 520px;
+  max-height: var(--menu-height, none);
   opacity: 1;
 }
 

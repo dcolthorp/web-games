@@ -1,0 +1,83 @@
+.games8-hub {
+  --ink: #fff8dc;
+  --muted: #bbead9;
+  --danger: #6dfdd3;
+  --danger-dark: #007865;
+  --warn: #ffce55;
+  --panel: #092326;
+  --panel-2: #103738;
+  background: radial-gradient(ellipse at 30% 0, #14695a, #06252b 60%, #051218);
+}
+.hero-panel {
+  background: radial-gradient(ellipse at 75% 55%, #096353, transparent 45%),
+    repeating-linear-gradient(125deg, #ffffff04 0 3px, transparent 3px 12px), #082e30;
+}
+.hero-stripes, .trap-floor {
+  background: repeating-linear-gradient(-45deg, var(--warn) 0 22px, #101920 22px 44px);
+}
+#oracle {
+  position: absolute;
+  width: 162px;
+  aspect-ratio: 1;
+  right: 24%;
+  top: 12%;
+  border: 4px solid #060610;
+  background: radial-gradient(circle at 32% 22%, #73748c, #181626 33%, #04030e 68%, #235658);
+  border-radius: 50%;
+  box-shadow: 13px 15px 0 #00151966, -9px 0 0 #77ffcf, -20px 0 0 #0c8a72;
+  cursor: pointer;
+  transform: rotate(18deg);
+}
+#oracle span {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font: 900 64px/1 Arial, sans-serif;
+  color: #0c1020;
+  background: var(--ink);
+}
+#score { color: var(--warn); font-size: 1.35rem; letter-spacing: .04em; }
+#help, .controls { color: var(--muted); font: 600 1rem/1.4 "Trebuchet MS", sans-serif; }
+canvas {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  border: 9px solid #482738;
+  border-radius: 20px;
+  outline: 3px solid #0c1017;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+canvas:focus-visible { outline-color: var(--warn); }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#restart {
+  font: 1.15rem Impact, sans-serif;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  background: var(--danger);
+  border: 3px solid #091014;
+  cursor: pointer;
+  color: #081e24;
+}
+.trap-floor { color: white; text-shadow: 2px 3px 0 black, 0 0 7px black; }
+@media (max-width: 950px) {
+  #oracle { width: 96px; right: 12%; top: auto; bottom: 39px; }
+  #oracle span { font-size: 38px; }
+  #fortune { max-width: 65%; }
+}
+@media (max-width: 650px) {
+  .hero-panel { padding-top: 98px; }
+  #oracle { width: 64px; right: 25px; bottom: 38px; }
+  #oracle span { font-size: 26px; }
+  h1 { font-size: 12vw; }
+  .section-header { flex-wrap: wrap; }
+  canvas { border-width: 4px; }
+}
+
+.games8-hub .game-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.games8-hub .menu-container + .menu-container { margin-top: 22px; }
+.games8-hub .game-card { background: linear-gradient(140deg, #136050, #092329); }
+.games8-hub .game-tag { color: #081e24; }

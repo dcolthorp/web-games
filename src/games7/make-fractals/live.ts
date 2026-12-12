@@ -17,11 +17,12 @@ export interface LiveSpec {
   shape(node: LiveNode): LiveShape | LiveShape[];
 }
 
-// `ink` lines are drawn in plain ink instead of a palette colour, and
-// `outline` fills get a thin dark border.
+// Squares and arcs are clipped in screen space for deep spiral zooms.
 export type LiveShape =
   | { kind: "line"; pts: number[]; lw: number; ink?: boolean }
-  | { kind: "fill"; pts: number[]; outline?: boolean };
+  | { kind: "fill"; pts: number[] }
+  | { kind: "square"; x: number; y: number; side: number }
+  | { kind: "arc"; arc: [number, number, number, number, number] };
 
 const tri = (t: number): number => 1 - Math.abs((((t % 2) + 2) % 2) - 1);
 
@@ -45,6 +46,7 @@ export function drawLive(
   const fills = new Map<number, Path2D>();
   const lines = new Map<string, { path: Path2D; b: number; lw: number }>();
   const outlines = new Path2D();
+  const spiral = new Path2D();
   let hasOutlines = false;
   const budget = 140000;
   let drawn = 0;
@@ -66,18 +68,31 @@ export function drawLive(
       const b = Math.round(c * buckets);
       const made = spec.shape(node);
       for (const s of Array.isArray(made) ? made : [made]) {
-        const p = s.pts;
-        if (s.kind === "fill") {
+        if (s.kind === "arc") {
+          const [cx, cy, radius, from, to] = s.arc;
+          addVisibleArc(spiral, toX(cx), toY(cy), radius * scale, from, to, W, H, lineWidth);
+        } else if (s.kind === "square" || s.kind === "fill") {
           let path = fills.get(b);
           if (!path) fills.set(b, (path = new Path2D()));
-          const targets = s.outline ? [path, outlines] : [path];
-          if (s.outline) hasOutlines = true;
-          for (const t of targets) {
-            t.moveTo(toX(p[0] ?? 0), toY(p[1] ?? 0));
-            for (let i = 2; i < p.length; i += 2) t.lineTo(toX(p[i] ?? 0), toY(p[i + 1] ?? 0));
-            t.closePath();
+          if (s.kind === "square") {
+            // Keep huge offscreen corners out of Canvas, including the stroke.
+            const pad = lineWidth * 2;
+            const x = Math.max(-pad, toX(s.x));
+            const y = Math.max(-pad, toY(s.y));
+            const w = Math.min(W + pad, toX(s.x + s.side)) - x;
+            const h = Math.min(H + pad, toY(s.y + s.side)) - y;
+            if (w <= 0 || h <= 0) continue;
+            path.rect(x, y, w, h);
+            outlines.rect(x, y, w, h);
+            hasOutlines = true;
+          } else {
+            const p = s.pts;
+            path.moveTo(toX(p[0] ?? 0), toY(p[1] ?? 0));
+            for (let i = 2; i < p.length; i += 2) path.lineTo(toX(p[i] ?? 0), toY(p[i + 1] ?? 0));
+            path.closePath();
           }
         } else {
+          const p = s.pts;
           const lb = s.ink ? -1 : b;
           const key = `${lb}:${s.lw}`;
           let group = lines.get(key);
@@ -111,6 +126,11 @@ export function drawLive(
     ctx.strokeStyle = group.b < 0 ? ink : (colors[group.b] ?? "#fff");
     ctx.lineWidth = lineWidth * group.lw;
     ctx.stroke(group.path);
+  }
+  if (hasOutlines) {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = lineWidth * 1.3;
+    ctx.stroke(spiral);
   }
 }
 
@@ -292,29 +312,61 @@ export function cantorLive(): LiveSpec {
   };
 }
 
+// Bound the visible angles by a circle around the viewport. Sampling only
+// that interval keeps even trillion-fold zooms accurate and inexpensive.
+function addVisibleArc(
+  path: Path2D, cx: number, cy: number, r: number, from: number, to: number,
+  width: number, height: number, stroke: number
+): void {
+  const dx = width / 2 - cx;
+  const dy = height / 2 - cy;
+  const distance = Math.hypot(dx, dy);
+  const reach = Math.hypot(width, height) / 2 + stroke * 2;
+  if (Math.abs(distance - r) > reach) return;
+  if (distance > reach) {
+    const angle = Math.atan2(dy, dx);
+    const turn = 2 * Math.PI;
+    const center = angle + turn * Math.round(((from + to) / 2 - angle) / turn);
+    const half = Math.asin(reach / distance);
+    from = Math.max(from, center - half);
+    to = Math.min(to, center + half);
+    if (from >= to) return;
+  }
+  // A chord of length sqrt(r) deviates from the circle by about 1/8 pixel.
+  const steps = Math.max(1, Math.ceil((to - from) * Math.sqrt(r)));
+  path.moveTo(cx + r * Math.cos(from), cy + r * Math.sin(from));
+  for (let i = 1; i <= steps; i++) {
+    const angle = from + (to - from) * i / steps;
+    path.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+  }
+}
+
 // Golden Rectangles: cut a square off, and what's left is another golden
 // rectangle, turned a quarter. Each step is one square plus a quarter of the
 // spiral.
 export function goldenLive(): LiveSpec {
+  const phi = (1 + Math.sqrt(5)) / 2;
   const cut = (n: LiveNode): { sq: number[]; arc: [number, number, number, number, number]; rest: LiveNode } => {
     const x = n["x"] ?? 0;
     const y = n["y"] ?? 0;
     const w = n["w"] ?? 0;
     const h = n["h"] ?? 0;
     const d = n.d + 1;
+    // Subtracting nearly equal sides amplifies rounding errors at every cut.
+    const short = phi ** -d;
     switch (n.d % 4) {
       case 0:
-        return { sq: [x, y, h, h], arc: [x + h, y + h, h, Math.PI, Math.PI * 1.5], rest: { d, x: x + h, y, w: w - h, h } };
+        return { sq: [x, y, h, h], arc: [x + h, y + h, h, Math.PI, Math.PI * 1.5], rest: { d, x: x + h, y, w: short, h } };
       case 1:
-        return { sq: [x, y, w, w], arc: [x, y + w, w, -Math.PI / 2, 0], rest: { d, x, y: y + w, w, h: h - w } };
+        return { sq: [x, y, w, w], arc: [x, y + w, w, -Math.PI / 2, 0], rest: { d, x, y: y + w, w, h: short } };
       case 2:
-        return { sq: [x + w - h, y, h, h], arc: [x + w - h, y, h, 0, Math.PI / 2], rest: { d, x, y, w: w - h, h } };
+        return { sq: [x + short, y, h, h], arc: [x + short, y, h, 0, Math.PI / 2], rest: { d, x, y, w: short, h } };
       default:
-        return { sq: [x, y + h - w, w, w], arc: [x + w, y + h - w, w, Math.PI / 2, Math.PI], rest: { d, x, y, w, h: h - w } };
+        return { sq: [x, y + short, w, w], arc: [x + w, y + short, w, Math.PI / 2, Math.PI], rest: { d, x, y, w, h: short } };
     }
   };
   return {
-    roots: () => [{ d: 0, x: 0, y: 0, w: (1 + Math.sqrt(5)) / 2, h: 1 }],
+    roots: () => [{ d: 0, x: 0, y: 0, w: phi, h: 1 }],
     children: (n) => [cut(n).rest],
     reach: (n) => {
       const w = n["w"] ?? 0;
@@ -324,15 +376,9 @@ export function goldenLive(): LiveSpec {
     shape: (n) => {
       const { sq, arc } = cut(n);
       const [x = 0, y = 0, s = 0] = sq;
-      const [cx, cy, r, from, to] = arc;
-      const pts: number[] = [];
-      for (let i = 0; i <= 16; i++) {
-        const a = from + ((to - from) * i) / 16;
-        pts.push(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-      }
       return [
-        { kind: "fill", pts: [x, y, x + s, y, x + s, y + s, x, y + s], outline: true },
-        { kind: "line", pts, lw: 1.3, ink: true },
+        { kind: "square", x, y, side: s },
+        { kind: "arc", arc },
       ];
     },
   };

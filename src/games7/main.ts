@@ -1,6 +1,7 @@
 import { installForceRefreshHotkey } from "../shared/forceRefreshHotkey";
 import { installOofShortcut } from "../shared/oofShortcut";
 import { AHEG_TROPHY_LOCATION_KEY, GAMES7_TROPHY_SPOT, drawAhegTrophyGraphic } from "../shared/ahegTrophy";
+import { endOfTheWorldUnlocked } from "../shared/endOfTheWorld";
 
 // Same key the Games 1 menu uses to know the trophy is sitting there.
 const HUB_TROPHY_KEY = "a-hard-easy-game-hub-trophy";
@@ -38,6 +39,18 @@ const games: Game[] = [
     genre: "Fractal Maker",
     blurb: "Menger sponges, dragon curves, H-trees and more. Crank up the level, or make your own.",
   },
+  // Secret: yay! + Drawing Switch unlocks it.
+  ...(endOfTheWorldUnlocked()
+    ? [
+        {
+          id: "end-of-the-world",
+          name: "End of the World",
+          path: "./end-of-the-world/index.html",
+          genre: "Secret",
+          blurb: "A giant meteor hits in one hour. Dig a bunker big enough for everybody in the world.",
+        },
+      ]
+    : []),
 ];
 
 // Destroy the Game's card got smashed in the bottom-right corner, same as its

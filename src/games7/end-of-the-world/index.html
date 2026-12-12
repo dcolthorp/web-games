@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>End of the World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <canvas id="game" width="320" height="180" aria-label="End of the World: dig a bunker before the meteor hits"></canvas>
+
+      <div class="hud" id="hud">
+        <div class="stat"><span class="stat-label">🌍 FITS</span><span id="fits">0</span><span class="of">/ 8 billion</span><span class="bar"><span id="fits-bar"></span></span></div>
+        <div class="stat"><span class="stat-label">🍲 FOOD</span><span id="food">0</span><span class="of" id="food-rate"></span></div>
+        <div class="stat"><span class="stat-label">🛋 COZY</span><span id="cozy">0</span><span class="of" id="cozy-word"></span></div>
+      </div>
+
+      <div class="timer" id="timer" aria-live="off">1:00:00.00</div>
+      <div class="banner" id="banner" hidden></div>
+      <div class="prompt" id="prompt" hidden></div>
+
+      <div class="bottom" id="bottom">
+        <div class="inv" id="inv"></div>
+        <div class="tools">
+          <span class="tool-name" id="tool-name">Shovel</span>
+          <button type="button" id="book-btn">📖 Book <kbd>B</kbd></button>
+          <button type="button" id="ladder-btn">🪜 Ladder <kbd>L</kbd></button>
+          <button type="button" id="dirt-btn">🟫 Dirt <kbd>P</kbd></button>
+          <button type="button" id="sound-btn" aria-pressed="true">🔊</button>
+          <button type="button" id="stuck-btn" title="Stuck? Go back to the hatch (H)">🆘 Stuck <kbd>H</kbd></button>
+          <button type="button" id="pause-btn">⏸</button>
+        </div>
+      </div>
+
+      <div class="build-bar" id="build-bar" hidden>
+        <span id="build-name"></span>
+        <span class="build-tip">Click to build · Right-click or Esc to stop</span>
+      </div>
+
+      <div class="tutorial" id="tutorial" hidden>
+        <p id="tut-text"></p>
+        <div class="tut-buttons">
+          <button type="button" id="tut-next">Next ▶</button>
+          <button type="button" id="tut-skip" class="quiet">Skip tutorial</button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel" hidden>
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2 id="panel-title"></h2>
+            <button type="button" class="close" id="panel-close" aria-label="Close">✕</button>
+          </div>
+          <div class="tabs" id="panel-tabs"></div>
+          <div class="panel-body" id="panel-body"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="pause" hidden>
+        <div class="panel-card small">
+          <h2>PAUSED</h2>
+          <p class="note">The clock is stopped.</p>
+          <div class="menu-buttons">
+            <button type="button" id="resume">▶ Keep digging</button>
+            <button type="button" id="end-now">☄️ Bring the meteor NOW</button>
+            <button type="button" id="new-run" class="quiet">🔁 Start over</button>
+            <button type="button" id="replay-tut" class="quiet">❓ Tutorial again</button>
+            <button type="button" id="to-menu" class="quiet">🏠 Main menu</button>
+            <a class="button quiet" href="../index.html">← Games 7</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="results" hidden>
+        <div class="panel-card small">
+          <h2 id="res-title">THE WORLD ENDED</h2>
+          <div class="stars" id="res-stars"></div>
+          <div id="res-body"></div>
+          <div class="menu-buttons">
+            <button type="button" id="look">👀 Look at my bunker</button>
+            <button type="button" id="again">🔁 New run</button>
+            <a class="button quiet" href="../index.html">← Games 7</a>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="back-to-results" id="back-to-results" hidden>⭐ Back to results</button>
+
+      <div class="main-menu" id="main-menu">
+        <h1 class="game-title">END OF THE<span>WORLD</span></h1>
+        <p class="tagline" id="menu-tag">A giant meteor hits in one hour.</p>
+        <div class="menu-buttons">
+          <button type="button" id="menu-play" class="big-button">▶ PLAY</button>
+          <button type="button" id="menu-lore">📜 LORE</button>
+          <button type="button" id="menu-new" class="quiet">🔁 New run</button>
+          <a class="button quiet" href="../index.html">← Games 7</a>
+        </div>
+        <p class="tagline small" id="menu-best"></p>
+      </div>
+
+      <div class="panel" id="lore" hidden>
+        <div class="panel-card small">
+          <h2>📜 LORE</h2>
+          <p class="note lore-text" id="lore-text">The lore is coming soon...<br><br>Nobody knows where the meteor came from. Yet.</p>
+          <div class="menu-buttons">
+            <button type="button" id="lore-back">◀ Back</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

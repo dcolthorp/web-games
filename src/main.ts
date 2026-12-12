@@ -377,6 +377,7 @@ function attachHubDropdownToggle(): void {
     toggle.classList.toggle("is-open", next);
     if (next) {
       dropdown.hidden = false;
+      dropdown.style.setProperty("--menu-height", `${dropdown.scrollHeight + 10}px`);
       requestAnimationFrame(() => dropdown.classList.add("is-open"));
     } else {
       dropdown.classList.remove("is-open");

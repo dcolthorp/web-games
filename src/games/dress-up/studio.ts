@@ -585,6 +585,8 @@ interface Customer {
   owner?: OtherShop; // a shop owner coming to get back something you stole
   carrying?: Design; // what the owner is taking back to their shop
   buys: boolean; // decided as they walk in: do they like the price?
+  stops?: Design[]; // secret mode: everything else they'll walk over to and buy, one after another
+  visit?: number; // secret mode: how many things they've looked at so far
   until: number;
   paid: number;
 }
@@ -607,21 +609,50 @@ export const DEFAULT_PRICE = 30;
 export const MAX_PRICE = 1000;
 export const priceOf = (d: Design): number => d.price ?? DEFAULT_PRICE;
 
+// ---- Oscar's secret: make an extra and name it "yay!" ----
+// That extra unlocks a secret mode for everything in your shop: customers have
+// a 99% chance of buying 10 million of an item, and then they get 10 million more. You can set prices
+// up to a hundred trillion; any higher and customers say it's too expensive.
+export const isYay = (d: Design): boolean => d.kind === "extra" && d.name?.trim().toLowerCase() === "yay!";
+/** Once you've made a yay!, the secret mode is on for every item in your shop. */
+export const secretMode = (): boolean => designs.some(isYay);
+const YAY_BUY_CHANCE = 0.99;
+const YAY_HOW_MANY = 10_000_000 * 2; // 10 million, then 10 million more
+export const YAY_MAX_PRICE = 100_000_000_000_000;
+/** How many a customer buys at once. */
+const howMany = (d: Design): number => (secretMode() ? YAY_HOW_MANY : 1);
+/** Big numbers with commas, like 2,000,000,000. */
+const fmt = (n: number): string => n.toLocaleString("en-US");
+
 /**
  * Will a shopper pay this much? Cheap things nearly always sell; the pricier
  * something is, the more often people think it costs too much.
  */
-const willBuy = (d: Design): boolean => Math.random() < Math.min(1, Math.pow(40 / priceOf(d), 0.8));
+const willBuy = (d: Design): boolean => {
+  if (secretMode()) return priceOf(d) <= YAY_MAX_PRICE && Math.random() < YAY_BUY_CHANCE;
+  return Math.random() < Math.min(1, Math.pow(40 / priceOf(d), 0.8));
+};
 
 /** Somebody picks something on display and maybe buys it. Returns what they paid (0 if they didn't). */
 function sellOne(): number {
   const shelf = shopShelf();
   if (!shelf.length) return 0;
+  if (secretMode()) {
+    // In secret mode a shopper walks round the whole shop buying 10 million of everything.
+    let paid = 0;
+    for (const d of shelf) {
+      if (!willBuy(d)) continue;
+      d.sold += howMany(d);
+      coins += priceOf(d) * howMany(d);
+      paid += priceOf(d) * howMany(d);
+    }
+    return paid;
+  }
   const d = shelf[Math.floor(Math.random() * shelf.length)]!;
   if (!willBuy(d)) return 0;
-  d.sold++;
-  coins += priceOf(d);
-  return priceOf(d);
+  d.sold += howMany(d);
+  coins += priceOf(d) * howMany(d);
+  return priceOf(d) * howMany(d);
 }
 
 function saveCoins(): void {
@@ -641,7 +672,7 @@ export function startShopping(onSale: (text: string) => void): void {
   for (let i = 0; i < missed; i++) earned += sellOne();
   saveDesigns();
   saveCoins();
-  if (missed > 0) onSale(`While you were away, people bought ${missed} thing${missed === 1 ? "" : "s"} from your shop! +${earned} coins 🪙`);
+  if (missed > 0) onSale(`While you were away, people bought ${missed} thing${missed === 1 ? "" : "s"} from your shop! +${fmt(earned)} coins 🪙`);
   window.setInterval(() => {
     // The shop sells on its own when you're not in it (in it, you watch the shoppers).
     if (shopOpen) return;
@@ -649,7 +680,7 @@ export function startShopping(onSale: (text: string) => void): void {
     saveCoins();
     if (paid) {
       saveDesigns();
-      onSale(`Ka-ching! Somebody bought something from your shop! +${paid} coins 🪙`);
+      onSale(`Ka-ching! Somebody bought something from your shop! +${fmt(paid)} coins 🪙`);
     }
   }, SALE_MS);
 }
@@ -704,7 +735,7 @@ export function openShop(roomHooks?: typeof hooks): void {
   let nextOwner = performance.now() + 1500;
   const say = (): void => {
     noteEl.textContent = shelf.length
-      ? `You have ${coins} coins! People are coming to look at your clothes...${shelf.length > 4 ? " Scroll to see everything!" : ""}`
+      ? `You have ${fmt(coins)} coins! People are coming to look at your clothes...${shelf.length > 4 ? " Scroll to see everything!" : ""}`
       : "Your shop is empty! Make something in the Design Studio and put it in your shop.";
   };
   say();
@@ -783,7 +814,9 @@ export function openShop(roomHooks?: typeof hooks): void {
       // Shoppers mostly come to look at what's on the screen right now.
       const near = shelf.filter((_, i) => displayX(i) > shopCam + 40 && displayX(i) < shopCam + 700);
       const target = pick(near.length ? near : shelf);
-      customers.push({ look: randomShopper(), x: shopCam + 860, target, state: "in", until: 0, paid: 0, buys: willBuy(target) });
+      // In secret mode they visit everything: the one they came for, then walk, walk, walk to the next.
+      const stops = secretMode() ? [...shelf].sort((a, b) => shelf.indexOf(b) - shelf.indexOf(a)).filter((d) => d !== target) : undefined;
+      customers.push({ look: randomShopper(), x: shopCam + 860, target, state: "in", until: 0, paid: 0, buys: willBuy(target), stops, visit: 0 });
       nextCustomer = now + 2600 + Math.random() * 2400;
     }
     for (const cu of customers) {
@@ -806,22 +839,33 @@ export function openShop(roomHooks?: typeof hooks): void {
         const goal = displayX(shelf.indexOf(cu.target)) + 50;
         if (cu.state === "in") {
           cu.x -= 2.2;
-          if (cu.x <= goal) (cu.state = "looking"), (cu.until = now + 2200);
+          // (In secret mode the next thing might be back the other way.)
+          if (cu.stops && cu.x < goal) cu.x = Math.min(goal, cu.x + 4.4);
+          if (Math.abs(cu.x - goal) < 3) (cu.state = "looking"), (cu.until = now + (cu.stops ? 3000 : 2200));
         } else if (cu.state === "looking" && now > cu.until) {
           cu.state = "out";
           const d = cu.target;
           if (cu.buys) {
             // They love it! Ka-ching! And they put it on and wear it out of the shop.
-            cu.paid = priceOf(d);
+            cu.paid = priceOf(d) * howMany(d);
             coins += cu.paid;
             saveCoins();
-            d.sold++;
+            d.sold += howMany(d);
             saveDesigns();
             toggleDesign(cu.look, d);
-            pops.push({ x: cu.x, text: `+${cu.paid} coins!`, at: now });
+            pops.push({ x: cu.x, text: secretMode() ? `Bought ${fmt(howMany(d))}! +${fmt(cu.paid)} coins!` : `+${fmt(cu.paid)} coins!`, at: now });
             say();
           } else {
             pops.push({ x: cu.x, text: "Too much!", at: now });
+          }
+          const next = cu.stops?.find((x) => shelf.includes(x));
+          if (next) {
+            // Ooh, there's more! Walk, walk, walk to the next thing.
+            cu.stops = cu.stops!.filter((x) => x !== next);
+            cu.state = "in";
+            cu.target = next;
+            cu.visit = (cu.visit ?? 0) + 1;
+            cu.buys = willBuy(next);
           }
         } else if (cu.state === "out") {
           cu.x -= 2.6;
@@ -830,14 +874,14 @@ export function openShop(roomHooks?: typeof hooks): void {
       drawShopper(g, cu, now);
     }
     if (!customers.some((cu) => cu.owner) && ownerHere) nextOwner = now + 2500;
-    customers = customers.filter((cu) => (cu.owner ? cu.x < shopCam + 900 : cu.x > shopCam - 80));
+    customers = customers.filter((cu) => (cu.owner ? cu.x < shopCam + 900 : cu.state !== "out" || cu.x > shopCam - 80));
     pops = pops.filter((p) => now - p.at < 1200);
     g.font = '800 22px "Trebuchet MS", sans-serif';
     g.textAlign = "center";
     for (const p of pops) {
       g.globalAlpha = 1 - (now - p.at) / 1200;
       g.fillStyle = p.text === "+" || p.text.startsWith("+") ? "#2e9e4f" : "#c0392b";
-      g.fillText(p.text, p.x - shopCam, 120 - (now - p.at) / 20);
+      g.fillText(p.text, Math.max(160, Math.min(660, p.x - shopCam)), 120 - (now - p.at) / 20, 320);
     }
     g.globalAlpha = 1;
     // Scroll arrows, when there's more shop than fits.
@@ -867,12 +911,15 @@ export function openShop(roomHooks?: typeof hooks): void {
       const input = document.createElement("input");
       input.type = "number";
       input.min = "1";
-      input.max = String(MAX_PRICE);
+      // In secret mode things can cost more than anything (and you can type even more, but nobody will buy it).
+      const max = secretMode() ? Infinity : MAX_PRICE;
+      if (!secretMode()) input.max = String(MAX_PRICE);
+      else input.style.width = "19ch"; // room for 100000000000000
       input.value = String(priceOf(d));
       input.setAttribute("aria-label", `Price of ${designName(d)}`);
       input.addEventListener("input", () => {
         const n = Math.round(Number(input.value));
-        if (n >= 1 && n <= MAX_PRICE) {
+        if (n >= 1 && n <= max) {
           d.price = n;
           saveDesigns();
         }
@@ -964,7 +1011,7 @@ function drawShop(g: G, shelf: Design[], now: number, look: ShopLook = myShop(),
     g.font = '700 14px "Trebuchet MS", sans-serif';
     g.fillText(designName(d), x, 424, 150);
     g.font = '700 12px "Trebuchet MS", sans-serif';
-    g.fillText(d.sold ? `Sold ${d.sold}!` : "New!", x, 442);
+    g.fillText(d.sold ? `Sold ${fmt(d.sold)}!` : "New!", x, 442);
   });
 }
 
@@ -1042,6 +1089,34 @@ function drawShopper(g: G, cu: Customer, now: number): void {
     return;
   }
   cu = { ...cu, x };
+  if (cu.stops) {
+    // Secret mode: they say what they think out loud.
+    const v = cu.visit ?? 0;
+    const lines =
+      cu.state === "looking"
+        ? [
+            v === 0 ? "Ooh, this looks really good!" : v % 2 ? "Ooh, this looks really good too!" : "Ooh, that looks even better!",
+            cu.buys ? (v === 0 ? "I'll buy 10 million of it!" : "I'll buy 10 million of it too!") : "Hmm, too expensive!",
+          ]
+        : cu.state === "in" && v > 0
+          ? ["Walk, walk, walk..."]
+          : [];
+    if (lines.length) {
+      g.font = '800 14px "Trebuchet MS", sans-serif';
+      const w = Math.max(...lines.map((l) => g.measureText(l).width)) + 24;
+      const h = lines.length * 18 + 14;
+      g.fillStyle = "#ffffff";
+      g.beginPath();
+      g.roundRect(x - w / 2, 182 - h, w, h, 12);
+      g.fill();
+      circle(g, x - 6, 188, 5, "#ffffff");
+      g.fillStyle = cu.state === "looking" && !cu.buys ? "#c0392b" : "#b0277a";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      lines.forEach((l, i) => g.fillText(l, x, 182 - h + 16 + i * 18));
+    }
+    return;
+  }
   if (cu.state === "looking") {
     // A thought bubble: a heart if they love it, a shocked face if it costs too much.
     g.fillStyle = "#ffffff";
@@ -1252,7 +1327,7 @@ function drawShopFront(g: G, x: number, look: ShopLook, here: boolean): void {
 function openOtherShop(n: number): void {
   const shop = OTHER_SHOPS[n]!;
   const items = stock(shop, n);
-  show(shop.name, `You have ${coins} coins. Buy something!`);
+  show(shop.name, `You have ${fmt(coins)} coins. Buy something!`);
   const c = document.createElement("canvas");
   c.width = 820;
   c.height = 460;
@@ -1280,7 +1355,7 @@ function openOtherShop(n: number): void {
       designs.push({ ...item, id: `d${Date.now()}`, name: `${designName(item)} from ${shop.name}`, sold: 0, onDisplay: false, price: undefined });
       saveDesigns();
       hooks.changed();
-      noteEl.textContent = `You bought the ${designName(item)}! It's in ✏️ My designs. You have ${coins} coins left.`;
+      noteEl.textContent = `You bought the ${designName(item)}! It's in ✏️ My designs. You have ${fmt(coins)} coins left.`;
       list.querySelectorAll<HTMLButtonElement>("button").forEach((x) => x.dispatchEvent(new Event("repaint")));
     });
     b.addEventListener("repaint", paint);
