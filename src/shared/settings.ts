@@ -1,4 +1,4 @@
-export {};
+import { hasSupercharge, setSuperchargeEnabled, superchargeEnabled } from "./superchargedHub";
 
 // A Settings button on every page of the site, just under the Credits button.
 // Inside: the Super cool button for animated game cards, sound
@@ -186,6 +186,27 @@ const soundSwitch = shadow.querySelector<HTMLButtonElement>('[data-setting="soun
 const cornerSwitch = shadow.querySelector<HTMLButtonElement>('[data-setting="hideCorner"]')!;
 const slider = shadow.querySelector<HTMLInputElement>('input[type="range"]')!;
 const volumeNumber = shadow.querySelector<HTMLSpanElement>(".volume-number")!;
+
+// Only reload menus, so toggling never interrupts a game in progress.
+if (hasSupercharge() && document.querySelector(".game-list, .big-list, .dev-hub")) {
+  const row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML = `
+    <span id="charge-label">⚡ Supercharged</span>
+    <button class="switch" type="button" role="switch" aria-labelledby="charge-label"></button>
+  `;
+  const toggle = row.querySelector("button")!;
+  toggle.setAttribute("aria-checked", String(superchargeEnabled()));
+  toggle.addEventListener("click", () => {
+    try {
+      setSuperchargeEnabled(toggle.getAttribute("aria-checked") !== "true");
+      window.location.reload();
+    } catch {
+      row.querySelector("span")!.textContent = "Couldn't save Supercharged";
+    }
+  });
+  coolButton.after(row);
+}
 
 function render(): void {
   coolButton.setAttribute("aria-pressed", String(settings.cool));

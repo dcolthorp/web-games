@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".75">
+      <stop stop-color="#0cbed6"/><stop offset=".5" stop-color="#252352"/><stop offset="1" stop-color="#f8336c"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".92" y2=".4">
+      <stop stop-color="#fff1cc"/><stop offset=".7" stop-color="#ffbd91"/><stop offset="1" stop-color="#ee866f"/>
+    </linearGradient>
+    <linearGradient id="hair" x2="1" y2=".5">
+      <stop stop-color="#42759b"/><stop offset=".3" stop-color="#45344b"/><stop offset=".75" stop-color="#251d35"/><stop offset="1" stop-color="#742e4c"/>
+    </linearGradient>
+    <path id="ear" d="M48 89C19 72 27 127 54 124L50 103Q34 85 40 107"/>
+    <g id="eye">
+      <path fill="#fff8e7" d="M53 95Q68 78 89 99Q71 113 53 95Z"/>
+      <circle cx="73" cy="97" r="10" fill="#713e38" stroke-width="3"/>
+      <circle cx="74" cy="95" r="6" fill="#20182d" stroke="none"/>
+      <circle cx="69" cy="92" r="3.5" fill="white" stroke="none"/>
+      <path d="M50 91L54 95Q67 78 89 99" fill="none" stroke-width="5"/>
+    </g>
+    <path id="brow" d="M51 79Q61 70 74 75L91 81Q91 87 82 85L65 79Z" stroke-width="1.5"/>
+    <path id="lid" d="M55 97Q71 104 86 97" fill="none" stroke-width="5"/>
+    <path id="tuft" d="M63 44l3 -6m6 4 2 -7m7 4 1 -6" stroke="#997284" stroke-width="2" opacity=".62"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H200V200H0Z"/>
+  <g stroke="#21182e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#184474" d="M6 207Q11 165 53 160L74 146H126L147 160Q189 165 194 207Z"/>
+    <path fill="#ee8974" d="M77 130H123L125 174L100 192L75 174Z"/>
+    <path fill="#a74a50" stroke="none" d="M79 142L122 140V159L98 174L79 161Z"/>
+    <path fill="#fac2b0" d="M69 172L100 185L131 172L126 205H74Z"/>
+    <path fill="#fff4cf" d="M76 151L100 181L78 193L57 168ZM124 151L100 181L122 193L143 168Z"/>
+    <path fill="#3679a5" d="M48 192L36 174L62 149L81 203ZM152 192L164 174L138 149L119 203Z"/>
+    <g fill="#f89d78"><use href="#ear"/><use href="#ear" transform="translate(200) scale(-1 1)"/></g>
+    <path fill="url(#skin)" d="M43 77Q44 21 100 21Q156 21 157 77L153 113Q151 134 115 153Q100 161 85 153Q49 134 47 113Z"/>
+    <path fill="#cf5861" opacity=".42" stroke="none" d="M135 50L155 67L151 113Q145 135 112 152L91 153Q127 141 136 118L128 110L142 108L146 79Z"/>
+    <path fill="url(#hair)" d="M42 93C27 34 59 10 100 10C141 10 173 34 158 93L150 83Q149 59 135 50L130 53L122 48L117 51L101 47L85 50L79 48L69 53L64 50Q51 60 50 83Z"/>
+    <path fill="none" stroke="#8ce8f5" stroke-width="3" d="M43 72Q36 27 83 16M33 93Q30 104 42 115M21 180L38 168"/>
+    <path fill="none" stroke="#ff7393" stroke-width="3" d="M128 18Q164 33 157 72M167 94Q170 105 158 115M179 180L162 168"/>
+    <use href="#tuft"/><use href="#tuft" x="22" y="-10"/><use href="#tuft" x="42" y="-3"/>
+    <path stroke="#ec8571" stroke-width="6" d="M58 114l11 2m62 0 11 -2"/>
+    <g id="open"><use href="#eye"/><use href="#eye" transform="translate(200) scale(-1 1)"/></g>
+    <g id="closed" display="none"><use href="#lid"/><use href="#lid" transform="translate(200) scale(-1 1)"/></g>
+    <g fill="#372437"><use href="#brow"/><use href="#brow" transform="translate(200) scale(-1 1)"/></g>
+    <path fill="none" stroke="#ba5651" stroke-width="3" d="M99 105L95 116L102 118"/>
+    <path fill="#a44150" stroke-width="3" d="M86 134Q100 128 114 134Q100 139 86 134Z"/>
+  </g>
+</svg>

@@ -1,0 +1,129 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #fff2e5;
+  background: #090916;
+  font: bold clamp(14px, 1.5vw, 18px) "Trebuchet MS", sans-serif;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 4vh 5vw;
+  background:
+    linear-gradient(180deg, #050511cc, transparent 19%, transparent 78%, #080715aa),
+    linear-gradient(90deg, transparent 28%, #09071655 42%, #090613eb 66%, #090614fa),
+    url("./eleven.png") center 16% / cover no-repeat;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #32609b, #705479 42%, #d62742 76%);
+  mix-blend-mode: color;
+  opacity: .68;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: .08em;
+  font-size: .85em;
+  text-shadow: 0 1px 4px #050310;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+
+section {
+  margin: auto 0 auto auto;
+  width: 49%;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font: 900 7.2vw/.94 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -.06em;
+  color: #ff635d;
+  text-shadow: 0 0 24px #ff173b77, 0 4px 0 #530b20;
+}
+
+h1 span { display: block; }
+p { color: #f5d6d4; margin: 1.6em 0 0; }
+
+@media (max-aspect-ratio: 6/5) {
+  main {
+    background:
+      linear-gradient(#070513bf, transparent 15%, transparent 37%, #080513eb 67%, #080513 85%),
+      url("./eleven.png") 29% top / auto 74% no-repeat;
+  }
+  section { margin: auto auto 5vh; width: 100%; }
+  h1 { font-size: min(14vw, 10svh); }
+}
+
+button {
+  background: #c6263c;
+  color: white;
+  border: 1px solid #ff7983;
+  border-radius: 7px;
+  font: inherit;
+  padding: .75em 1.2em;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { background: #e02a42; }
+#start { margin-top: 1.4em; box-shadow: 0 0 28px #eb10274d; }
+main.play { background: radial-gradient(ellipse at top, #23263d, #080914 70%); padding: 2vh 3vw; }
+main.play::before { display: none; }
+article { width: min(94vw, 910px, 109vh); margin: auto; text-align: center; }
+header, .controls { display: flex; align-items: center; gap: 12px; margin: 12px auto; }
+header img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: left; border: 2px solid #fc7988; }
+header div { flex: 1; text-align: left; }
+h2 { margin: 0 0 7px; font: bold clamp(15px, 2vw, 22px) Georgia, serif; }
+.meter { height: 9px; background: #383849; border-radius: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; transition: width .15s; }
+output { font: bold 14px monospace; }
+canvas { display: block; width: 100%; border-radius: 12px; outline: 1px solid #495069; }
+#notice { min-height: 2.5em; margin: .75em auto 0; color: #ffe8b7; }
+.controls { justify-content: center; }
+#pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+#pad button { padding: 6px 14px; }
+#pad button:first-child { grid-column: 2; }
+#pad button:nth-child(2) { grid-column: 1; }
+#pad button, [data-key="KeyR"] { background: #262c47; border-color: #666e91; }
+small { display: block; margin-top: 4px; }
+footer { font-size: .8em; color: #bbbed5; }
+@media (max-width: 540px) {
+  .controls { gap: 6px; }
+  .controls button { padding: 9px 6px; }
+  #pad button { padding: 9px 11px; }
+  output { font-size: 11px; width: 64px; }
+}
+
+#medals { margin-left: .5em; background: #342334; border-color: #ffcf70; color: #ffe697; }
+dialog {
+  width: min(420px, 92vw);
+  border: 1px solid #a75976;
+  background: #151123;
+  color: #fff3ec;
+  border-radius: 18px;
+  padding: 24px;
+}
+dialog::backdrop { background: #070512d9; }
+dialog h2 { font-size: 2rem; }
+#run { margin: 10px auto 20px; }
+.medal { text-align: left; border: 1px solid #564e6f; padding: 16px; margin: 12px 0; border-radius: 12px; }
+.medal span { display: block; color: #b8b3ce; font-size: .82em; margin-top: 8px; }
+.medal.earned { background: linear-gradient(115deg, #483021, #251c26); border-color: #ffcf70; }
+.medal.earned strong::before { content: "🏅 "; }
+.medal.earned span { color: #ffcf70; }
+dialog button { margin-top: 10px; }

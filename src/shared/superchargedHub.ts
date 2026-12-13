@@ -1,5 +1,5 @@
-// Which hub dev.1's "System" supercharged last. That hub stays blue and
-// SUPERCHARGED from then on, until another one takes its place.
+// Switching off keeps the unlocked hub, its games and the paradox intact.
+const DISABLED_KEY = "dev1-supercharged-disabled";
 
 const SUPERCHARGED_HUB_KEY = "dev1-supercharged-hub";
 // The games that hub links to, written down each time the hub is visited, so
@@ -10,6 +10,27 @@ const SUPERCHARGED_GAMES_KEY = "dev1-supercharged-games";
 const PARADOX_HUBS_KEY = "dev1-paradox-hubs";
 // Set just before you walk through, so the hub you arrive at can say so.
 const PARADOX_ARRIVAL_KEY = "dev1-paradox-arrival";
+
+export function hasSupercharge(): boolean {
+  try {
+    return !!localStorage.getItem(SUPERCHARGED_HUB_KEY);
+  } catch {
+    return false;
+  }
+}
+
+export function superchargeEnabled(): boolean {
+  try {
+    return localStorage.getItem(DISABLED_KEY) !== "true";
+  } catch {
+    return false;
+  }
+}
+
+export function setSuperchargeEnabled(enabled: boolean): void {
+  if (enabled) localStorage.removeItem(DISABLED_KEY);
+  else localStorage.setItem(DISABLED_KEY, "true");
+}
 
 // "/games2/" and "/games2/index.html" are the same page.
 function normalise(pathname: string): string {
@@ -29,6 +50,7 @@ export function rememberSuperchargedHub(url: string): void {
 }
 
 export function isThisHubSupercharged(): boolean {
+  if (!superchargeEnabled()) return false;
   const here = normalise(window.location.pathname);
   try {
     return localStorage.getItem(SUPERCHARGED_HUB_KEY) === here || readList(PARADOX_HUBS_KEY).includes(here);
@@ -39,6 +61,7 @@ export function isThisHubSupercharged(): boolean {
 
 /** Carry the supercharge from this hub to the hub at `url`. */
 export function spreadSuperchargeTo(url: string): void {
+  if (!superchargeEnabled()) return;
   const path = normalise(new URL(url, window.location.href).pathname);
   try {
     const hubs = readList(PARADOX_HUBS_KEY);
@@ -80,6 +103,7 @@ export function rememberSuperchargedGames(urls: string[]): void {
 }
 
 export function isThisGameSupercharged(): boolean {
+  if (!superchargeEnabled()) return false;
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(SUPERCHARGED_GAMES_KEY) ?? "[]");
     return Array.isArray(stored) && stored.includes(normalise(window.location.pathname));

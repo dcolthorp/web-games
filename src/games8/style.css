@@ -81,3 +81,9 @@ canvas:focus-visible { outline-color: var(--warn); }
 .games8-hub .menu-container + .menu-container { margin-top: 22px; }
 .games8-hub .game-card { background: linear-gradient(140deg, #136050, #092329); }
 .games8-hub .game-tag { color: #081e24; }
+
+#fortune a {
+  color: var(--warn);
+  text-underline-offset: 4px;
+}
+#oracle.ready { filter: drop-shadow(0 0 14px #ffcf58); }

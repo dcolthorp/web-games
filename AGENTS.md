@@ -34,3 +34,4 @@
 
 ## Agent Notes
 - Follow `CLAUDE.md` for repo-specific guidance and expected workflows.
+- For every Sharks in the Water update, append a numbered entry to the in-game Complete Changelog in src/games3/sharks-in-the-water/main.ts. Mark major updates with `important: true` for the pink highlight.

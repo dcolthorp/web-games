@@ -9,6 +9,8 @@ export default defineConfig({
       transformIndexHtml: {
         order: "pre",
         handler(html) {
+          // Keep the observation-only simulator free of shared game controls and saves.
+          if (html.includes('data-simulation-only')) return html;
           return html.replace(
             "</body>",
             [
@@ -181,6 +183,8 @@ export default defineConfig({
         games5: resolve(__dirname, "src/games5/index.html"),
         games6: resolve(__dirname, "src/games6/index.html"),
         games7: resolve(__dirname, "src/games7/index.html"),
+        gameOfElsa: resolve(__dirname, "src/games8/game-of-elsa/index.html"),
+        simulateThings: resolve(__dirname, "src/games8/simulate-things/index.html"),
         petTheCat: resolve(__dirname, "src/games8/pet-the-cat/index.html"),
         games8: resolve(__dirname, "src/games8/index.html"),
         makeElements: resolve(__dirname, "src/games7/make-elements/index.html"),

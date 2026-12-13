@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stranger Things</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="../index.html">← Games 8</a><span>✦ SECRET ARCADE</span></nav>
+      <section id="intro">
+        <h1>Stranger <span>Things</span></h1>
+        <p id="story">You’re Eleven. The lab doors just opened. Get to the woods before the lights come back on.</p>
+        <button id="start">Run away →</button>
+        <button id="medals" hidden>🏅 Medals</button>
+        <dialog aria-labelledby="medal-title">
+          <h2 id="medal-title">Medals</h2>
+          <p id="run"></p>
+          <div class="medal" id="no-eggos">
+            <strong>I hate eggos!!!!!!</strong>
+            <small>Finish all four chapters without eating an Eggo.</small>
+            <span>Locked</span>
+          </div>
+          <div class="medal" id="perfectionist">
+            <strong>Perfectionist</strong>
+            <small>Finish with exactly 100 stamina.</small>
+            <span>Locked</span>
+          </div>
+          <form method="dialog"><button>Back</button></form>
+        </dialog>
+      </section>
+      <article hidden>
+        <header>
+          <img src="./eleven-avatar.svg" alt="Eleven" />
+          <div><h2></h2><div class="meter"><span></span></div></div>
+          <output></output>
+        </header>
+        <canvas width="910" height="560" aria-label="Escape route. Move Eleven to the glowing green exit."></canvas>
+        <p id="notice" role="status"></p>
+        <div class="controls">
+          <div id="pad">
+            <button data-key="ArrowUp" aria-label="Up">↑</button>
+            <button data-key="ArrowLeft" aria-label="Left">←</button>
+            <button data-key="ArrowDown" aria-label="Down">↓</button>
+            <button data-key="ArrowRight" aria-label="Right">→</button>
+          </div>
+          <button data-key="Space">Lift gate <small>Space · −30</small></button>
+          <button data-key="KeyR">Rest <small>R · +25</small></button>
+        </div>
+        <footer>Arrows or WASD to walk for free · Only powers use stamina · Waffles +35</footer>
+      </article>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

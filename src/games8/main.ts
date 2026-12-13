@@ -10,10 +10,16 @@ const score = document.querySelector<HTMLElement>("#score")!;
 const restart = document.querySelector<HTMLButtonElement>("#restart")!;
 const floor = document.querySelector<HTMLButtonElement>(".trap-floor")!;
 const oracle = document.querySelector<HTMLButtonElement>("#oracle")!;
-const answers = ["Absolutely. What could go wrong?", "Ask again after eight shots.", "The floor is lying.", "Outlook slightly sideways."];
+const fortune = document.querySelector<HTMLElement>("#fortune")!;
+const clue = "Ask again after eight shots.";
+const answers = ["Absolutely. What could go wrong?", clue, "The floor is lying.", "Outlook slightly sideways."];
 let answer = 0;
 oracle.onclick = () => {
-  document.querySelector("#fortune")!.textContent = answers[answer++ % answers.length]!;
+  if (shots >= 8 && fortune.textContent === clue) {
+    window.location.assign("./game-of-elsa/index.html");
+    return;
+  }
+  fortune.textContent = answers[answer++ % answers.length]!;
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     oracle.animate([{ transform: "rotate(18deg)" }, { transform: "rotate(378deg)" }], 500);
   }
@@ -162,6 +168,13 @@ function frame(now: number): void {
 function shoot(): void {
   if (speed || won) return;
   shots++;
+  if (shots === 8) {
+    const link = document.createElement("a");
+    link.href = "./game-of-elsa/index.html";
+    link.textContent = clue;
+    fortune.replaceChildren(link);
+    oracle.classList.add("ready");
+  }
   speed = 810;
   previous = performance.now();
   frameId = requestAnimationFrame(frame);
@@ -197,6 +210,9 @@ restart.onclick = () => {
   cancelAnimationFrame(frameId);
   if (tilted) floor.click();
   shots = 0;
+  oracle.classList.remove("ready");
+  fortune.textContent = "Ask the 8 ball if you can trust the floor.";
+  answer = 0;
   round = 1;
   won = false;
   restart.textContent = "Restart";

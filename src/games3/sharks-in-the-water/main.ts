@@ -1,3 +1,4 @@
+import { aimAt, biteAt, biteRadius, drawDinosaur, drawTrex, encounterDuration, hullAt, recoverAt, moveTrex, type Trex, type BiteSpot } from "./dinosaur";
 import { installForceRefreshHotkey } from "../../shared/forceRefreshHotkey";
 import { installOofShortcut } from "../../shared/oofShortcut";
 import { isGigantic } from "../../shared/bigGames";
@@ -239,9 +240,13 @@ interface SaveData {
   hasFishingRod: boolean;
   hasFisherBot?: boolean;
   nextAutoFishIn?: number;
-  fisherBotCatches?: string[];
+  // Legacy fisherBotCatches contained already-paid manual catches.
+  pendingBotFish?: string[];
   hasTimeWarper: boolean;
   cosmicTimeYears: number;
+  dinosaurSeconds?: number;
+  trex?: Trex;
+  trexSpot?: BiteSpot | null;
   fishCollection: [string, number][];
   terrainGenerators: number;
   terrainLevel: number;
@@ -250,6 +255,7 @@ interface SaveData {
 }
 
 interface ChangelogEntry {
+  important?: boolean;
   title: string;
   detail: string;
 }
@@ -309,6 +315,7 @@ const TIME_HISTORY_SECONDS = 185;
 const PRESENT_UNIVERSE_AGE = 13_800_000_000;
 const BIG_CRUNCH_YEAR = 100_000_000_000;
 const BILLION_YEARS = 1_000_000_000;
+const DINOSAUR_YEAR = PRESENT_UNIVERSE_AGE - BILLION_YEARS;
 const STORAGE_COMPARTMENT_CAPACITY = 1000;
 const BRIDGE_DECK_HALF_WIDTH = 34;
 const BRIDGE_SAFE_HALF_WIDTH = 44;
@@ -404,14 +411,14 @@ const fishCatches: FishCatch[] = [
   { name: "Glitched Fish", weight: 1, color: "#ff55dc", description: "Swims through walls and occasionally becomes a toaster.", reward: "glitched" },
 ];
 const changelogEntries: ChangelogEntry[] = [
-  { title: "1. Birth of the Game", detail: "Began as an ocean arcade prototype with an A-shaped shark." },
+  { important: true, title: "1. Birth of the Game", detail: "Began as an ocean arcade prototype with an A-shaped shark." },
   { title: "2. Sharks in the Water", detail: "Received its final name, menus, ocean artwork, and normal title lettering." },
-  { title: "3. Raft Survival", detail: "Rebuilt around timed supply drops, a safe raft, materials, crafting, and shark attacks." },
+  { important: true, title: "3. Raft Survival", detail: "Rebuilt around timed supply drops, a safe raft, materials, crafting, and shark attacks." },
   { title: "4. Food & Fairness", detail: "Every crate gained food; snacks heal one heart, meals heal all hearts, and the shark slowed down." },
   { title: "5. Pause Update", detail: "Added full-game pausing with the Pause button, P key, and Escape key." },
   { title: "6. Risky Cargo", detail: "Crates became carried cargo. A shark bite loses the cargo and calls in replacement drops." },
   { title: "7. Raft Expansion", detail: "Added doubling expansion costs. Three expansions prepare the horizon for new islands." },
-  { title: "8. Endless Islands", detail: "God Material unlocked endless drops, Infernal crates, bridges, coconut islands, and autosaving." },
+  { important: true, title: "8. Endless Islands", detail: "God Material unlocked endless drops, Infernal crates, bridges, coconut islands, and autosaving." },
   { title: "9. Material Balance", detail: "Earlier materials became more common, making Wood, Stone, expansions, and bridges easier." },
   { title: "10. Changelog", detail: "Added this complete update history to the pause screen." },
   { title: "11. Wooden Crate Odds", detail: "Random special drops became an even 50% wooden crate and 50% technology crate." },
@@ -431,10 +438,10 @@ const changelogEntries: ChangelogEntry[] = [
   { title: "25. Breakable Spears", detail: "Hunting spears now last for five successful strikes or hunts before breaking and needing to be crafted again." },
   { title: "26. Bigger Traveling Shop", detail: "The shopkeeper now sells wood, stone, technology shards, and hunting spears alongside golden hearts." },
   { title: "27. Slimmer Sharks", detail: "Sharks became slimmer and can now navigate narrow water channels beside rafts, islands, bridges, and screen edges." },
-  { title: "28. Save Files & Creative Mode", detail: "Added three independent save slots. Creative saves have infinite health, supplies, food, crafting, and expansions." },
+  { important: true, title: "28. Save Files & Creative Mode", detail: "Added three independent save slots. Creative saves have infinite health, supplies, food, crafting, and expansions." },
   { title: "29. Speed Boost", detail: "Holding the spacebar while moving now gives the player a burst of extra speed." },
   { title: "30. Continuous Crafting", detail: "Successful recipes no longer close the crafting table, making repeated crafting fast and convenient." },
-  { title: "31. Fishing Collection", detail: "The shop now sells fishing rods. Cast from safe ground to collect fish ranging from Common Cod to the Glitched Fish." },
+  { important: true, title: "31. Fishing Collection", detail: "The shop now sells fishing rods. Cast from safe ground to collect fish ranging from Common Cod to the Glitched Fish." },
   { title: "32. Creative Fishing Luck", detail: "Creative Mode fishing now guarantees a Goldfish, Diamondfish, Kingfish, Godfish, or Glitched Fish on every cast." },
   { title: "33. Fish Index", detail: "The pause menu gained a collectible fish index with silly descriptions and an upward-swimming fish in its title." },
   { title: "34. Fish Portraits", detail: "Every Fish Index entry gained unique artwork, including the crowned Kingfish and blocky, corrupted Glitched Fish." },
@@ -445,25 +452,25 @@ const changelogEntries: ChangelogEntry[] = [
   { title: "39. Cat or Dog Mood", detail: "Completing the toast quest now unlocks a permanent button for switching Penelope's pet between cat and dog." },
   { title: "40. Pet Type Carousel", detail: "Clicking Penelope's pet now cycles dog breeds or every cat skin available in Cat Math." },
   { title: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0", detail: "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0" },
-  { title: "50. Techno Cargo Fleet", detail: "Crafting tables can now upgrade through every material tier. The Techno Crafting Table unlocks docks and cargo ships that collect crates and unload them for pickup." },
+  { important: true, title: "50. Techno Cargo Fleet", detail: "Crafting tables can now upgrade through every material tier. The Techno Crafting Table unlocks docks and cargo ships that collect crates and unload them for pickup." },
   { title: "51. Bottom Cargo Harbor", detail: "The cargo dock now extends from the bottom of the raft. Bigger container ships unload crates safely on top of its wide pickup platform." },
   { title: "52. Retrieve Last", detail: "Every save slot now offers a Retrieve Last button whenever a previous valid autosave is available. Retrieving swaps the saves so it can be undone." },
   { title: "53. One Connected Raft", detail: "The cargo pickup, built bridges, and unlocked islands now count as part of the raft for unloading crates, opening chests, trading, fishing, movement, and shark safety." },
-  { title: "54. Collector Bots", detail: "Techno tables can now build Collector Bots and a Storage Compartment. Bots gather island fruit and animals automatically, stacking food on the compartment or scattering it on safe ground until picked up." },
+  { important: true, title: "54. Collector Bots", detail: "Techno tables can now build Collector Bots and a Storage Compartment. Bots gather island fruit and animals automatically, stacking food on the compartment or scattering it on safe ground until picked up." },
   { title: "55. Walking Workers", detail: "Collector Bots now physically leave the raft, walk across built bridges, harvest on the islands, carry food on their backs, and walk home before unloading." },
   { title: "56. Harvest Pickup Fix", detail: "Bot harvest piles now have a larger walk-over pickup area, can be clicked directly, explain when storage is full, and gain 1,000 extra spaces from the Storage Compartment." },
   { title: "57. Metal Pack", detail: "The traveling shop now sells a Metal Pack containing 50 Iron and 50 Steel for 25 Food." },
   { title: "58. Storage Mini Raft", detail: "The Storage Compartment now sits on its own planked mini raft above the main raft, joined by a safe walkway where bots can park and players can stand." },
-  { title: "59. Terrain Generator", detail: "The shop now sells one-shard Terrain Generators. Each activation scans the ocean, expands the camera, reveals outer reefs, and attracts two additional sharks." },
+  { important: true, title: "59. Terrain Generator", detail: "The shop now sells one-shard Terrain Generators. Each activation scans the ocean, expands the camera, reveals outer reefs, and attracts two additional sharks." },
   { title: "60. Storage That Stores", detail: "Bot harvests now merge into organized piles inside the Storage Compartment, with its front wall holding everything visibly in the bin." },
   { title: "61. Wider Bridges", detail: "Every island bridge is now almost twice as wide and has an extra forgiving safe edge, making crossings easier without accidentally entering the water." },
   { title: "62. Scold Bot", detail: "Moved cargo docks and ships into the Automation page and added a Scold Bot that attacks sharks with stern words, speech bubbles, and regular fear pulses." },
   { title: "63. Super Scold Bot", detail: "The Scold Bot can now gain a giant megaphone that blasts every shark away from the raft at once, followed by a three-second cooldown after its fear effect ends." },
   { title: "64. Sunken Raft Expanse", detail: "Terrain Generators now zoom far out and reveal groups of sunken rafts instead of attracting sharks. Rafts surface after three minutes in Survival or five seconds in Creative, then accept bridges from the main raft." },
   { title: "65. Follow Camera & Map", detail: "Normal play now stays closely centered on the player. The pause menu gained a full-map view for checking islands, surfaced rafts, wreck timers, and bridges." },
-  { title: "66. Time Warper", detail: "The Technology Merchant now visits every three minutes and sells a permanent Time Warper. Ten-shard trips can advance wreck timers into the future or restore recorded versions of the player, raft, bridges, crates, and ocean from up to three minutes ago." },
+  { important: true, title: "66. Time Warper", detail: "The Technology Merchant now visits every three minutes and sells a permanent Time Warper. Ten-shard trips can advance wreck timers into the future or restore recorded versions of the player, raft, bridges, crates, and ocean from up to three minutes ago." },
   { title: "67. Raft Network", detail: "Resurfaced rafts now form branching bridge networks instead of every bridge radiating from the main raft. Rafts chain to nearby rafts, while regular branches connect back through built island bridges." },
-  { title: "68. Cosmic Time", detail: "The Time Warper now crosses the entire lifetime of the universe. Repeatable billion-year jumps travel between the Big Bang and Big Crunch, alongside direct endpoint buttons, a return-to-present control, and the original short raft-history jumps." },
+  { important: true, title: "68. Cosmic Time", detail: "The Time Warper now crosses the entire lifetime of the universe. Repeatable billion-year jumps travel between the Big Bang and Big Crunch, alongside direct endpoint buttons, a return-to-present control, and the original short raft-history jumps." },
   { title: "69. Past You", detail: "Backward Time Warper trips now keep the traveler at the departure point while a glowing Past You replays the recorded movement from the restored moment. An arrow points toward echoes outside the camera." },
   { title: "70. Rainbow & Super Crates", detail: "One-percent Rainbow Crates contain 50 of every material, 50 full-heal foods, and 50 Terrain Generators. Rarest of all, 0.2-percent Super Crates contain 100 of everything and bypass ordinary stack limits." },
   { title: "71. Creative Crate Spawner", detail: "Creative Mode gained a K-key crate menu and touch button for spawning Supply, Wooden, Technology, Blood, Rainbow, or Super Crates near the player." },
@@ -474,7 +481,13 @@ const changelogEntries: ChangelogEntry[] = [
   { title: "76. The Emo Shark Phase", detail: "Every shark now has charcoal coloring, black side-swept hair, heavy eyeliner, a gloomy expression, and complete emotional immunity to Scold Bots. Spears still work." },
   { title: "77. Automatic Fisher Bot", detail: "The Automation page gained a Fisher Bot that works from the raft while you explore, catches a fish every twenty seconds, and prioritizes undiscovered species to fill the Fish Index." },
   { title: "78. Fisher Bot Catch Box", detail: "The Fisher Bot now drops its catches into a wooden box on the raft. Miniature versions of the Fish Index artwork are visibly piled inside." },
-  { title: "79. Internet Two-Player Rooms", detail: "The save-file screen gained internet-capable short-code multiplayer rooms. Both players share supplies, catches, purchases, automation, crates, coconuts, and generated terrain, with numbered player announcements." },
+  { important: true, title: "79. Internet Two-Player Rooms", detail: "The save-file screen gained internet-capable short-code multiplayer rooms. Both players share supplies, catches, purchases, automation, crates, coconuts, and generated terrain, with numbered player announcements." },
+  { important: true, title: "80. Spinosaurus vs. the Raft", detail: "Jump one billion years back from the present. A Spinosaurus takes three bites out of your hull before the Time Warper whisks you home for free and restores the raft." },
+  { title: "81. T-Rex on Deck", detail: "A T-Rex now lands on the raft while the Spinosaurus circles below. Look for the taped glasses and the drool." },
+  { title: "82. Watch Your Step", detail: "The T-Rex bites you for one heart. You have 1.3 seconds to dodge the red circle. A Tech Shield can block a bite." },
+  { important: true, title: "83. T-Rex on Your Tail", detail: "The T-Rex chases you across bridges, islands and distant wrecks. Jump overboard and he swims after you. Once the red circle appears, keep moving!" },
+  { title: "84. Changelog Highlights", detail: "Look for pink stars to find the biggest updates in the Complete Changelog." },
+  { title: "85. Collect Your Fisher Bot Catch", detail: "Click the fish box or press Q to collect the bot’s food and materials. Fish stay in the box if their rewards won’t fit. Your own rod catches still pay out immediately." },
 ];
 
 const keys = new Set<Direction>();
@@ -561,12 +574,15 @@ let speedBoostHeld = false;
 let hasFishingRod = false;
 let hasFisherBot = false;
 let nextAutoFishAt = 0;
-let fisherBotCatches: string[] = [];
+let pendingBotFish: string[] = [];
 let hasTimeWarper = false;
 let timeWarperOpen = false;
 let timeSnapshots: TimeSnapshot[] = [];
 let nextTimeSnapshotAt = 0;
 let cosmicTimeYears = PRESENT_UNIVERSE_AGE;
+let dinosaurSeconds = 0;
+let trex: Trex = spawnTrex();
+let trexSpot: BiteSpot | null = null;
 let pastSelfEcho: PastSelfEcho | null = null;
 let creativeCrateMenuOpen = false;
 let fishingUntil = 0;
@@ -626,6 +642,7 @@ let multiplayerReconnectTimer: number | null = null;
 let sharkNetPose: { x: number; y: number; angle: number; speed: number; at: number } | null = null;
 
 interface MultiplayerWorldData {
+  trex?: Trex;
   shark: { x: number; y: number; angle: number; speed: number };
   extraSharks: Array<{ x: number; y: number; angle: number }>;
   sharkDeleted: boolean;
@@ -789,6 +806,10 @@ window.addEventListener("keydown", (event) => {
     toggleShop();
   }
 
+  if (event.key.toLowerCase() === "q" && mode === "playing" && !event.repeat && hasFisherBot) {
+    collectBotFish();
+  }
+
   if (event.key.toLowerCase() === "r" && mode === "playing") {
     event.preventDefault();
     startFishing();
@@ -873,6 +894,13 @@ canvas.addEventListener("pointerdown", (event) => {
     const worldX = camera.x + (x - WIDTH / 2) / zoom;
     const worldY = camera.y + (y - HEIGHT / 2) / zoom;
     if (useHackerToolAt(worldX, worldY)) return;
+    if (hasFisherBot && !homeRaftDeleted) {
+      const box = getFishBox();
+      if (worldX >= box.x && worldX <= box.x + box.width && worldY >= box.y && worldY <= box.y + box.height) {
+        collectBotFish();
+        return;
+      }
+    }
     collectCollectorDrops(worldX, worldY, 30 / zoom);
   }
   else startGame();
@@ -969,6 +997,7 @@ if (changelogList) {
     const item = document.createElement("li");
     const title = document.createElement("h3");
     const detail = document.createElement("p");
+    if (entry.important) item.classList.add("important");
     title.textContent = entry.title;
     detail.textContent = entry.detail;
     item.append(title, detail);
@@ -1608,8 +1637,14 @@ function isValidMultiplayerWorldPose(value: unknown, withSpeed: boolean): boolea
   return !withSpeed || isMultiplayerFiniteNumber(value.speed, 0, MAX_MULTIPLAYER_COORDINATE);
 }
 
+function validTrex(value: unknown): value is Trex {
+  return isMultiplayerRecord(value) && isMultiplayerCoordinate(value.x) && isMultiplayerCoordinate(value.y)
+    && (value["facing"] === 1 || value["facing"] === -1);
+}
+
 function isValidMultiplayerWorldData(value: unknown): value is MultiplayerWorldData {
   return isMultiplayerRecord(value)
+    && (value["trex"] === undefined || validTrex(value["trex"]))
     && isValidMultiplayerWorldPose(value.shark, true)
     && Array.isArray(value.extraSharks)
     && value.extraSharks.length <= MAX_MULTIPLAYER_COLLECTION_ITEMS
@@ -1686,7 +1721,11 @@ function isValidMultiplayerSaveData(value: unknown): value is Partial<SaveData> 
     "chestCount", "terrainGenerators", "terrainLevel",
   ];
   if (!safeIntegers.every((key) => data[key] === undefined || (Number.isSafeInteger(data[key]) && (data[key] as number) >= 0))) return false;
-  const finiteNumbers = ["hearts", "spearDurability", "maxHearts", "cosmicTimeYears"];
+  if (data.trex !== undefined && !validTrex(data.trex)) return false;
+  if (data.trexSpot != null && (!isMultiplayerRecord(data.trexSpot)
+    || !isMultiplayerCoordinate(data.trexSpot.x)
+    || !isMultiplayerCoordinate(data.trexSpot.y))) return false;
+  const finiteNumbers = ["hearts", "spearDurability", "maxHearts", "cosmicTimeYears", "dinosaurSeconds"];
   if (!finiteNumbers.every((key) => data[key] === undefined || isMultiplayerFiniteNumber(data[key], 0))) return false;
   const booleans = [
     "hasCraftingTable", "hasCargoDock", "hasScoldBot", "hasSuperScoldBot", "hasStorageCompartment",
@@ -1733,10 +1772,10 @@ function isValidMultiplayerSaveData(value: unknown): value is Partial<SaveData> 
       || !data.sunkenRafts.every(isValidMultiplayerSunkenRaft))) return false;
   if (data.coconutReadyIn !== undefined && !isMultiplayerNumberArray(data.coconutReadyIn)) return false;
   if (data.animalReadyIn !== undefined && !isMultiplayerNumberArray(data.animalReadyIn)) return false;
-  if (data.fisherBotCatches !== undefined
-    && (!Array.isArray(data.fisherBotCatches)
-      || data.fisherBotCatches.length > MAX_MULTIPLAYER_COLLECTION_ITEMS
-      || !data.fisherBotCatches.every((name) => isMultiplayerSaveString(name, 160)))) return false;
+  if (data.pendingBotFish !== undefined
+    && (!Array.isArray(data.pendingBotFish)
+      || data.pendingBotFish.length > MAX_MULTIPLAYER_COLLECTION_ITEMS
+      || !data.pendingBotFish.every((name) => isMultiplayerSaveString(name, 160)))) return false;
   return true;
 }
 
@@ -2250,6 +2289,7 @@ function applyReducerStateToGlobals(state: MultiplayerState, actor: PlayerId): v
 const multiplayerCrateCatalog = new Map<string, FloatingCrate>();
 
 function applyMultiplayerWorldFrame(payload: WorldFramePayload<MultiplayerWorldData>): void {
+  if (payload.world.trex) trex = { ...payload.world.trex };
   sharkDeleted = payload.world.sharkDeleted;
   sharkNetPose = { ...payload.world.shark, at: elapsed };
   extraSharks = payload.world.extraSharks.map((hunter) => ({ ...hunter, biteCooldownUntil: 0 }));
@@ -2334,9 +2374,12 @@ function applyMultiplayerState(data: Partial<SaveData>): void {
   if (typeof data.hasFishingRod === "boolean") hasFishingRod = data.hasFishingRod;
   if (typeof data.hasFisherBot === "boolean") hasFisherBot = data.hasFisherBot;
   if (typeof data.nextAutoFishIn === "number") nextAutoFishAt = elapsed + Math.max(0, data.nextAutoFishIn);
-  if (Array.isArray(data.fisherBotCatches)) fisherBotCatches = [...data.fisherBotCatches];
+  if (Array.isArray(data.pendingBotFish)) pendingBotFish = [...data.pendingBotFish];
   if (typeof data.hasTimeWarper === "boolean") hasTimeWarper = data.hasTimeWarper;
   if (typeof data.cosmicTimeYears === "number") cosmicTimeYears = data.cosmicTimeYears;
+  if (typeof data.dinosaurSeconds === "number") dinosaurSeconds = data.dinosaurSeconds;
+  trex = validTrex(data.trex) ? { ...data.trex } : spawnTrex();
+  trexSpot = data.trexSpot ?? null;
   if (typeof data.sharkFleeIn === "number") sharkFleeUntil = elapsed + Math.max(0, data.sharkFleeIn);
   if (typeof data.nextShopkeeperIn === "number") nextShopkeeperAt = elapsed + Math.max(0, data.nextShopkeeperIn);
   if (typeof data.shopkeeperRemaining === "number") shopkeeperUntil = elapsed + Math.max(0, data.shopkeeperRemaining);
@@ -2750,7 +2793,7 @@ function startGame(): void {
   hasFishingRod = false;
   hasFisherBot = false;
   nextAutoFishAt = FISHER_BOT_INTERVAL;
-  fisherBotCatches = [];
+  pendingBotFish = [];
   hasTimeWarper = false;
   timeWarperOpen = false;
   timeSnapshots = [];
@@ -3295,6 +3338,12 @@ function useTimeWarper(choice: number): void {
     for (const wreck of sunkenRafts) wreck.raisedAt = Math.min(wreck.raisedAt, elapsed);
     showMessage("DESTINATION: THE BIG CRUNCH — THE LAST MOMENT OF EVERYTHING!", 6);
   }
+  if (shortSeconds === 0) {
+    trex = spawnTrex();
+    trexSpot = null;
+    dinosaurSeconds = 0;
+    if (cosmicTimeYears === DINOSAUR_YEAR) showMessage("T-REX ON DECK! DODGE THE RED CIRCLE!", 4);
+  }
   timeWarperOpen = false;
   nextTimeSnapshotAt = elapsed;
   recordTimeSnapshot(true);
@@ -3526,42 +3575,70 @@ function finishFishing(): void {
   }
   if (!caught) return;
   fishCollection.set(caught.name, (fishCollection.get(caught.name) ?? 0) + 1);
-  fisherBotCatches.push(caught.name);
-
-  let rewardMessage = "+1 snack";
-  if (caught.reward === "snack") addFood(1, 1);
-  if (caught.reward === "snacks") {
-    const snacks = caught.name === "Goldfish" ? 3 : 2;
-    addFood(1, snacks);
-    rewardMessage = `+${snacks} snacks`;
-  }
-  if (caught.reward === "meal") {
-    addFood(99, 1);
-    rewardMessage = "+1 full-heal meal";
-  }
-  if (caught.reward === "king") {
-    addFood(99, 1);
-    addItem("Gold", 2);
-    rewardMessage = "+1 meal and +2 Gold";
-  }
-  if (caught.reward === "duck") {
-    addItem("Technology Shards", 3);
-    rewardMessage = "+3 Technology Shards";
-  }
-  if (caught.reward === "god") {
-    addFood(99, 2);
-    addItem("God Material", 1);
-    rewardMessage = "+2 meals and +1 God Material";
-  }
-  if (caught.reward === "glitched") {
-    addFood(99, 1);
-    addItem("Infernal Material", 2);
-    addItem("Technology Shards", 5);
-    rewardMessage = "+1 meal, +2 Infernal, and +5 Tech";
-  }
+  const rewardMessage = grantFishReward(caught, false);
   showMessage(`CAUGHT: ${caught.name.toUpperCase()}! ${rewardMessage}`, 5);
   burst(fishingBobber.x, fishingBobber.y, caught.color, 24);
   saveGame();
+}
+
+function grantFishReward(fish: FishCatch, requireSpace: boolean): string | null {
+  const items: Record<string, number> = {};
+  let snacks = 0;
+  let meals = 0;
+  switch (fish.reward) {
+    case "snack": snacks = 1; break;
+    case "snacks": snacks = fish.name === "Goldfish" ? 3 : 2; break;
+    case "meal": meals = 1; break;
+    case "king": meals = 1; items["Gold"] = 2; break;
+    case "duck": items["Technology Shards"] = 3; break;
+    case "god": meals = 2; items["God Material"] = 1; break;
+    case "glitched":
+      meals = 1;
+      items["Infernal Material"] = 2;
+      items["Technology Shards"] = 5;
+      break;
+  }
+  if (requireSpace) {
+    // Reserve overflow for the entire catch before granting any part of it.
+    let overflow = Math.max(0, foodHealing.length + snacks + meals - STACK_LIMIT);
+    for (const [name, count] of Object.entries(items)) {
+      overflow += Math.max(0, (inventory.get(name) ?? 0) + count - STACK_LIMIT);
+    }
+    if (overflow > Math.max(0, getChestCapacity() - getChestUsed())) return null;
+  }
+  const parts: string[] = [];
+  if (snacks || meals) {
+    addFood(meals ? 99 : 1, snacks + meals);
+    parts.push(`+${snacks + meals} ${meals ? "meal" : "snack"}${snacks + meals > 1 ? "s" : ""}`);
+  }
+  for (const [name, count] of Object.entries(items)) {
+    addItem(name, count);
+    parts.push(`+${count} ${name}`);
+  }
+  return parts.join(", ");
+}
+
+function collectBotFish(): void {
+  if (craftingOpen || storageOpen || shopOpen || timeWarperOpen || creativeCrateMenuOpen) return;
+  if (blockGuestMultiplayerAction("FISH BOX")) return;
+  if (!pendingBotFish.length) {
+    showMessage("FISH BOX EMPTY • The bot catches a fish every 20 seconds.", 3);
+    return;
+  }
+  const total = pendingBotFish.length;
+  pendingBotFish = pendingBotFish.filter(name => {
+    const fish = fishCatches.find(entry => entry.name === name);
+    return fish && grantFishReward(fish, true) === null;
+  });
+  const collected = total - pendingBotFish.length;
+  if (collected) {
+    const box = getFishBox();
+    burst(box.x + box.width / 2, box.y, "#ffe56b", 16);
+    saveGame();
+  }
+  showMessage(pendingBotFish.length
+    ? `COLLECTED ${collected} • Free up storage for ${pendingBotFish.length} remaining fish.`
+    : `COLLECTED REWARDS FROM ${collected} FISH!`, 4);
 }
 
 function getTotalFishCaught(): number {
@@ -3599,6 +3676,10 @@ function update(dt: number): void {
   // keep running while the host crafts, shops, or fishes, or the guest freezes
   // in open water and can be bitten while unable to move.
   if (multiplayerIsHost && multiplayerConnected) updateHostGuestPlayer(dt);
+  if (cosmicTimeYears === DINOSAUR_YEAR && !homeRaftDeleted) {
+    updateDinosaur(dt);
+    if (mode !== "playing") return;
+  }
   if (multiplayerRoomCode && elapsed >= lastMultiplayerPositionAt + 0.1) {
     lastMultiplayerPositionAt = elapsed;
     if (isGuestMultiplayer()) sendMultiplayerInput();
@@ -3881,6 +3962,7 @@ function broadcastWorldSync(): void {
       ...(crate.material ? { material: { name: crate.material.name, amount: crate.material.amount, color: crate.material.color } } : {}),
     })),
     world: {
+    trex: cosmicTimeYears === DINOSAUR_YEAR ? { ...trex } : undefined,
     shark: { x: shark.x, y: shark.y, angle: shark.angle, speed: getSharkSpeed() },
     extraSharks: extraSharks.map((hunter) => ({ x: hunter.x, y: hunter.y, angle: hunter.angle })),
     sharkDeleted,
@@ -3929,6 +4011,53 @@ function getClosestHostSharkTarget(x: number, y: number): { id: PlayerId; x: num
   return getHostSharkTargets()
     .filter((target) => target.hearts > 0 && !isInSafeZone(target.x, target.y) && !isOnBridge(target.x, target.y))
     .sort((a, b) => distance(x, y, a.x, a.y) - distance(x, y, b.x, b.y))[0];
+}
+
+function spawnTrex(): Trex {
+  return { x: WIDTH / 2 + 60, y: HEIGHT / 2 + 30, facing: -1 };
+}
+
+function updateDinosaur(dt: number): void {
+  const previous = dinosaurSeconds;
+  const cycle = previous - previous % 6;
+  const before = hullAt(dinosaurSeconds);
+  dinosaurSeconds = Math.min(encounterDuration, dinosaurSeconds + dt);
+  const crossed = (time: number) => previous < cycle + time && dinosaurSeconds >= cycle + time;
+  const hull = hullAt(dinosaurSeconds);
+  if (isWorldAuthority()) {
+    const range = (t: BiteSpot) => distance(trex.x, trex.y, t.x, t.y);
+    const target = getHostSharkTargets().filter(t => t.hearts > 0).sort((a, b) => range(a) - range(b))[0];
+    if (crossed(aimAt)) {
+      trexSpot = target && range(target) <= 200 ? { x: target.x, y: target.y } : null;
+      if (multiplayerConnected) saveGame();
+    }
+    // Commit to the marked location until the jaws close, then resume pursuit.
+    const aiming = trexSpot && dinosaurSeconds <= cycle + biteAt;
+    const goal = aiming ? trexSpot : target;
+    if (goal) moveTrex(trex, goal, dt);
+  }
+  if (trexSpot && crossed(biteAt)) {
+    const spot = trexSpot;
+    burst(spot.x, spot.y, "#91faff", 14);
+    if (isWorldAuthority()) {
+      const victim = getHostSharkTargets().find(t => t.hearts > 0 && elapsed >= t.invincibleUntil
+        && distance(t.x, t.y, spot.x, spot.y) <= biteRadius);
+      if (victim && distance(trex.x + trex.facing * 55, trex.y - 40, spot.x, spot.y) <= biteRadius) handleBite(spot, victim.id, "trex");
+    }
+  }
+  if (crossed(recoverAt)) trexSpot = null;
+  if (hull < before) {
+    const raft = getRaftBounds();
+    burst(raft.x, raft.y + raft.height / 2, "#ffba60", 22);
+    burst(raft.x, raft.y + raft.height / 2, "#abffff", 16);
+    showMessage(hull ? "CRUNCH! SPINOSAURUS BIT THE RAFT!" : "HULL BREACHED! EMERGENCY WARP…", 2);
+  }
+  if (dinosaurSeconds >= encounterDuration && isWorldAuthority()) {
+    cosmicTimeYears = PRESENT_UNIVERSE_AGE;
+    dinosaurSeconds = 0;
+    showMessage("BACK IN THE PRESENT! RAFT RESTORED.", 4);
+    saveGame();
+  }
 }
 
 function updateShark(dt: number): void {
@@ -4056,7 +4185,13 @@ function drawLightning(): void {
   ctx.restore();
 }
 
-function handleSharkBite(attacker: SharkEntity, targetId = getMultiplayerPlayerId(), attackerId = "shark-main"): void {
+function handleSharkBite(attacker: SharkEntity, targetId: PlayerId, attackerId: string): void {
+  attacker.biteCooldownUntil = elapsed + 2.2;
+  handleBite(attacker, targetId, attackerId);
+}
+
+function handleBite(attacker: BiteSpot, targetId: PlayerId, attackerId: string): void {
+  const trex = attackerId === "trex";
   if (multiplayerIsHost && hasActiveMultiplayerVoyage()) {
     multiplayerReducerState = createMultiplayerStateFromGlobals(multiplayerHostRevision);
     const carriedBeforeHit = [...multiplayerReducerState.players[targetId].carriedCrateIds];
@@ -4065,7 +4200,6 @@ function handleSharkBite(attacker: SharkEntity, targetId = getMultiplayerPlayerI
       kind: "shark.hit", requestId: crypto.randomUUID(), actor: "p1", target: targetId,
       attackerId, attackId: `${attackerId}-${Math.floor(elapsed * 1000)}`,
     }, multiplayerReducerRuntime);
-    attacker.biteCooldownUntil = elapsed + 2.2;
     if (!result.accepted) return;
     const target = result.state.players[targetId];
     if (result.effect === "damage") {
@@ -4102,17 +4236,16 @@ function handleSharkBite(attacker: SharkEntity, targetId = getMultiplayerPlayerI
     persistCurrentHostMultiplayerState();
     return;
   }
-  attacker.biteCooldownUntil = elapsed + 2.2;
   if (gameKind === "creative") {
     player.hearts = maxHearts;
     player.invincibleUntil = elapsed + 1.5;
-    showMessage("CREATIVE MODE: THE SHARKS CANNOT HURT YOU!", 2.5);
+    showMessage(trex ? "CREATIVE MODE: T-REX CANNOT HURT YOU!" : "CREATIVE MODE: THE SHARKS CANNOT HURT YOU!", 2.5);
     burst(attacker.x, attacker.y, "#d091ff", 18);
     return;
   }
   if (elapsed < shieldUntil) {
     shieldUntil = 0;
-    showMessage("THE TECH SHIELD BLOCKED THE SHARK!", 2.4);
+    showMessage(trex ? "THE TECH SHIELD BLOCKED THE T-REX!" : "THE TECH SHIELD BLOCKED THE SHARK!", 2.4);
     burst(attacker.x, attacker.y, "#6ffaff", 20);
     return;
   }
@@ -4122,7 +4255,7 @@ function handleSharkBite(attacker: SharkEntity, targetId = getMultiplayerPlayerI
   player.x = WIDTH / 2;
   player.y = HEIGHT / 2;
   burst(attacker.x, attacker.y, "#ff7890", 20);
-  showMessage(lostCrates > 0 ? `CHOMP! LOST ${lostCrates} CRATE${lostCrates === 1 ? "" : "S"}!` : "CHOMP! You scrambled back onto the raft.", 3.8);
+  showMessage(lostCrates > 0 ? `CHOMP! LOST ${lostCrates} CRATE${lostCrates === 1 ? "" : "S"}!` : trex ? "CHOMP! T-REX BIT YOU!" : "CHOMP! You scrambled back onto the raft.", 3.8);
   if (player.hearts <= 0) {
     mode = "gameOver";
     keys.clear();
@@ -4631,7 +4764,7 @@ function collectHackerTargets(worldX: number, worldY: number): HackerTarget[] {
       clipboard: { kind: "build", build: "fisher-bot", label: "FISHER BOT" },
       remove: () => {
         hasFisherBot = false;
-        fisherBotCatches = [];
+        pendingBotFish = [];
       },
     });
   }
@@ -5637,16 +5770,18 @@ function craftFisherBot(): void {
 function updateFisherBot(): void {
   if (isGuestMultiplayer()) return;
   if (!hasFisherBot || elapsed < nextAutoFishAt) return;
+  if (pendingBotFish.length >= MAX_MULTIPLAYER_COLLECTION_ITEMS) return;
   const undiscovered = fishCatches.filter((fish) => (fishCollection.get(fish.name) ?? 0) === 0);
   const pool = undiscovered.length > 0 ? undiscovered : fishCatches;
   const caught = pool[Math.floor(Math.random() * pool.length)];
   nextAutoFishAt = elapsed + FISHER_BOT_INTERVAL;
   if (!caught) return;
   fishCollection.set(caught.name, (fishCollection.get(caught.name) ?? 0) + 1);
+  pendingBotFish.push(caught.name);
   const bot = getFisherBotPosition();
   burst(bot.lineX, bot.lineY, caught.color, 18);
   if (elapsed >= messageUntil) {
-    showMessage(`FISHER BOT CAUGHT: ${caught.name.toUpperCase()}! INDEX ${fishCollection.size}/${fishCatches.length}`, 4);
+    showMessage(`FISHER BOT CAUGHT: ${caught.name.toUpperCase()}! PRESS Q TO COLLECT`, 4);
   }
   saveGame();
 }
@@ -6271,12 +6406,17 @@ function draw(): void {
   drawCrates(false);
   drawCargoShips();
   drawRaft();
+  if (cosmicTimeYears === DINOSAUR_YEAR && !homeRaftDeleted) {
+    const raft = getRaftBounds();
+    drawDinosaur(ctx, raft.x, raft.y + raft.height / 2, dinosaurSeconds);
+  }
   drawScoldBot();
   drawCollectorBots();
   drawCollectorDrops(true);
   if (hasStorageCompartment) drawStorageCompartmentFront();
   drawCrates(true);
   drawShopkeeper();
+  if (cosmicTimeYears === DINOSAUR_YEAR && !homeRaftDeleted) drawTrex(ctx, trex, dinosaurSeconds, trexSpot, !isInSafeZone(trex.x, trex.y) && !oceanDeleted);
   if (elapsed < sharkDecoyUntil) drawDecoy();
   drawFishingLine();
   drawPlayer();
@@ -6296,7 +6436,7 @@ function draw(): void {
   if (timeWarperOpen) drawTimeWarperMenu();
   if (creativeCrateMenuOpen) drawCreativeCrateMenu();
   if (mode === "ready") drawOverlay("SHARKS IN THE WATER", "Every minute, a new supply crate drops.", "PRESS SPACE OR TAP TO BEGIN");
-  if (mode === "gameOver") drawOverlay("LOST AT SEA", "The shark got all three bites.", "PRESS SPACE OR TAP TO TRY AGAIN");
+  if (mode === "gameOver") drawOverlay("LOST AT SEA", "You ran out of hearts.", "PRESS SPACE OR TAP TO TRY AGAIN");
   if (mode === "paused" && mapOpen) drawMapViewLabel();
   else if (mode === "paused") drawOverlay("PAUSED", restoredAutosave ? "Autosave restored. Your voyage is ready." : "The ocean is frozen for now.", "PRESS P, ESCAPE, OR TAP TO RESUME");
   drawSavingIndicator();
@@ -6976,12 +7116,13 @@ function drawFisherBot(): void {
   ctx.restore();
 }
 
-function drawFisherBotCatchBox(): void {
+function getFishBox() {
   const raft = getRaftBounds();
-  const x = raft.x + 78;
-  const y = raft.y + raft.height - 112;
-  const width = 118;
-  const height = 64;
+  return { x: raft.x + 78, y: raft.y + raft.height - 112, width: 118, height: 64 };
+}
+
+function drawFisherBotCatchBox(): void {
+  const { x, y, width, height } = getFishBox();
   ctx.save();
   ctx.fillStyle = isNightmareLevel() ? "#1a070b" : "#704522";
   ctx.strokeStyle = isNightmareLevel() ? "#9b1930" : "#d49a52";
@@ -6997,7 +7138,7 @@ function drawFisherBotCatchBox(): void {
   ctx.beginPath();
   ctx.rect(x + 8, y + 7, width - 16, height - 18);
   ctx.clip();
-  const visibleCatches = fisherBotCatches.slice(-8);
+  const visibleCatches = pendingBotFish.slice(-8);
   visibleCatches.forEach((name, index) => {
     const fish = fishCatches.find((entry) => entry.name === name);
     if (!fish) return;
@@ -7010,7 +7151,7 @@ function drawFisherBotCatchBox(): void {
   ctx.fillStyle = isNightmareLevel() ? "#ff7386" : "#ffe56b";
   ctx.font = "900 8px Trebuchet MS";
   ctx.textAlign = "center";
-  ctx.fillText(fisherBotCatches.length > 0 ? `FISH BOX ×${fisherBotCatches.length}` : "FISH BOX • EMPTY", x + width / 2, y + height - 5);
+  ctx.fillText(pendingBotFish.length > 0 ? `[Q] COLLECT ×${pendingBotFish.length}` : "FISH BOX • EMPTY", x + width / 2, y + height - 5);
   ctx.restore();
 }
 
@@ -8013,6 +8154,17 @@ function drawHud(): void {
   ctx.fillStyle = nightmare ? "#ffb3b3" : "#ffffff";
   ctx.font = "900 22px Trebuchet MS";
   ctx.textAlign = "left";
+  if (cosmicTimeYears === DINOSAUR_YEAR && !homeRaftDeleted) {
+    const hull = hullAt(dinosaurSeconds);
+    ctx.fillStyle = "#102339";
+    roundedRect(12, 90, 224, 36, 9);
+    ctx.fill();
+    ctx.fillStyle = hull <= 1 ? "#ff8475" : "#ffda76";
+    ctx.font = "900 16px Trebuchet MS";
+    ctx.fillText(`SPINOSAURUS  •  HULL ${hull}/3`, 24, 114);
+    ctx.fillStyle = nightmare ? "#ffb3b3" : "#ffffff";
+    ctx.font = "900 22px Trebuchet MS";
+  }
   const modeTag = nightmare ? "  NIGHTMARE" : gameKind === "creative" ? "  CREATIVE" : "  SURVIVAL";
   ctx.fillText(`${raftName.toUpperCase()}  •  LV.${raftLevel}${modeTag}${isHacker ? "  [HACKER]" : ""}`, 20, 31, 390);
   ctx.font = "900 18px Trebuchet MS";
@@ -9054,9 +9206,12 @@ function createSaveData(): SaveData {
     hasFishingRod,
     hasFisherBot,
     nextAutoFishIn: Math.max(0, nextAutoFishAt - elapsed),
-    fisherBotCatches,
+    pendingBotFish,
     hasTimeWarper,
     cosmicTimeYears,
+    dinosaurSeconds,
+    trex: { ...trex },
+    trexSpot,
     fishCollection: [...fishCollection.entries()],
     terrainGenerators,
     terrainLevel,
@@ -9218,10 +9373,13 @@ function restoreAutosave(): void {
     hasFishingRod = data.hasFishingRod === true;
     hasFisherBot = data.hasFisherBot === true && craftingTableLevel >= TECHNO_CRAFTING_LEVEL;
     nextAutoFishAt = elapsed + Math.max(0, data.nextAutoFishIn ?? FISHER_BOT_INTERVAL);
-    fisherBotCatches = Array.isArray(data.fisherBotCatches)
-      ? data.fisherBotCatches.filter((name): name is string => typeof name === "string" && fishCatches.some((fish) => fish.name === name))
+    pendingBotFish = Array.isArray(data.pendingBotFish)
+      ? data.pendingBotFish.filter((name): name is string => typeof name === "string" && fishCatches.some((fish) => fish.name === name))
       : [];
     hasTimeWarper = data.hasTimeWarper === true;
+    trex = validTrex(data.trex) ? { ...data.trex } : spawnTrex();
+    trexSpot = data.trexSpot ?? null;
+    dinosaurSeconds = clamp(data.dinosaurSeconds ?? 0, 0, encounterDuration);
     cosmicTimeYears = clamp(data.cosmicTimeYears ?? PRESENT_UNIVERSE_AGE, 0, BIG_CRUNCH_YEAR);
     timeWarperOpen = false;
     creativeCrateMenuOpen = false;

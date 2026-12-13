@@ -76,6 +76,8 @@ const GAMES: BigGame[] = [
   { id: "end-of-the-world", name: "End of the World", path: "../games7/end-of-the-world/index.html", hubs: ["Games 7"], blurb: "A giant meteor hits in one hour. Dig a bunker big enough for everybody in the world.", secret: () => flag("end-of-the-world-unlocked") },
 
   { id: "pet-the-cat", name: "Pet the Cat", path: "../games8/pet-the-cat/index.html", hubs: ["Games 8"], blurb: "Collect fur to hire Cat Ladies or save up for a breadstick." },
+  { id: "simulate-things", name: "Simulate Things", path: "../games8/simulate-things/index.html", hubs: ["Games 8"], blurb: "Name a planet, speed up time and see what survives a random disaster." },
+  { id: "game-of-elsa", name: "Stranger Things", path: "../games8/game-of-elsa/index.html", hubs: ["Games 8"], blurb: "Escape the lab as Eleven and find your way through the woods.", secret: () => false },
   { id: "pocket-panic", name: "Pocket Panic", path: "../games8/index.html", hubs: ["Games 8"], blurb: "Bounce past the bumpers and sink the 8 ball in the gold pocket. Can you clear all eight tables?" },
 
   { id: "gem-smasher", name: "Gem Smasher", path: "./gem-smasher/index.html", hubs: ["BIG games"], blurb: "Smash the gems in the dark before they fade away!", secret: () => false },

@@ -59,10 +59,15 @@ const cat = path("M-21 5V-21L-9 -13Q0 -17 9 -13L21 -21V5Q21 20 0 20T-21 5", gold
 const heart = path("M0 18C-50 -17 -9 -24 0 -9C9 -24 50 -17 0 18", pink);
 
 const bigArt: Record<string, [string, string]> = {
+  "simulate-things": ["#100f2a",
+    dot(38, 20, 2, gold) + dot(195, 60, 2, pink) + dot(176, 21, 9, gold)
+    + move("bob", dot(120, 40, 34, "#488bff") + path("M90 26L110 10L125 14L119 24L106 29L104 44L94 41ZM129 38L150 29L153 43L140 48L130 67L122 53Z", "#54e4a8")
+      + line("M88 38C27 82 201 39 151 30", "#fff0bc"))],
   "pet-the-cat": ["#fff",
     `<image href="${tabby}" x="49" width="142" height="80"/>`
     + at(29, 39, move("pulse", heart), .72)
     + move("bob", label(199, 48, "z", "#735099") + label(217, 32, "Z", "#735099", 24))],
+  "game-of-elsa": ["#292059", at(120, 41, move("hop", cat)) + label(54, 34, "★", gold, 24) + label(183, 54, "★", pink, 30)],
   "pocket-panic": ["#047257",
     dot(203, 40, 25, gold) + dot(203, 40, 21, ink) + dot(114, 15, 11, pink) + dot(114, 65, 11, pink)
     + at(39, 40, move("swap", dot(0, 0, 17, "#10121e") + dot(0, 0, 11, ice) + label(0, 6, "8", ink, 16)))],

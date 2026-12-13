@@ -124,8 +124,7 @@ function claimRandom(selector: string): HTMLElement | undefined {
 }
 
 // A system that's still RUNNING. Every attack, cracking or exploding, only
-// goes for these, so the seven Monitor letters hit seven different systems
-// and exactly one is left standing for "System" to supercharge.
+// goes for these, so each hit lands on a different system.
 function randomRunningSystem(): HTMLElement | undefined {
   return claimRandom(".dev-system:not(.is-unstable):not(.is-exploded):not(.is-supercharged)");
 }
@@ -543,7 +542,7 @@ const wait = (ms: number): Promise<void> => new Promise((resolve) => window.setT
 
 // The first O in "Monitor" pops out and grows into a hula hoop. A random
 // system sprouts hands, grabs it and tries to hula hoop. It can't. FAIL, the
-// whole screen blows up, and when the smoke clears only that one is gone.
+// whole screen blows up, and other systems go with it.
 function installHulaHoop(): void {
   const letter = document.getElementById("dev-hoop-o");
   if (!letter) return;
@@ -653,7 +652,7 @@ async function hulaHoopFail(letter: HTMLElement, target: HTMLElement): Promise<v
   document.body.appendChild(fail);
   await wait(1300);
 
-  // 6. The whole screen explodes… but only the hula hooper is really gone.
+  // 6. The whole screen explodes.
   const flash = document.createElement("div");
   flash.className = "dev-screen-boom";
   document.body.appendChild(flash);
@@ -672,6 +671,14 @@ async function hulaHoopFail(letter: HTMLElement, target: HTMLElement): Promise<v
   );
   fail.remove();
   explode(target);
+  // Each letter accounts for one hit. Chain the extra hits here so System
+  // always has one survivor, even when new hubs join the monitor.
+  const extraHits = SYSTEMS.length - MONITOR_LETTER_IDS.length - 1;
+  for (let i = 0; i < extraHits; i++) {
+    const next = randomRunningSystem();
+    if (!next) break;
+    window.setTimeout(() => explode(next), (i + 1) * 300);
+  }
   window.setTimeout(() => flash.remove(), 1200);
   letter.classList.remove("is-flying");
 }
@@ -851,8 +858,7 @@ async function smash(letter: HTMLElement, target: HTMLElement): Promise<void> {
   letter.classList.remove("is-flying");
 }
 
-// Seven letters in "Monitor" and eight systems, so one is always left
-// running. That's what "System" is for. Once every Monitor letter has been
+// The last running system gets supercharged. Once every Monitor letter has been
 // used, clicking it makes the letters wave: S, S and E go up while Y, T and M
 // go down, then swap, five times. Three wheels appear, start turning, and
 // roll onto whichever system is still running, which turns blue:

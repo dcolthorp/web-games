@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-simulation-only>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulate Things</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Games 8</a>
+    <h1>Simulate Things</h1>
+    <span id="time"></span>
+  </header>
+  <main>
+    <section class="space">
+      <label><input aria-label="Planet name" maxlength="22" value="Aurelia" placeholder="Name your planet" autocomplete="off"><span aria-hidden="true">✎</span></label>
+      <canvas width="680" height="360" aria-label="A rotating planet with changing oceans, ice, forests and clouds"></canvas>
+      <div class="camera" role="group" aria-label="View planet">
+        <button id="out" aria-label="Zoom out">−</button>
+        <output id="zoom">1×</output>
+        <button id="in" aria-label="Zoom in">+</button>
+      </div>
+      <div class="habitats" role="group" aria-label="Habitat">
+        <button id="planet">Planet</button>
+        <button id="dive">Ocean life</button>
+        <button id="land">Land life</button>
+      </div>
+      <p id="report" role="status"></p>
+    </section>
+    <section class="console" aria-label="Planet conditions">
+      <div class="evolution">
+        <span id="population"></span>
+        <span id="ecology"></span>
+        <span id="mutation"></span>
+      </div>
+      <div id="readings"></div>
+      <div class="controls">
+        <div id="speeds" role="group" aria-label="Time speed"></div>
+        <button id="disaster"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22Z" fill="currentColor"/><path stroke="#ff967e" stroke-width="2.4" d="M12 9v6m0 2v2"/></svg> Random disaster</button>
+      </div>
+    </section>
+    <section class="discoveries" aria-label="Life discoveries">
+      <h2>Life discoveries</h2>
+      <div id="species"></div>
+    </section>
+    <footer>Each visit creates a new planet. Nothing is saved.</footer>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
