@@ -34,6 +34,9 @@ import { installForceRefreshHotkey } from "../../shared/forceRefreshHotkey";
 import { installOofShortcut } from "../../shared/oofShortcut";
 import { isGigantic } from "../../shared/bigGames";
 import { isThisGameSupercharged } from "../../shared/superchargedHub";
+import { keepSaveFile, restoreSaveFile } from "../../shared/saveFile";
+import { createMazeBuilder } from "./builder";
+import { readAuthorName, renderViewPanel, reportBeat, type GalleryEntry, type ViewTab } from "./gallery";
 
 installOofShortcut();
 import {
@@ -52,6 +55,7 @@ import {
   featureAt,
   getFeatureDefinition,
   getFeatureDefinitions,
+  normalizeMazeMap,
   pointKey,
   samePoint,
   terrainTileAt,
@@ -249,29 +253,11 @@ if (!(createPanelElement instanceof HTMLElement)) {
 }
 const createPanel: HTMLElement = createPanelElement;
 
-const createPanelTitleElement = document.getElementById("create-panel-title");
-if (!(createPanelTitleElement instanceof HTMLHeadingElement)) {
-  throw new Error("Missing create panel title");
+const builderReturnButton = document.getElementById("builder-return-btn");
+if (!(builderReturnButton instanceof HTMLButtonElement)) {
+  throw new Error("Missing back to builder button");
 }
-const createPanelTitleEl: HTMLHeadingElement = createPanelTitleElement;
-
-const createPanelDescriptionElement = document.getElementById("create-panel-description");
-if (!(createPanelDescriptionElement instanceof HTMLParagraphElement)) {
-  throw new Error("Missing create panel description");
-}
-const createPanelDescriptionEl: HTMLParagraphElement = createPanelDescriptionElement;
-
-const createPanelHintElement = document.getElementById("create-panel-hint");
-if (!(createPanelHintElement instanceof HTMLParagraphElement)) {
-  throw new Error("Missing create panel hint");
-}
-const createPanelHintEl: HTMLParagraphElement = createPanelHintElement;
-
-const createFeatureListElement = document.getElementById("create-feature-list");
-if (!(createFeatureListElement instanceof HTMLDivElement)) {
-  throw new Error("Missing create feature list");
-}
-const createFeatureList: HTMLDivElement = createFeatureListElement;
+const builderReturnBtn: HTMLButtonElement = builderReturnButton;
 
 const playButton = document.getElementById("play-btn");
 if (!(playButton instanceof HTMLButtonElement)) {
@@ -600,7 +586,88 @@ function canMoveTo(nx: number, ny: number, dx: number, dy: number): boolean {
     return false;
   }
 
+  if (isNoGoingBack() && visitedSquares.has(visitKey(nx, ny, axis))) {
+    return false;
+  }
+
   return true;
+}
+
+// ---- Conditions (rules for the whole maze, made in the Maze Builder) ----
+
+/** No Going Back: squares you've stepped on. A bridge counts once going over and once going under. */
+let visitedSquares = new Set<string>();
+
+/** Step Limit: how many steps you've taken in this maze. */
+let stepsTaken = 0;
+const stepsHudEl = document.getElementById("steps-hud") as HTMLParagraphElement;
+
+function stepLimit(): number {
+  const limit = state.level?.map.conditions?.stepLimit ?? 0;
+  return limit > 0 ? limit : 0;
+}
+
+function isOutOfSteps(): boolean {
+  const limit = stepLimit();
+  return limit > 0 && stepsTaken >= limit;
+}
+
+function updateStepsHud(): void {
+  const limit = stepLimit();
+  stepsHudEl.classList.toggle("hidden", limit === 0);
+  if (limit === 0) return;
+  const left = Math.max(0, limit - stepsTaken);
+  stepsHudEl.textContent = `Steps left: ${left} of ${limit}`;
+  stepsHudEl.classList.toggle("is-low", left <= Math.max(5, Math.ceil(limit / 10)));
+}
+
+/** A line telling the player which conditions this maze has. */
+function conditionsText(level: NormalizedMazeMap): string {
+  const parts: string[] = [];
+  if (level.map.conditions?.noRevisit) parts.push("No Going Back! You can't step on a square twice.");
+  const limit = level.map.conditions?.stepLimit ?? 0;
+  if (limit > 0) parts.push(`Step Limit: you only get ${limit} steps.`);
+  return parts.length > 0 ? `Condition: ${parts.join(" ")}` : "";
+}
+
+function isNoGoingBack(): boolean {
+  return state.level?.map.conditions?.noRevisit === true;
+}
+
+function visitKey(x: number, y: number, axis: Axis | null): string {
+  return axis && getBridgeAt(state.level, x, y) ? `${x},${y},${axis}` : `${x},${y}`;
+}
+
+function isStuck(): boolean {
+  const steps: readonly [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  return !steps.some(([dx, dy]) =>
+    canMoveTo(state.player.x + dx, state.player.y + dy, dx, dy)
+  );
+}
+
+function drawVisitedSquares(drawCtx: CanvasRenderingContext2D): void {
+  if (!isNoGoingBack()) return;
+  drawCtx.save();
+  drawCtx.fillStyle = "rgba(207, 43, 84, 0.28)";
+  drawCtx.strokeStyle = "rgba(207, 43, 84, 0.6)";
+  drawCtx.lineWidth = 2;
+  const drawn = new Set<string>();
+  for (const key of visitedSquares) {
+    const [x, y] = key.split(",").map(Number) as [number, number];
+    if (drawn.has(`${x},${y}`)) continue;
+    drawn.add(`${x},${y}`);
+    const px = x * TILE_SIZE;
+    const py = y * TILE_SIZE;
+    drawCtx.fillRect(px, py, TILE_SIZE, TILE_SIZE);
+    const m = TILE_SIZE * 0.3;
+    drawCtx.beginPath();
+    drawCtx.moveTo(px + m, py + m);
+    drawCtx.lineTo(px + TILE_SIZE - m, py + TILE_SIZE - m);
+    drawCtx.moveTo(px + TILE_SIZE - m, py + m);
+    drawCtx.lineTo(px + m, py + TILE_SIZE - m);
+    drawCtx.stroke();
+  }
+  drawCtx.restore();
 }
 
 function showDescriptionReplayButton(): void {
@@ -686,6 +753,7 @@ function loadLevel(index: number): void {
   hideCompletionOverlay();
   hideLevelSelector();
   hideStartMenu();
+  updateBuilderReturnButton();
 
   updatePlayerVisibility();
 
@@ -720,14 +788,28 @@ function tryMove(dx: number, dy: number): void {
     return;
   }
 
+  if (isOutOfSteps()) {
+    statusEl.textContent = "Out of steps! Press Reset Level to try again.";
+    return;
+  }
+
   const nx = state.player.x + dx;
   const ny = state.player.y + dy;
   if (!canMoveTo(nx, ny, dx, dy)) {
+    if (isNoGoingBack() && isWalkable(nx, ny) && visitedSquares.has(visitKey(nx, ny, axisFromDelta(dx, dy)))) {
+      statusEl.textContent = "No going back! You already stepped there.";
+    }
     return;
   }
 
   state.player.x = nx;
   state.player.y = ny;
+  visitedSquares.add(visitKey(nx, ny, axisFromDelta(dx, dy)));
+  stepsTaken += 1;
+  updateStepsHud();
+  if (statusEl.textContent?.startsWith("No going back!")) {
+    statusEl.textContent = "Condition: No Going Back! You can't step on a square twice.";
+  }
 
   const moveAxis = axisFromDelta(dx, dy);
   const feature = featureAt(level, { x: nx, y: ny });
@@ -759,6 +841,7 @@ function tryMove(dx: number, dy: number): void {
         state.player = { ...destination.position };
         state.playerCrossingAxis = null;
         state.portalLock = destination.id;
+        visitedSquares.add(visitKey(destination.position.x, destination.position.y, null));
         statusEl.textContent = "WHOOSH. Portal jump.";
       }
     }
@@ -788,7 +871,12 @@ function tryMove(dx: number, dy: number): void {
     } else {
       statusEl.textContent = "LEVEL COMPLETE";
       showCompletionOverlay();
+      if (state.levelIndex === CUSTOM_LEVEL_INDEX) onCustomMazeBeaten();
     }
+  } else if (isOutOfSteps()) {
+    statusEl.textContent = "Out of steps! Press Reset Level to try again.";
+  } else if (isNoGoingBack() && isStuck()) {
+    statusEl.textContent = "You're stuck! Nowhere new to step. Press Reset Level.";
   }
 
   draw();
@@ -1364,6 +1452,7 @@ function drawScene(): void {
       drawTerrainCell(sceneCtx, x, y);
     }
   }
+  drawVisitedSquares(sceneCtx);
 
   for (const feature of state.level.map.features) {
     drawFeature(sceneCtx, feature);
@@ -1430,60 +1519,11 @@ function renderLevelSelector(): void {
   }
 }
 
-function summarizeFeatureProperties(definition: FeatureDefinition): string {
-  if (definition.properties.length === 0) {
-    return "No extra properties";
-  }
-
-  return definition.properties.map((property) => property.label).join(" • ");
-}
-
-function renderCreateFeatureDetail(kind: FeatureKind): void {
-  const definition = getFeatureDefinition(kind);
-  createPanelTitleEl.textContent = definition.label;
-  createPanelDescriptionEl.textContent = definition.description;
-  createPanelHintEl.textContent =
-    definition.graphics.annotationHint ??
-    `Placement: ${definition.placement.notes.join(" ")}`;
-
-  const featureButtons = Array.from(
-    createFeatureList.querySelectorAll<HTMLButtonElement>(".create-feature-btn")
-  );
-  for (const button of featureButtons) {
-    button.classList.toggle("is-selected", button.dataset["featureKind"] === kind);
-  }
-}
-
-function renderCreatePanel(): void {
-  const definitions = getFeatureDefinitions();
-  createFeatureList.innerHTML = definitions
-    .map((definition) => {
-      const summary = summarizeFeatureProperties(definition);
-      return `<button class="create-feature-btn" type="button" data-feature-kind="${definition.kind}" role="listitem"><span class="create-feature-label">${definition.label}</span><span class="create-feature-meta">${summary}</span></button>`;
-    })
-    .join("");
-
-  const featureButtons = Array.from(
-    createFeatureList.querySelectorAll<HTMLButtonElement>(".create-feature-btn")
-  );
-  for (const button of featureButtons) {
-    button.addEventListener("click", () => {
-      const featureKind = button.dataset["featureKind"];
-      if (!featureKind || !isFeatureKind(featureKind)) {
-        return;
-      }
-
-      renderCreateFeatureDetail(featureKind);
-    });
-  }
-
-  const firstDefinition = definitions[0];
-  if (firstDefinition) {
-    renderCreateFeatureDetail(firstDefinition.kind);
-  }
-}
-
 function handleKeydown(event: KeyboardEvent): void {
+  if (mazeBuilder.isOpen()) {
+    return;
+  }
+
   if (event.key === "Escape") {
     hideLevelSelector();
     return;
@@ -1562,7 +1602,17 @@ function setupTouchControls(): void {
   }
 }
 
+function updateBuilderReturnButton(): void {
+  updateStepsHud();
+  const custom = state.levelIndex === CUSTOM_LEVEL_INDEX;
+  const gallery = custom && playingGallery !== null;
+  builderReturnBtn.classList.toggle("hidden", !custom);
+  builderReturnBtn.textContent = gallery ? "Back to Mazes" : "Back to Builder";
+  nextLevelBtn.textContent = gallery ? "BACK TO MAZES" : custom ? "BACK TO BUILDER" : "NEXT LEVEL";
+}
+
 function showCompletionOverlay(): void {
+  updateBuilderReturnButton();
   completionOverlay.classList.add("is-visible");
   completionOverlay.setAttribute("aria-hidden", "false");
 }
@@ -1573,6 +1623,10 @@ function hideCompletionOverlay(): void {
 }
 
 resetBtn.addEventListener("click", () => {
+  if (state.levelIndex === CUSTOM_LEVEL_INDEX && customLevel) {
+    loadCustomMaze(customLevel);
+    return;
+  }
   loadLevel(state.levelIndex);
 });
 
@@ -1581,18 +1635,168 @@ playBtn.addEventListener("click", () => {
   loadLevel(0);
 });
 
+// ---- Your own mazes (the Maze Builder) ----
+
+const CUSTOM_LEVEL_INDEX = -2;
+const CUSTOM_MAP_ID_FOR_GALLERY = 901;
+let customLevel: NormalizedMazeMap | null = null;
+let customTesting = false;
+
+const BUILDER_SAVE_NAME = "oumg-builder";
+const BUILDER_SAVE_PREFIX = "oumg-builder-";
+void restoreSaveFile(BUILDER_SAVE_NAME, BUILDER_SAVE_PREFIX).then(() => {
+  keepSaveFile(BUILDER_SAVE_NAME, BUILDER_SAVE_PREFIX);
+});
+
+const mazeBuilder = createMazeBuilder({
+  storage: localStorage,
+  onPlay: (map, testing, note) => {
+    let level: NormalizedMazeMap;
+    try {
+      level = normalizeMazeMap(map);
+    } catch {
+      return;
+    }
+    mazeBuilder.close();
+    playingGallery = null;
+    customTesting = testing;
+    loadCustomMaze(level);
+    if (note) statusEl.textContent = `TEST RUN (not saved). ${note}`;
+  },
+  onMenu: () => {
+    stopAllLevelAudio();
+    startMenuMessageEl.textContent = "Play the levels, build your own maze, or play the mazes you made.";
+    showStartMenu();
+  },
+});
+
+function openMazeBuilder(): void {
+  stopAllLevelAudio();
+  hideCompletionOverlay();
+  hideLevelSelector();
+  hideStartMenu();
+  mazeBuilder.open();
+}
+
+function loadCustomMaze(level: NormalizedMazeMap): void {
+  stopMazeXTransmission();
+  stopAllLevelAudio();
+  rotorOpenById.clear();
+  breakableBrokenById.clear();
+  customLevel = level;
+  state.level = level;
+  state.levelIndex = CUSTOM_LEVEL_INDEX;
+  state.player = { ...level.map.markers.start };
+  state.won = false;
+  state.rotationQuarter = 0;
+  state.controlsReversed = false;
+  state.playerCrossingAxis = null;
+  state.playerHiddenUnderBridge = false;
+  state.portalLock = null;
+  state.wellOpenUntil = {};
+  stopWellTicker();
+
+  const sceneWidth = level.cols * TILE_SIZE * GIANT;
+  const sceneHeight = level.rows * TILE_SIZE * GIANT;
+  const stageSize = Math.max(sceneWidth, sceneHeight) / GIANT;
+  sceneCanvas.width = sceneWidth;
+  sceneCanvas.height = sceneHeight;
+  canvas.width = stageSize;
+  canvas.height = stageSize;
+
+  levelNameEl.textContent = level.map.name;
+  subtitleEl.textContent = customTesting ? `${level.map.name} (test run)` : level.map.name;
+  statusEl.textContent = customTesting
+    ? "TEST RUN (not saved). Use arrow keys, WASD, or tap the controls."
+    : "Your maze! Use arrow keys, WASD, or tap the controls.";
+  visitedSquares = new Set([visitKey(level.map.markers.start.x, level.map.markers.start.y, null)]);
+  stepsTaken = 0;
+  const rules = conditionsText(level);
+  if (rules) {
+    statusEl.textContent = `${customTesting ? "TEST RUN. " : ""}${rules}`;
+  }
+  hideCompletionOverlay();
+  hideLevelSelector();
+  hideStartMenu();
+  hideDescriptionReplayButton();
+  updateBuilderReturnButton();
+  updatePlayerVisibility();
+  draw();
+}
+
 createBtn.addEventListener("click", () => {
-  renderCreatePanel();
-  showCreatePanel();
-  startMenuMessageEl.textContent =
-    "Create now previews the feature system that powers the maze maps. Pick a feature card to inspect it.";
+  hideCreatePanel();
+  openMazeBuilder();
 });
 
 viewBtn.addEventListener("click", () => {
-  hideCreatePanel();
-  startMenuMessageEl.textContent =
-    "View will browse levels created from declarative terrain and feature data.";
+  openViewPanel("view");
 });
+
+function openViewPanel(tab: ViewTab): void {
+  renderViewPanel({
+    container: createPanel,
+    tab,
+    onPlay: playGalleryMaze,
+    renderMine: (container) => mazeBuilder.renderSavedList(container),
+  });
+  showCreatePanel();
+  startMenuMessageEl.textContent = "Try other people's mazes, or beat a new one in Review to approve it.";
+}
+
+/** The published maze being played right now, if any. */
+let playingGallery: GalleryEntry | null = null;
+
+function playGalleryMaze(entry: GalleryEntry): void {
+  let level: NormalizedMazeMap;
+  try {
+    level = normalizeMazeMap({ ...entry.maze, id: CUSTOM_MAP_ID_FOR_GALLERY, name: entry.name });
+  } catch {
+    startMenuMessageEl.textContent = "That maze is broken and can't be played.";
+    return;
+  }
+  hideCreatePanel();
+  customTesting = false;
+  playingGallery = entry;
+  loadCustomMaze(level);
+  statusEl.textContent =
+    entry.status === "review"
+      ? `In Review: beat "${entry.name}" by ${entry.author} to approve it!`
+      : `"${entry.name}" by ${entry.author}.`;
+  const rules = conditionsText(level);
+  if (rules) statusEl.textContent += ` ${rules}`;
+}
+
+/** Called when any custom maze (yours or a published one) is beaten. */
+function onCustomMazeBeaten(): void {
+  const entry = playingGallery;
+  if (!entry || entry.status !== "review") return;
+  const by = readAuthorName(localStorage) || "Someone";
+  reportBeat(entry.id, by)
+    .then((updated) => {
+      entry.status = updated.status;
+      statusEl.textContent = `You beat it! "${entry.name}" is approved and in View for everyone.`;
+    })
+    .catch(() => {
+      statusEl.textContent = "You beat it! (Couldn't reach the maze server to approve it.)";
+    });
+}
+
+builderReturnBtn.addEventListener("click", () => {
+  if (playingGallery) {
+    backToMazes();
+  } else {
+    openMazeBuilder();
+  }
+});
+
+function backToMazes(): void {
+  const tab: ViewTab = playingGallery?.status === "review" ? "review" : "view";
+  playingGallery = null;
+  hideCompletionOverlay();
+  showStartMenu();
+  openViewPanel(tab);
+}
 
 levelSelectorBtn.addEventListener("click", () => {
   renderLevelSelector();
@@ -1616,10 +1820,22 @@ playDescriptionBtn.addEventListener("click", () => {
 });
 
 tryAgainBtn.addEventListener("click", () => {
+  if (state.levelIndex === CUSTOM_LEVEL_INDEX && customLevel) {
+    loadCustomMaze(customLevel);
+    return;
+  }
   loadLevel(state.levelIndex);
 });
 
 nextLevelBtn.addEventListener("click", () => {
+  if (state.levelIndex === CUSTOM_LEVEL_INDEX) {
+    if (playingGallery) {
+      backToMazes();
+    } else {
+      openMazeBuilder();
+    }
+    return;
+  }
   const nextLevelIndex = state.levelIndex + 1;
   if (nextLevelIndex < LEVELS.length) {
     loadLevel(nextLevelIndex);
@@ -1784,6 +2000,7 @@ function loadMazeXSecret(index = 0): void {
   hideCompletionOverlay();
   hideLevelSelector();
   hideStartMenu();
+  updateBuilderReturnButton();
   updatePlayerVisibility();
   updateGadgetHud();
   draw();

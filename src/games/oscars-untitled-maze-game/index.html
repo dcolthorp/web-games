@@ -12,8 +12,8 @@
         <p class="start-menu-kicker">Oscar's Untitled Maze Game</p>
         <h2 class="start-menu-title">Choose how you want to start</h2>
         <p id="start-menu-message" class="start-menu-message">
-          Play starts the local levels. Create and View are reserved for future
-          online levels.
+          Play starts the levels. Create opens the Maze Builder. View is where
+          you play mazes other people made.
         </p>
         <div class="start-menu-actions" aria-label="Main menu actions">
           <button id="create-btn" class="start-menu-btn" type="button">
@@ -29,18 +29,8 @@
         <section
           id="create-panel"
           class="create-panel hidden"
-          aria-label="Map builder preview"
-        >
-          <div class="create-panel-header">
-            <p class="create-panel-kicker">Builder Preview</p>
-            <h3 id="create-panel-title" class="create-panel-title">Select a feature</h3>
-          </div>
-          <div id="create-feature-list" class="create-feature-list" role="list"></div>
-          <div class="create-panel-detail">
-            <p id="create-panel-description" class="create-panel-description"></p>
-            <p id="create-panel-hint" class="create-panel-hint"></p>
-          </div>
-        </section>
+          aria-label="My mazes"
+        ></section>
       </div>
     </div>
 
@@ -52,6 +42,7 @@
         <p id="level-name">Level 1: The Basics</p>
         <p id="status">Use arrow keys, WASD, or tap the controls.</p>
         <p id="gadget-hud" class="gadget-hud hidden" aria-live="polite"></p>
+        <p id="steps-hud" class="steps-hud hidden"></p>
       </section>
 
       <div class="canvas-wrap">
@@ -91,6 +82,9 @@
         </button>
         <button id="level-selector-btn" class="reset-btn" type="button">
           Select Level
+        </button>
+        <button id="builder-return-btn" class="reset-btn hidden" type="button">
+          Back to Builder
         </button>
         <button
           id="play-description-btn"

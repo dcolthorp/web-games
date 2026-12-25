@@ -145,6 +145,113 @@ export default defineConfig({
       },
     },
     {
+      // Oscar's Untitled Maze Game: mazes people publish from the Maze Builder.
+      // A new maze goes into "review"; once somebody beats it, it moves to
+      // "view" where everyone can play it. Kept in published-mazes.json.
+      // Pages opened at 127.0.0.1 (Claude's test copies) use a separate test
+      // file, so testing never touches the real mazes.
+      name: "maze-gallery",
+      configureServer(server) {
+        type Entry = {
+          id: string;
+          name: string;
+          author: string;
+          status: "review" | "view";
+          maze: unknown;
+          publishedAt: number;
+          beatenAt?: number;
+          beatenBy?: string;
+        };
+        const fileFor = (host: string) =>
+          resolve(__dirname, host.startsWith("127.0.0.1") ? "published-mazes.test.json" : "published-mazes.json");
+        const load = (file: string): Entry[] => {
+          try {
+            const list = JSON.parse(readFileSync(file, "utf8"));
+            return Array.isArray(list) ? list : [];
+          } catch {
+            return [];
+          }
+        };
+        const store = (file: string, list: Entry[]) => {
+          writeFileSync(`${file}.tmp`, JSON.stringify(list, null, 2) + "\n");
+          renameSync(`${file}.tmp`, file);
+        };
+        const cleanName = (value: unknown, fallback: string) =>
+          typeof value === "string" && value.trim() ? value.trim().slice(0, 40) : fallback;
+        const looksLikeMaze = (maze: any): boolean => {
+          const terrain = maze?.terrain;
+          if (!Array.isArray(terrain) || terrain.length < 3 || terrain.length > 41) return false;
+          const width = typeof terrain[0] === "string" ? terrain[0].length : 0;
+          if (width < 3 || width > 41) return false;
+          if (!terrain.every((row: unknown) => typeof row === "string" && row.length === width && /^[#.]+$/.test(row))) return false;
+          const point = (p: any) => Number.isInteger(p?.x) && Number.isInteger(p?.y);
+          if (!point(maze.markers?.start) || !point(maze.markers?.exit)) return false;
+          return Array.isArray(maze.features) && maze.features.length <= 2000;
+        };
+        server.middlewares.use("/api/mazes", (req, res) => {
+          const file = fileFor(req.headers.host ?? "");
+          const address = req.socket.remoteAddress ?? "";
+          const isThisComputer = address === "127.0.0.1" || address === "::1" || address === "::ffff:127.0.0.1";
+          const reply = (status: number, data?: unknown) => {
+            res.statusCode = status;
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify(data ?? {}));
+          };
+          if (req.method !== "POST") {
+            reply(200, { mazes: load(file), canDelete: isThisComputer });
+            return;
+          }
+          let body = "";
+          let tooBig = false;
+          req.on("data", (chunk) => {
+            body += chunk;
+            if (body.length > 400_000) tooBig = true;
+          });
+          req.on("end", () => {
+            if (tooBig) return reply(413);
+            let data: any;
+            try {
+              data = JSON.parse(body);
+            } catch {
+              return reply(400);
+            }
+            const list = load(file);
+            if (data?.action === "publish") {
+              if (!looksLikeMaze(data.maze)) return reply(400, { error: "That maze can't be published." });
+              const entry: Entry = {
+                id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+                name: cleanName(data.name, "My Maze"),
+                author: cleanName(data.author, "Someone"),
+                status: "review",
+                maze: data.maze,
+                publishedAt: Date.now(),
+              };
+              list.push(entry);
+              store(file, list);
+              return reply(200, entry);
+            }
+            const entry = list.find((e) => e.id === data?.id);
+            if (!entry) return reply(404);
+            if (data.action === "beat") {
+              if (entry.status === "review") {
+                entry.status = "view";
+                entry.beatenAt = Date.now();
+                entry.beatenBy = cleanName(data.by, "Someone");
+                store(file, list);
+              }
+              return reply(200, entry);
+            }
+            if (data.action === "delete") {
+              if (!isThisComputer) return reply(403);
+              store(file, list.filter((e) => e.id !== entry.id));
+              return reply(200);
+            }
+            reply(400);
+          });
+        });
+      },
+    },
+    {
       name: "sharks-multiplayer-rooms",
       configureServer(server) {
         server.ws.on("sharks:room-message", (data: unknown) => {
@@ -186,6 +293,8 @@ export default defineConfig({
         gameOfElsa: resolve(__dirname, "src/games8/game-of-elsa/index.html"),
         simulateThings: resolve(__dirname, "src/games8/simulate-things/index.html"),
         petTheCat: resolve(__dirname, "src/games8/pet-the-cat/index.html"),
+        pressMe: resolve(__dirname, "src/games8/press-me/index.html"),
+        shrinkRay: resolve(__dirname, "src/games8/shrink-ray/index.html"),
         games8: resolve(__dirname, "src/games8/index.html"),
         makeElements: resolve(__dirname, "src/games7/make-elements/index.html"),
         destroyTheGame: resolve(__dirname, "src/games7/destroy-the-game/index.html"),
@@ -225,6 +334,7 @@ export default defineConfig({
         mathWithOllie: resolve(__dirname, "src/games/math-with-ollie/index.html"),
         makePixels: resolve(__dirname, "src/games/make-pixels/index.html"),
         myCozySewing: resolve(__dirname, "src/games/my-cozy-sewing/index.html"),
+        catcoon: resolve(__dirname, "src/games/catcoon/index.html"),
         oscarsUntitledMazeGame: resolve(
           __dirname,
           "src/games/oscars-untitled-maze-game/index.html"

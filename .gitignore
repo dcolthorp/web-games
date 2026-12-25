@@ -9,3 +9,5 @@ src/games7/destroy-the-game/test-level.ts
 src/games7/destroy-the-game/editor.html
 src/games7/destroy-the-game/editor.ts
 src/games7/destroy-the-game/impossible-check.ts
+# Maze gallery data from Claude's test copies (127.0.0.1). Not real mazes.
+published-mazes.test.json

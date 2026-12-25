@@ -1,0 +1,4980 @@
+[
+  {
+    "id": "my36c85o-vxwgwf",
+    "name": "a",
+    "author": "Oscar",
+    "status": "view",
+    "maze": {
+      "id": 900,
+      "name": "a",
+      "terrain": [
+        "###############################",
+        "#.#...#...#...#...#...#...#...#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#",
+        "#...#...#...#...#...#...#...#.#",
+        "###############################"
+      ],
+      "markers": {
+        "start": {
+          "x": 1,
+          "y": 1
+        },
+        "exit": {
+          "x": 29,
+          "y": 29
+        }
+      },
+      "features": [
+        {
+          "kind": "spin",
+          "id": "spin-0",
+          "position": {
+            "x": 1,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-1",
+          "position": {
+            "x": 1,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-2",
+          "position": {
+            "x": 1,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-3",
+          "position": {
+            "x": 1,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-4",
+          "position": {
+            "x": 1,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-5",
+          "position": {
+            "x": 1,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-6",
+          "position": {
+            "x": 1,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-7",
+          "position": {
+            "x": 1,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-8",
+          "position": {
+            "x": 1,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-9",
+          "position": {
+            "x": 1,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-10",
+          "position": {
+            "x": 1,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-11",
+          "position": {
+            "x": 1,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-12",
+          "position": {
+            "x": 1,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-13",
+          "position": {
+            "x": 1,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-14",
+          "position": {
+            "x": 1,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-15",
+          "position": {
+            "x": 1,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-16",
+          "position": {
+            "x": 1,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-17",
+          "position": {
+            "x": 1,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-18",
+          "position": {
+            "x": 1,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-19",
+          "position": {
+            "x": 1,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-20",
+          "position": {
+            "x": 1,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-21",
+          "position": {
+            "x": 1,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-22",
+          "position": {
+            "x": 1,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-23",
+          "position": {
+            "x": 1,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-24",
+          "position": {
+            "x": 1,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-25",
+          "position": {
+            "x": 1,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-26",
+          "position": {
+            "x": 1,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-27",
+          "position": {
+            "x": 1,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-28",
+          "position": {
+            "x": 2,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-29",
+          "position": {
+            "x": 3,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-30",
+          "position": {
+            "x": 3,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-31",
+          "position": {
+            "x": 3,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-32",
+          "position": {
+            "x": 3,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-33",
+          "position": {
+            "x": 4,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-34",
+          "position": {
+            "x": 5,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-35",
+          "position": {
+            "x": 7,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-36",
+          "position": {
+            "x": 8,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-37",
+          "position": {
+            "x": 9,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-38",
+          "position": {
+            "x": 11,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-39",
+          "position": {
+            "x": 12,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-40",
+          "position": {
+            "x": 13,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-41",
+          "position": {
+            "x": 15,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-42",
+          "position": {
+            "x": 16,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-43",
+          "position": {
+            "x": 17,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-44",
+          "position": {
+            "x": 19,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-45",
+          "position": {
+            "x": 20,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-46",
+          "position": {
+            "x": 21,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-47",
+          "position": {
+            "x": 23,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-48",
+          "position": {
+            "x": 24,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-49",
+          "position": {
+            "x": 25,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-50",
+          "position": {
+            "x": 27,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-51",
+          "position": {
+            "x": 28,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-52",
+          "position": {
+            "x": 29,
+            "y": 1
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-53",
+          "position": {
+            "x": 3,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-54",
+          "position": {
+            "x": 5,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-55",
+          "position": {
+            "x": 7,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-56",
+          "position": {
+            "x": 9,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-57",
+          "position": {
+            "x": 11,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-58",
+          "position": {
+            "x": 13,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-59",
+          "position": {
+            "x": 15,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-60",
+          "position": {
+            "x": 17,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-61",
+          "position": {
+            "x": 19,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-62",
+          "position": {
+            "x": 21,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-63",
+          "position": {
+            "x": 23,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-64",
+          "position": {
+            "x": 25,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-65",
+          "position": {
+            "x": 27,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-66",
+          "position": {
+            "x": 29,
+            "y": 2
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-67",
+          "position": {
+            "x": 3,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-68",
+          "position": {
+            "x": 5,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-69",
+          "position": {
+            "x": 7,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-70",
+          "position": {
+            "x": 9,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-71",
+          "position": {
+            "x": 11,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-72",
+          "position": {
+            "x": 13,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-73",
+          "position": {
+            "x": 15,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-74",
+          "position": {
+            "x": 17,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-75",
+          "position": {
+            "x": 19,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-76",
+          "position": {
+            "x": 21,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-77",
+          "position": {
+            "x": 23,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-78",
+          "position": {
+            "x": 25,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-79",
+          "position": {
+            "x": 27,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-80",
+          "position": {
+            "x": 29,
+            "y": 3
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-81",
+          "position": {
+            "x": 3,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-82",
+          "position": {
+            "x": 5,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-83",
+          "position": {
+            "x": 7,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-84",
+          "position": {
+            "x": 9,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-85",
+          "position": {
+            "x": 11,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-86",
+          "position": {
+            "x": 13,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-87",
+          "position": {
+            "x": 15,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-88",
+          "position": {
+            "x": 17,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-89",
+          "position": {
+            "x": 19,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-90",
+          "position": {
+            "x": 21,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-91",
+          "position": {
+            "x": 23,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-92",
+          "position": {
+            "x": 25,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-93",
+          "position": {
+            "x": 27,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-94",
+          "position": {
+            "x": 29,
+            "y": 4
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-95",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-96",
+          "position": {
+            "x": 5,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-97",
+          "position": {
+            "x": 7,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-98",
+          "position": {
+            "x": 9,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-99",
+          "position": {
+            "x": 11,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-100",
+          "position": {
+            "x": 13,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-101",
+          "position": {
+            "x": 15,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-102",
+          "position": {
+            "x": 17,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-103",
+          "position": {
+            "x": 19,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-104",
+          "position": {
+            "x": 21,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-105",
+          "position": {
+            "x": 23,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-106",
+          "position": {
+            "x": 25,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-107",
+          "position": {
+            "x": 27,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-108",
+          "position": {
+            "x": 29,
+            "y": 5
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-109",
+          "position": {
+            "x": 3,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-110",
+          "position": {
+            "x": 5,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-111",
+          "position": {
+            "x": 7,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-112",
+          "position": {
+            "x": 9,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-113",
+          "position": {
+            "x": 11,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-114",
+          "position": {
+            "x": 13,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-115",
+          "position": {
+            "x": 15,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-116",
+          "position": {
+            "x": 17,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-117",
+          "position": {
+            "x": 19,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-118",
+          "position": {
+            "x": 21,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-119",
+          "position": {
+            "x": 23,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-120",
+          "position": {
+            "x": 25,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-121",
+          "position": {
+            "x": 27,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-122",
+          "position": {
+            "x": 29,
+            "y": 6
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-123",
+          "position": {
+            "x": 3,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-124",
+          "position": {
+            "x": 5,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-125",
+          "position": {
+            "x": 7,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-126",
+          "position": {
+            "x": 9,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-127",
+          "position": {
+            "x": 11,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-128",
+          "position": {
+            "x": 13,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-129",
+          "position": {
+            "x": 15,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-130",
+          "position": {
+            "x": 17,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-131",
+          "position": {
+            "x": 19,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-132",
+          "position": {
+            "x": 21,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-133",
+          "position": {
+            "x": 23,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-134",
+          "position": {
+            "x": 25,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-135",
+          "position": {
+            "x": 27,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-136",
+          "position": {
+            "x": 29,
+            "y": 7
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-137",
+          "position": {
+            "x": 3,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-138",
+          "position": {
+            "x": 5,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-139",
+          "position": {
+            "x": 7,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-140",
+          "position": {
+            "x": 9,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-141",
+          "position": {
+            "x": 11,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-142",
+          "position": {
+            "x": 13,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-143",
+          "position": {
+            "x": 15,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-144",
+          "position": {
+            "x": 17,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-145",
+          "position": {
+            "x": 19,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-146",
+          "position": {
+            "x": 21,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-147",
+          "position": {
+            "x": 23,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-148",
+          "position": {
+            "x": 25,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-149",
+          "position": {
+            "x": 27,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-150",
+          "position": {
+            "x": 29,
+            "y": 8
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-151",
+          "position": {
+            "x": 3,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-152",
+          "position": {
+            "x": 5,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-153",
+          "position": {
+            "x": 7,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-154",
+          "position": {
+            "x": 9,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-155",
+          "position": {
+            "x": 11,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-156",
+          "position": {
+            "x": 13,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-157",
+          "position": {
+            "x": 15,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-158",
+          "position": {
+            "x": 17,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-159",
+          "position": {
+            "x": 19,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-160",
+          "position": {
+            "x": 21,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-161",
+          "position": {
+            "x": 23,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-162",
+          "position": {
+            "x": 25,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-163",
+          "position": {
+            "x": 27,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-164",
+          "position": {
+            "x": 29,
+            "y": 9
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-165",
+          "position": {
+            "x": 3,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-166",
+          "position": {
+            "x": 5,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-167",
+          "position": {
+            "x": 7,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-168",
+          "position": {
+            "x": 9,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-169",
+          "position": {
+            "x": 11,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-170",
+          "position": {
+            "x": 13,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-171",
+          "position": {
+            "x": 15,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-172",
+          "position": {
+            "x": 17,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-173",
+          "position": {
+            "x": 19,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-174",
+          "position": {
+            "x": 21,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-175",
+          "position": {
+            "x": 23,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-176",
+          "position": {
+            "x": 25,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-177",
+          "position": {
+            "x": 27,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-178",
+          "position": {
+            "x": 29,
+            "y": 10
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-179",
+          "position": {
+            "x": 3,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-180",
+          "position": {
+            "x": 5,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-181",
+          "position": {
+            "x": 7,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-182",
+          "position": {
+            "x": 9,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-183",
+          "position": {
+            "x": 11,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-184",
+          "position": {
+            "x": 13,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-185",
+          "position": {
+            "x": 15,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-186",
+          "position": {
+            "x": 17,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-187",
+          "position": {
+            "x": 19,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-188",
+          "position": {
+            "x": 21,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-189",
+          "position": {
+            "x": 23,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-190",
+          "position": {
+            "x": 25,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-191",
+          "position": {
+            "x": 27,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-192",
+          "position": {
+            "x": 29,
+            "y": 11
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-193",
+          "position": {
+            "x": 3,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-194",
+          "position": {
+            "x": 5,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-195",
+          "position": {
+            "x": 7,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-196",
+          "position": {
+            "x": 9,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-197",
+          "position": {
+            "x": 11,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-198",
+          "position": {
+            "x": 13,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-199",
+          "position": {
+            "x": 15,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-200",
+          "position": {
+            "x": 17,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-201",
+          "position": {
+            "x": 19,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-202",
+          "position": {
+            "x": 21,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-203",
+          "position": {
+            "x": 23,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-204",
+          "position": {
+            "x": 25,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-205",
+          "position": {
+            "x": 27,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-206",
+          "position": {
+            "x": 29,
+            "y": 12
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-207",
+          "position": {
+            "x": 3,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-208",
+          "position": {
+            "x": 5,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-209",
+          "position": {
+            "x": 7,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-210",
+          "position": {
+            "x": 9,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-211",
+          "position": {
+            "x": 11,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-212",
+          "position": {
+            "x": 13,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-213",
+          "position": {
+            "x": 15,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-214",
+          "position": {
+            "x": 17,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-215",
+          "position": {
+            "x": 19,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-216",
+          "position": {
+            "x": 21,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-217",
+          "position": {
+            "x": 23,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-218",
+          "position": {
+            "x": 25,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-219",
+          "position": {
+            "x": 27,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-220",
+          "position": {
+            "x": 29,
+            "y": 13
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-221",
+          "position": {
+            "x": 3,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-222",
+          "position": {
+            "x": 5,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-223",
+          "position": {
+            "x": 7,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-224",
+          "position": {
+            "x": 9,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-225",
+          "position": {
+            "x": 11,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-226",
+          "position": {
+            "x": 13,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-227",
+          "position": {
+            "x": 15,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-228",
+          "position": {
+            "x": 17,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-229",
+          "position": {
+            "x": 19,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-230",
+          "position": {
+            "x": 21,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-231",
+          "position": {
+            "x": 23,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-232",
+          "position": {
+            "x": 25,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-233",
+          "position": {
+            "x": 27,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-234",
+          "position": {
+            "x": 29,
+            "y": 14
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-235",
+          "position": {
+            "x": 3,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-236",
+          "position": {
+            "x": 5,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-237",
+          "position": {
+            "x": 7,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-238",
+          "position": {
+            "x": 9,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-239",
+          "position": {
+            "x": 11,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-240",
+          "position": {
+            "x": 13,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-241",
+          "position": {
+            "x": 15,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-242",
+          "position": {
+            "x": 17,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-243",
+          "position": {
+            "x": 19,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-244",
+          "position": {
+            "x": 21,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-245",
+          "position": {
+            "x": 23,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-246",
+          "position": {
+            "x": 25,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-247",
+          "position": {
+            "x": 27,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-248",
+          "position": {
+            "x": 29,
+            "y": 15
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-249",
+          "position": {
+            "x": 3,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-250",
+          "position": {
+            "x": 5,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-251",
+          "position": {
+            "x": 7,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-252",
+          "position": {
+            "x": 9,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-253",
+          "position": {
+            "x": 11,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-254",
+          "position": {
+            "x": 13,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-255",
+          "position": {
+            "x": 15,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-256",
+          "position": {
+            "x": 17,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-257",
+          "position": {
+            "x": 19,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-258",
+          "position": {
+            "x": 21,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-259",
+          "position": {
+            "x": 23,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-260",
+          "position": {
+            "x": 25,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-261",
+          "position": {
+            "x": 27,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-262",
+          "position": {
+            "x": 29,
+            "y": 16
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-263",
+          "position": {
+            "x": 3,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-264",
+          "position": {
+            "x": 5,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-265",
+          "position": {
+            "x": 7,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-266",
+          "position": {
+            "x": 9,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-267",
+          "position": {
+            "x": 11,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-268",
+          "position": {
+            "x": 13,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-269",
+          "position": {
+            "x": 15,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-270",
+          "position": {
+            "x": 17,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-271",
+          "position": {
+            "x": 19,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-272",
+          "position": {
+            "x": 21,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-273",
+          "position": {
+            "x": 23,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-274",
+          "position": {
+            "x": 25,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-275",
+          "position": {
+            "x": 27,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-276",
+          "position": {
+            "x": 29,
+            "y": 17
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-277",
+          "position": {
+            "x": 3,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-278",
+          "position": {
+            "x": 5,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-279",
+          "position": {
+            "x": 7,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-280",
+          "position": {
+            "x": 9,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-281",
+          "position": {
+            "x": 11,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-282",
+          "position": {
+            "x": 13,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-283",
+          "position": {
+            "x": 15,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-284",
+          "position": {
+            "x": 17,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-285",
+          "position": {
+            "x": 19,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-286",
+          "position": {
+            "x": 21,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-287",
+          "position": {
+            "x": 23,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-288",
+          "position": {
+            "x": 25,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-289",
+          "position": {
+            "x": 27,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-290",
+          "position": {
+            "x": 29,
+            "y": 18
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-291",
+          "position": {
+            "x": 3,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-292",
+          "position": {
+            "x": 5,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-293",
+          "position": {
+            "x": 7,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-294",
+          "position": {
+            "x": 9,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-295",
+          "position": {
+            "x": 11,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-296",
+          "position": {
+            "x": 13,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-297",
+          "position": {
+            "x": 15,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-298",
+          "position": {
+            "x": 17,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-299",
+          "position": {
+            "x": 19,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-300",
+          "position": {
+            "x": 21,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-301",
+          "position": {
+            "x": 23,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-302",
+          "position": {
+            "x": 25,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-303",
+          "position": {
+            "x": 27,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-304",
+          "position": {
+            "x": 29,
+            "y": 19
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-305",
+          "position": {
+            "x": 3,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-306",
+          "position": {
+            "x": 5,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-307",
+          "position": {
+            "x": 7,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-308",
+          "position": {
+            "x": 9,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-309",
+          "position": {
+            "x": 11,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-310",
+          "position": {
+            "x": 13,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-311",
+          "position": {
+            "x": 15,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-312",
+          "position": {
+            "x": 17,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-313",
+          "position": {
+            "x": 19,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-314",
+          "position": {
+            "x": 21,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-315",
+          "position": {
+            "x": 23,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-316",
+          "position": {
+            "x": 25,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-317",
+          "position": {
+            "x": 27,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-318",
+          "position": {
+            "x": 29,
+            "y": 20
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-319",
+          "position": {
+            "x": 3,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-320",
+          "position": {
+            "x": 5,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-321",
+          "position": {
+            "x": 7,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-322",
+          "position": {
+            "x": 9,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-323",
+          "position": {
+            "x": 11,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-324",
+          "position": {
+            "x": 13,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-325",
+          "position": {
+            "x": 15,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-326",
+          "position": {
+            "x": 17,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-327",
+          "position": {
+            "x": 19,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-328",
+          "position": {
+            "x": 21,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-329",
+          "position": {
+            "x": 23,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-330",
+          "position": {
+            "x": 25,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-331",
+          "position": {
+            "x": 27,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-332",
+          "position": {
+            "x": 29,
+            "y": 21
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-333",
+          "position": {
+            "x": 3,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-334",
+          "position": {
+            "x": 5,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-335",
+          "position": {
+            "x": 7,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-336",
+          "position": {
+            "x": 9,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-337",
+          "position": {
+            "x": 11,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-338",
+          "position": {
+            "x": 13,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-339",
+          "position": {
+            "x": 15,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-340",
+          "position": {
+            "x": 17,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-341",
+          "position": {
+            "x": 19,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-342",
+          "position": {
+            "x": 21,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-343",
+          "position": {
+            "x": 23,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-344",
+          "position": {
+            "x": 25,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-345",
+          "position": {
+            "x": 27,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-346",
+          "position": {
+            "x": 29,
+            "y": 22
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-347",
+          "position": {
+            "x": 3,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-348",
+          "position": {
+            "x": 5,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-349",
+          "position": {
+            "x": 7,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-350",
+          "position": {
+            "x": 9,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-351",
+          "position": {
+            "x": 11,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-352",
+          "position": {
+            "x": 13,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-353",
+          "position": {
+            "x": 15,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-354",
+          "position": {
+            "x": 17,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-355",
+          "position": {
+            "x": 19,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-356",
+          "position": {
+            "x": 21,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-357",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-358",
+          "position": {
+            "x": 25,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-359",
+          "position": {
+            "x": 27,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-360",
+          "position": {
+            "x": 29,
+            "y": 23
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-361",
+          "position": {
+            "x": 3,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-362",
+          "position": {
+            "x": 5,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-363",
+          "position": {
+            "x": 7,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-364",
+          "position": {
+            "x": 9,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-365",
+          "position": {
+            "x": 11,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-366",
+          "position": {
+            "x": 13,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-367",
+          "position": {
+            "x": 15,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-368",
+          "position": {
+            "x": 17,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-369",
+          "position": {
+            "x": 19,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-370",
+          "position": {
+            "x": 21,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-371",
+          "position": {
+            "x": 23,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-372",
+          "position": {
+            "x": 25,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-373",
+          "position": {
+            "x": 27,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-374",
+          "position": {
+            "x": 29,
+            "y": 24
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-375",
+          "position": {
+            "x": 3,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-376",
+          "position": {
+            "x": 5,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-377",
+          "position": {
+            "x": 7,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-378",
+          "position": {
+            "x": 9,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-379",
+          "position": {
+            "x": 11,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-380",
+          "position": {
+            "x": 13,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-381",
+          "position": {
+            "x": 15,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-382",
+          "position": {
+            "x": 17,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-383",
+          "position": {
+            "x": 19,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-384",
+          "position": {
+            "x": 21,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-385",
+          "position": {
+            "x": 23,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-386",
+          "position": {
+            "x": 25,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-387",
+          "position": {
+            "x": 27,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-388",
+          "position": {
+            "x": 29,
+            "y": 25
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-389",
+          "position": {
+            "x": 5,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-390",
+          "position": {
+            "x": 7,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-391",
+          "position": {
+            "x": 9,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-392",
+          "position": {
+            "x": 11,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-393",
+          "position": {
+            "x": 13,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-394",
+          "position": {
+            "x": 15,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-395",
+          "position": {
+            "x": 17,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-396",
+          "position": {
+            "x": 19,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-397",
+          "position": {
+            "x": 21,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-398",
+          "position": {
+            "x": 23,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-399",
+          "position": {
+            "x": 25,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-400",
+          "position": {
+            "x": 27,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-401",
+          "position": {
+            "x": 29,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-402",
+          "position": {
+            "x": 5,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-403",
+          "position": {
+            "x": 7,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-404",
+          "position": {
+            "x": 9,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-405",
+          "position": {
+            "x": 11,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-406",
+          "position": {
+            "x": 13,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-407",
+          "position": {
+            "x": 15,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-408",
+          "position": {
+            "x": 17,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-409",
+          "position": {
+            "x": 19,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-410",
+          "position": {
+            "x": 21,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-411",
+          "position": {
+            "x": 23,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-412",
+          "position": {
+            "x": 25,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-413",
+          "position": {
+            "x": 27,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-414",
+          "position": {
+            "x": 29,
+            "y": 27
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-415",
+          "position": {
+            "x": 5,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-416",
+          "position": {
+            "x": 7,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-417",
+          "position": {
+            "x": 9,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-418",
+          "position": {
+            "x": 11,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-419",
+          "position": {
+            "x": 13,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-420",
+          "position": {
+            "x": 15,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-421",
+          "position": {
+            "x": 17,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-422",
+          "position": {
+            "x": 19,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-423",
+          "position": {
+            "x": 21,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-424",
+          "position": {
+            "x": 23,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-425",
+          "position": {
+            "x": 25,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-426",
+          "position": {
+            "x": 27,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-427",
+          "position": {
+            "x": 29,
+            "y": 28
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-428",
+          "position": {
+            "x": 5,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-429",
+          "position": {
+            "x": 6,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-430",
+          "position": {
+            "x": 7,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-431",
+          "position": {
+            "x": 9,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-432",
+          "position": {
+            "x": 10,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-433",
+          "position": {
+            "x": 11,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-434",
+          "position": {
+            "x": 13,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-435",
+          "position": {
+            "x": 14,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-436",
+          "position": {
+            "x": 15,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-437",
+          "position": {
+            "x": 17,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-438",
+          "position": {
+            "x": 18,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-439",
+          "position": {
+            "x": 19,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-440",
+          "position": {
+            "x": 21,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-441",
+          "position": {
+            "x": 22,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-442",
+          "position": {
+            "x": 23,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-443",
+          "position": {
+            "x": 25,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-444",
+          "position": {
+            "x": 27,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-445",
+          "position": {
+            "x": 3,
+            "y": 26
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        },
+        {
+          "kind": "spin",
+          "id": "spin-446",
+          "position": {
+            "x": 26,
+            "y": 29
+          },
+          "props": {
+            "rotationQuarterDelta": 1
+          }
+        }
+      ],
+      "conditions": {
+        "noRevisit": true
+      }
+    },
+    "publishedAt": 1798214256204,
+    "beatenAt": 1798214273229,
+    "beatenBy": "Oscar"
+  }
+]

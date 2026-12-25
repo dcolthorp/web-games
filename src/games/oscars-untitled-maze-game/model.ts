@@ -67,7 +67,18 @@ export interface MazeMap {
     exit: Point;
   };
   features: MapFeature[];
+  /** Extra rules for the whole maze (made in the Maze Builder). */
+  conditions?: MazeConditions;
 }
+
+export interface MazeConditions {
+  /** You can't step on a square you've already stepped on. */
+  noRevisit?: boolean;
+  /** You only get this many steps to reach the finish. Missing or 0 means no limit. */
+  stepLimit?: number;
+}
+
+export type ConditionId = keyof MazeConditions;
 
 export type FeaturePropertyType =
   | "number"
