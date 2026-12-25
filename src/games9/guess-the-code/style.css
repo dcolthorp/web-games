@@ -14,6 +14,9 @@ h1 { font: clamp(2rem, 6vw, 3.2rem)/1 Impact, sans-serif; letter-spacing: .03em;
 .top-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
 .open-shop, #shop button { border: 0; border-radius: 8px; padding: 9px 16px; background: #ffcd48; color: #2b1d00; font: bold 1rem "Trebuchet MS", sans-serif; cursor: pointer; }
 #shop button:disabled { background: #57505f; color: #c4bccb; cursor: not-allowed; }
+.restart { border: 2px solid #c9bdd0; border-radius: 8px; padding: 7px 14px; background: #1a1620; color: #f4ead6; font: bold 1rem "Trebuchet MS", sans-serif; cursor: pointer; }
+.restart.is-sure { border-color: #ff5468; background: #a3202f; color: #fff; }
+.restart:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .open-shop:focus-visible, #shop button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .keypad .finder { grid-column: 1 / -1; background: #27649e; box-shadow: 0 5px #153a5e; font-size: 1.05rem; }
 #shop { width: min(680px, 100% - 24px); margin: auto; padding: 0; border: 4px solid #a98046; border-radius: 14px; background: #29222f; color: #f4ead6; }

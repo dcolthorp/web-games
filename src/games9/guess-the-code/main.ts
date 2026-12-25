@@ -197,6 +197,7 @@ const levelButtons = LEVEL_NAMES.map((name) => {
 
 /** Puts the rock back how you left it, with the lights from your last guess. */
 function showRun(): void {
+  if (sure) calmRestart();
   store();
   const next = run.slots.indexOf("");
   cursor = next < 0 ? level.length : next;
@@ -346,8 +347,33 @@ function nextBunker(): void {
   showPanel();
 }
 
+// ---------- restart ----------
+
+// Swaps this rock for a new one. Gold, titles and best scores stay. If you've
+// already done something on this rock, it asks for a second click first.
+const restartButton = find<HTMLButtonElement>("restart");
+let sure = 0;
+function calmRestart(): void {
+  window.clearTimeout(sure);
+  sure = 0;
+  restartButton.classList.remove("is-sure");
+  restartButton.textContent = "🔄 Restart";
+}
+restartButton.addEventListener("click", () => {
+  if (checking) return;
+  const started = !run.open && (run.guesses.length > 0 || run.slots.some((digit) => digit));
+  if (started && !sure) {
+    restartButton.classList.add("is-sure");
+    restartButton.textContent = "Lose this rock? Click again";
+    sure = window.setTimeout(calmRestart, 4000);
+    return;
+  }
+  nextBunker();
+});
+
 function press(key: string): void {
   if (checking) return;
+  if (sure) calmRestart();
   if (run.open) {
     if (key === "go") nextBunker();
     return;
@@ -562,9 +588,19 @@ function drawHill(): void {
   sky.addColorStop(1, scary ? "#8a1f2c" : "#6a4a68");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 960, 460);
-  for (let i = 0; i < 45; i++) ball((i * 197) % 960, (i * 71) % 230, i % 4 === 0 ? 2 : 1.2, "#fff6d8aa");
-  ball(105, 85, 36, "#ffefc2");
-  ball(121, 76, 32, scary ? "#260a16" : "#1b2341");
+  for (let i = 0; i < 45; i++) {
+    const x = (i * 197) % 960;
+    const y = (i * 71) % 230;
+    // No stars in front of the dark part of the moon.
+    if (Math.hypot(x - 105, y - 85) > 38) ball(x, y, i % 4 === 0 ? 2 : 1.2, "#fff6d8aa");
+  }
+  // A crescent: around the outside of the moon, then back along the inside.
+  const tilt = Math.atan2(-9, 16);
+  ctx.beginPath();
+  ctx.arc(105, 85, 36, tilt + 1.092, tilt - 1.092 + Math.PI * 2);
+  ctx.arc(121, 76, 32, tilt - 1.626, tilt + 1.626, true);
+  ctx.fillStyle = "#ffefc2";
+  ctx.fill();
   shape([[0, 460], [0, 330], [120, 230], [230, 120], [380, 30], [560, 12], [720, 70], [830, 190], [960, 270], [960, 460]], "#33413a");
   shape([[0, 460], [0, 370], [170, 290], [280, 190], [420, 90], [560, 75], [690, 140], [790, 260], [960, 340], [960, 460]], "#28332f");
 }
