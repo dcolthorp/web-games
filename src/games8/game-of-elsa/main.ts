@@ -1,3 +1,8 @@
+import { drawRide, drawSchoolRoad } from "./ride";
+import blondeUrl from "./blonde.svg";
+import { drawFriends, faces } from "./friends";
+import { drawRoom, drawSeated } from "./fort";
+import { checkpoint, freshProgress, readProgress, type Checkpoint } from "./progress";
 import avatar from "./eleven-avatar.svg?raw";
 import { markFound } from "../../shared/bigGames";
 
@@ -11,7 +16,7 @@ const intro = document.querySelector("section")!;
 const play = document.querySelector("article")!;
 const start = document.querySelector<HTMLButtonElement>("#start")!;
 const medals = document.querySelector<HTMLButtonElement>("#medals")!;
-const dialog = document.querySelector("dialog")!;
+const dialog = document.querySelector<HTMLDialogElement>("#awards")!;
 medals.onclick = () => dialog.showModal();
 
 function award(id: string, earned: boolean) {
@@ -30,6 +35,7 @@ function award(id: string, earned: boolean) {
 const canvas = document.querySelector("canvas")!;
 const ctx = canvas.getContext("2d")!;
 const portrait = document.querySelector("img")!;
+const originalUrl = portrait.src;
 const blink = new Image();
 const blinkingFace = avatar.replace('id="open"', 'id="open" display="none"')
   .replace('id="closed" display="none"', 'id="closed"');
@@ -54,6 +60,10 @@ let previousPeople: number[] = [];
 let movedAt = -Infinity;
 let powerAt = -Infinity;
 
+faces.onload = () => {
+  if (index === 4) drawBoard();
+};
+
 function drawBoard() {
   const ctx = board.getContext("2d")!;
   const forest = index > 0 && !game.diner;
@@ -61,6 +71,9 @@ function drawBoard() {
   ctx.fillRect(0, 0, 910, 560);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  if (index === 6) return drawSchoolRoad(ctx, game.tiles);
+  const fort = game.tiles.indexOf("T");
+  if (fort >= 0) return drawRoom(ctx, fort);
   game.tiles.forEach((tile, i) => {
     ctx.save();
     ctx.translate(i % 13 * 70 + 35, Math.floor(i / 13) * 70 + 35);
@@ -121,6 +134,7 @@ function drawBoard() {
     }
     ctx.restore();
   });
+  if (index === 4) drawFriends(ctx, game.tiles.indexOf("E"), game.status === "escaped");
 }
 
 function animate(now: number) {
@@ -128,6 +142,11 @@ function animate(now: number) {
   ctx.drawImage(board, 0, 0);
   const still = reducedMotion.matches || game.status === "fainted";
   const step = still ? 1 : Math.min(1, Math.max(0, (now - movedAt) / 140));
+  if (index === 6) {
+    drawRide(ctx, from, game.position, step, portrait);
+    requestAnimationFrame(animate);
+    return;
+  }
   game.people.forEach((cell, i) => {
     const old = previousPeople[i] ?? cell;
     const px = (old % 13 * (1 - step) + cell % 13 * step) * 70 + 35;
@@ -142,6 +161,12 @@ function animate(now: number) {
   const y = (Math.floor(from / 13) + dy * step) * 70 + 35;
   ctx.save();
   ctx.translate(x, y);
+  if (game.tiles[game.position] === "T" && step === 1) {
+    drawSeated(ctx, portrait);
+    ctx.restore();
+    requestAnimationFrame(animate);
+    return;
+  }
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#05082288";
@@ -187,33 +212,102 @@ function draw() {
 }
 
 
-start.onclick = () => {
-  index = 0;
+const levels = document.querySelector<HTMLButtonElement>("#levels")!;
+const selector = document.querySelector<HTMLDialogElement>("#selector")!;
+const choices = document.querySelector<HTMLElement>("#choices")!;
+const saveError = document.querySelector<HTMLElement>("#save-error")!;
+const saveKey = "game-of-elsa-progress-v1";
+let progress = freshProgress();
+let slot: "run" | "replay" = "run";
+try {
+  const legacy = ["no-eggos", "perfectionist"].some(id => localStorage.getItem("game-of-elsa-medal-" + id) === "true");
+  progress = readProgress(localStorage.getItem(saveKey), legacy);
+} catch {
+  saveError.hidden = false;
+}
+
+function save() {
+  const next = slot === "replay" && game.status === "escaped" ? null : checkpoint(index, game);
+  progress[slot] = next;
+  progress.highest = Math.max(progress.highest, next?.index ?? index);
+  progress.last = next ? slot : progress.run ? "run" : progress.replay ? "replay" : "run";
+  if (!next && slot === "run") {
+    progress.completed = true;
+    award("no-eggos", !progress.partialRun && game.eggos === 0);
+    award("perfectionist", !progress.partialRun && game.stamina === 100);
+    delete progress.partialRun;
+  }
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(progress));
+  } catch {
+    saveError.hidden = false;
+  }
+  return next;
+}
+
+function showStart() {
+  const current = progress[progress.last];
+  start.textContent = current ? `Continue · Level ${current.index + 1}` : progress.completed ? "Play again" : "Run away →";
+  medals.hidden = !progress.completed;
+}
+showStart();
+if (progress.completed) {
+  award("no-eggos", false);
+  award("perfectionist", false);
+}
+
+function launch(mode: "run" | "replay", state: Checkpoint) {
+  selector.close();
+  levels.blur();
+  slot = mode;
+  if (play.hidden) requestAnimationFrame(animate);
   intro.hidden = true;
   play.hidden = false;
   main.classList.add("play");
-  begin();
-  requestAnimationFrame(animate);
+  begin(state);
+  save();
+}
+
+start.onclick = () => launch(progress.last, progress[progress.last] ?? { index: 0, game: newChapter(0) });
+levels.onclick = () => {
+  choices.replaceChildren();
+  chapters.slice(0, progress.highest + 1).forEach((chapter, i) => {
+    const button = document.createElement("button");
+    const mode = progress.run?.index === i ? "run" : progress.replay?.index === i ? "replay" : i === 0 && !progress.run ? "run" : "replay";
+    const saved = progress[mode]?.index === i ? progress[mode] : null;
+    const label = saved ? "Resume" : mode === "run" ? "Start" : "Replay";
+    button.textContent = `${i + 1}. ${chapter.name} · ${label}`;
+    button.onclick = () => launch(mode, saved ?? { index: i, game: newChapter(i) });
+    choices.append(button);
+  });
+  selector.showModal();
 };
 
-function begin(stamina = 100, eggos = 0) {
+function begin(state: Checkpoint) {
+  index = state.index;
+  game = state.game;
   waiting = false;
-  game = newChapter(index, stamina, eggos);
-  canvas.setAttribute("aria-label", game.diner ? "Benny's Burger's. Avoid Benny. Enter the kitchen through the door below it and collect the fries in the top right." : "Move Eleven to the green exit.");
+  levels.disabled = false;
+  const ride = index === 6;
+  portrait.src = ride ? blondeUrl : originalUrl;
+  const room = game.tiles.includes("T");
+  canvas.setAttribute("aria-label", ride || room || index === 4 ? chapters[index]!.story : game.diner ? "Benny's Burger's. Avoid Benny. Enter the kitchen through the door below it and collect the fries in the top right." : "Move Eleven to the green exit.");
   previousPeople = [];
   const powerButton = document.querySelector<HTMLButtonElement>('[data-key="Space"]')!;
-  powerButton.firstChild!.textContent = game.diner ? "Freeze" : "Lift gate";
-  document.querySelector("footer")!.textContent = game.diner
+  powerButton.querySelector("small")!.textContent = room ? "Space" : "Space · −30";
+  powerButton.hidden = ride || index === 4;
+  powerButton.firstChild!.textContent = room ? "Next" : game.diner ? "Freeze" : "Lift gate";
+  document.querySelector("footer")!.textContent = ride ? "Steer Mike and Eleven · Right to pedal · Up and down to change lanes" : index === 4 ? "Follow the path to your friends on the porch" : room ? "Walk into the fort to sit · Move to stand · Finish while seated" : game.diner
     ? "Benny moves every two steps · Freeze him for six steps to slip past"
     : "Arrows or WASD to walk for free · Only powers use stamina · Waffles +35";
   from = game.position;
   movedAt = powerAt = -Infinity;
-  document.querySelector("h2")!.textContent = `${index + 1} / ${chapters.length} · ${chapters[index]!.name}`;
+  play.querySelector("h2")!.textContent = `${index + 1} / ${chapters.length} · ${chapters[index]!.name}`;
   draw();
 }
 
 function input(key: string) {
-  if (play.hidden || waiting) return;
+  if (play.hidden || waiting || selector.open) return;
   const previous = game.position;
   const stamina = game.stamina;
   const people = [...game.people];
@@ -224,34 +318,32 @@ function input(key: string) {
     movedAt = performance.now();
   }
   if (key === "Space" && stamina > game.stamina) powerAt = performance.now();
-  if (game.status === "escaped") game.message = game.diner ? "You got the fries!" : "You made it through!";
+  if (game.status === "escaped") game.message = index === 6 ? "All four of you made it to school!" : index === 4 ? "Your friends wave you inside!" : game.tiles.includes("T") ? "You’re safe in the pillow fort." : game.diner ? "You got the fries!" : "You made it through!";
   draw();
+  const next = save();
   if (game.status === "playing") return;
   waiting = true;
+  levels.disabled = true;
   window.setTimeout(() => {
-    if (game.status === "fainted" || game.status === "caught") {
-      begin(100, game.eggos);
-      return;
-    }
-    if (++index < chapters.length) {
-      begin(game.stamina, game.eggos);
+    levels.disabled = false;
+    if (next) {
+      begin(next);
       return;
     }
     play.hidden = true;
     intro.hidden = false;
     main.classList.remove("play");
-    document.querySelector("#story")!.textContent = "You made it! Your friends slide over to make room in the booth. The fries are hot, salty, and all yours.";
-    award("no-eggos", game.eggos === 0);
-    award("perfectionist", game.stamina === 100);
-    document.querySelector("#run")!.textContent = `Eggos eaten · ${game.eggos}   |   Final stamina · ${game.stamina}`;
-    medals.hidden = false;
-    start.textContent = "Play again";
+    document.querySelector("#story")!.textContent = slot === "replay"
+      ? "Replay complete. Choose a level or continue your main run."
+      : "You and your friends park your bikes just as the school bell rings.";
+    if (slot === "run") document.querySelector("#run")!.textContent = `Eggos eaten · ${game.eggos}   |   Final stamina · ${game.stamina}`;
+    showStart();
     start.focus();
   }, 1800);
 }
 
 window.addEventListener("keydown", event => {
-  if (play.hidden || !/^(Arrow(Left|Right|Up|Down)|Key[WASDR]|Space)$/.test(event.code)) return;
+  if (play.hidden || selector.open || (event.target === levels && event.code === "Space") || !/^(Arrow(Left|Right|Up|Down)|Key[WASDR]|Space)$/.test(event.code)) return;
   event.preventDefault();
   if (!event.repeat) input(event.code);
 });

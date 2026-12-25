@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catcoon</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1>CATCOON</h1>
+      <div class="money" aria-live="polite">
+        <span class="coins">🪙 <b id="coins">0</b></span>
+        <span class="hearts">❤️ <b id="hearts">0</b></span>
+        <span class="earning">+<b id="rate">0</b>/sec from your store</span>
+        <button id="save-btn" class="save-btn">💾 Save</button>
+      </div>
+    </header>
+
+    <main class="game">
+      <section class="factory">
+        <h2>Cat Factory</h2>
+        <canvas id="new-cat" width="220" height="220" aria-label="The cat you just made"></canvas>
+        <p id="factory-message" class="factory-message">Press Make a Cat (or M)!</p>
+      </section>
+
+      <section class="store">
+        <h2>Your Store <small id="shelf-count"></small></h2>
+        <p class="store-tip">Cats on your shelves make money. Click a cat to pick it, then hit S to sell or G to give. Drag a cat onto another of the same kind to merge them into a better one!</p>
+        <div id="shelves" class="shelves"></div>
+      </section>
+    </main>
+
+    <nav class="buttons" aria-label="Catcoon buttons">
+      <button id="make-btn" class="btn make" aria-keyshortcuts="M">🐱 Make a Cat <small id="make-cost"></small> [M]</button>
+      <button id="sell-btn" class="btn sell" aria-keyshortcuts="S">💰 Sell</button>
+      <button id="give-btn" class="btn give" aria-keyshortcuts="G">🎁 Give</button>
+      <button id="rename-btn" class="btn rename" aria-keyshortcuts="R">✏️ Rename [R]</button>
+      <button id="copy-btn" class="btn copy" aria-keyshortcuts="C">📋 Copy &amp; Paste (🪙10,000) [C]</button>
+      <button id="undo-btn" class="btn undo" aria-keyshortcuts="U">↩️ Undo [U]</button>
+      <button id="shelf-btn" class="btn shelf">🪜 More Shelves <small id="shelf-cost"></small></button>
+      <button id="block-btn" class="btn block" aria-keyshortcuts="L">❤️ Lucky Block <small>×<span id="block-count">0</span></small> [L]</button>
+      <button id="cats-btn" class="btn cats">🐾 Cats</button>
+    </nav>
+
+    <dialog id="cat-book" class="cat-book">
+      <div class="book-head">
+        <h2>🐾 Your Cats</h2>
+        <button id="close-book" class="close" aria-label="Close">✕</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-tab="made" role="tab">Made</button>
+        <button class="tab" data-tab="collected" role="tab">Collected</button>
+        <button class="tab" data-tab="gave" role="tab">Gave</button>
+        <button class="tab" data-tab="sold" role="tab">Sold</button>
+      </div>
+      <p id="book-summary" class="book-summary"></p>
+      <div id="book-grid" class="book-grid"></div>
+    </dialog>
+
+    <dialog id="rename-dialog" class="rename-dialog">
+      <form id="rename-form">
+        <h2>✏️ Rename your cat</h2>
+        <canvas id="rename-cat" width="160" height="160" aria-hidden="true"></canvas>
+        <label for="rename-input">New name</label>
+        <input id="rename-input" maxlength="20" autocomplete="off" />
+        <div class="rename-buttons">
+          <button type="button" id="rename-cancel" class="btn">Cancel</button>
+          <button type="submit" class="btn make">✓ Rename</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="undo-dialog" class="rename-dialog undo-dialog">
+      <h2>↩️ Are you sure?</h2>
+      <p id="undo-question" class="undo-question"></p>
+      <div class="rename-buttons">
+        <button type="button" id="undo-no" class="btn make">No, keep it!</button>
+        <button type="button" id="undo-yes" class="btn give">Yes, undo</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./boot.ts"></script>
+  </body>
+</html>

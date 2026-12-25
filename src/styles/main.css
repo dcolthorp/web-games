@@ -738,6 +738,13 @@ h1.is-glitching::after {
   background: #4a1c47;
 }
 
+/* The seventh stripe is middle C (C4), outlined as the synth's landmark. */
+.games5-stripes .tape-key.is-middle-c {
+  z-index: 1;
+  outline: 4px solid #7dffc8;
+  outline-offset: -5px;
+}
+
 /* Lit while held, then fades back out when you let go, like a synth's key lights. */
 .games5-stripes .tape-key.is-pressed {
   z-index: 1;
@@ -748,6 +755,419 @@ h1.is-glitching::after {
 
 .games5-stripes .tape-key:nth-child(even).is-pressed {
   background: #c25aa8;
+}
+
+/* Three taps on the synth unroll this sheet from beneath the hero panel. */
+.ode-sheet {
+  position: relative;
+  overflow: hidden;
+  max-width: 1050px;
+  max-height: 0;
+  margin: -18px auto 32px;
+  padding: 0 30px;
+  border: 4px solid #241917;
+  border-top: 0;
+  color: #201713;
+  text-align: center;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(98, 67, 38, 0.08), transparent 20%),
+    repeating-linear-gradient(4deg, rgba(90, 55, 20, 0.035) 0 1px, transparent 1px 6px),
+    #fff8df;
+  box-shadow: 0 16px 0 rgba(31, 10, 28, 0.34);
+  transform: perspective(700px) rotateX(-82deg) scaleY(0.08);
+  transform-origin: top center;
+  opacity: 0;
+  transition: max-height 850ms cubic-bezier(.2,.8,.2,1), padding 850ms, transform 850ms cubic-bezier(.2,.9,.15,1.25), opacity 180ms;
+}
+
+.ode-sheet[hidden] {
+  display: none;
+}
+
+.ode-sheet.is-unrolled {
+  max-height: 420px;
+  padding-top: 34px;
+  padding-bottom: 28px;
+  transform: perspective(700px) rotateX(0) scaleY(1);
+  opacity: 1;
+}
+
+.ode-sheet-curl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(#bda879, #fff8df 55%, #8c784e);
+  box-shadow: 0 5px 8px rgba(60, 39, 19, 0.32);
+}
+
+.ode-sheet-kicker {
+  margin: 0 0 3px;
+  font: 800 0.72rem/1.2 Arial, sans-serif;
+  letter-spacing: 0.18em;
+}
+
+.ode-sheet h2 {
+  margin: 0 0 12px;
+  font: 700 clamp(1.7rem, 5vw, 2.7rem)/1 Georgia, serif;
+}
+
+.ode-staff {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(135px, 1fr));
+  max-width: 920px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.ode-measure {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-width: 135px;
+  height: 96px;
+  border-right: 3px solid #201713;
+}
+
+.ode-measure:first-child {
+  border-left: 3px solid #201713;
+}
+
+.ode-measure::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  right: 0;
+  left: 0;
+  height: 34px;
+  background: repeating-linear-gradient(to bottom, #201713 0 2px, transparent 2px 8px);
+  pointer-events: none;
+}
+
+.ode-note {
+  position: relative;
+  z-index: 1;
+  flex: var(--beats) 1 0;
+  min-width: 25px;
+  color: #201713;
+  transition: color 120ms, filter 120ms;
+}
+
+.ode-note-head {
+  position: absolute;
+  top: calc(53px - var(--pitch) * 4px);
+  left: 50%;
+  width: 16px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateX(-50%) rotate(-18deg);
+}
+
+.ode-note-head::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: 5px;
+  width: 2px;
+  height: 28px;
+  background: currentColor;
+  transform: rotate(18deg);
+  transform-origin: bottom;
+}
+
+.ode-note.is-half-note .ode-note-head {
+  background: #fff8df;
+}
+
+.ode-note-name {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  font: 900 0.78rem/1 Arial, sans-serif;
+}
+
+.ode-note.is-played {
+  color: #1f8a63;
+}
+
+.ode-note.is-next {
+  color: #d12787;
+  filter: drop-shadow(0 0 5px #ff9ad5);
+}
+
+.ode-sheet-status {
+  margin: 9px 0 0;
+  font: 900 0.9rem/1.2 Arial, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.ode-sheet.is-wrong {
+  animation: ode-wrong 240ms ease-in-out;
+}
+
+@keyframes ode-wrong {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.ode-sheet.is-complete {
+  animation: ode-sheet-blink 160ms steps(2, end) 6;
+}
+
+@keyframes ode-sheet-blink {
+  50% { filter: brightness(3); background: #fff; }
+}
+
+.ode-portal-opening::after {
+  content: "";
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  animation: ode-white-flash 900ms ease-out forwards;
+}
+
+@keyframes ode-white-flash {
+  0%, 34%, 68% { opacity: 1; }
+  17%, 51%, 100% { opacity: 0; }
+}
+
+.ode-flying-notes {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ode-flying-notes span {
+  position: absolute;
+  left: var(--note-left);
+  bottom: -80px;
+  color: #fff;
+  font: 900 clamp(2rem, 6vw, 5rem)/1 Georgia, serif;
+  text-shadow: 0 0 12px #fff, 0 0 25px #ff9ad5;
+  animation: ode-note-fly 1.7s var(--note-delay) ease-out forwards;
+}
+
+@keyframes ode-note-fly {
+  to { transform: translate(var(--note-drift), -115vh) rotate(360deg); opacity: 0; }
+}
+
+.ode-steel-only {
+  overflow: hidden;
+  background: #aeb4b8;
+}
+
+.stainless-portal {
+  position: fixed;
+  inset: 0;
+  background-color: #aeb4b8;
+  background-position: center;
+  background-size: cover;
+}
+
+.chrome-portal {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #dfffff;
+  font-family: "Arial Black", Impact, sans-serif;
+}
+
+.chrome-portal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(110deg, rgba(255,255,255,.78) 0 4%, transparent 9% 22%, rgba(255,255,255,.6) 27%, transparent 33% 65%, rgba(255,255,255,.75) 72%, transparent 78%),
+    radial-gradient(circle at 50% 48%, rgba(55,255,244,.36), transparent 34%),
+    linear-gradient(rgba(2,10,18,.18), rgba(0,5,14,.78));
+  mix-blend-mode: multiply;
+}
+
+.chrome-grid {
+  position: absolute;
+  z-index: -1;
+  inset: -30%;
+  background:
+    linear-gradient(rgba(69,255,244,.24) 2px, transparent 2px) 0 0 / 82px 82px,
+    linear-gradient(90deg, rgba(69,255,244,.24) 2px, transparent 2px) 0 0 / 82px 82px;
+  transform: perspective(500px) rotateX(62deg) translateY(27%);
+  animation: chrome-grid-drive 1.3s linear infinite;
+}
+
+@keyframes chrome-grid-drive {
+  to { background-position: 0 82px, 82px 0; }
+}
+
+.chrome-console {
+  position: relative;
+  width: min(680px, 86vw);
+  padding: clamp(22px, 4vw, 45px);
+  border: 7px ridge #ecffff;
+  border-radius: 34px 8px 34px 8px;
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.92), rgba(81,93,103,.88) 18%, rgba(240,248,250,.94) 35%, rgba(42,51,59,.9) 54%, rgba(219,230,234,.95) 76%, rgba(60,71,80,.92)),
+    #9ca9af;
+  box-shadow:
+    inset 0 0 0 5px #26343c,
+    inset 0 0 40px rgba(255,255,255,.9),
+    0 0 0 5px #101820,
+    0 0 28px #4ffff2,
+    0 25px 65px rgba(0,0,0,.72);
+  animation: chrome-console-arrive 700ms cubic-bezier(.2,1.2,.3,1) both;
+}
+
+@keyframes chrome-console-arrive {
+  from { transform: scale(.2) rotate(-8deg); opacity: 0; }
+}
+
+.chrome-kicker,
+.chrome-status {
+  display: inline-block;
+  margin: 0;
+  padding: 7px 15px;
+  border: 2px solid #67fff5;
+  background: #071821;
+  box-shadow: inset 0 0 12px #1bd8d0, 0 0 12px #53fff5;
+  color: #dfffff;
+  font-size: clamp(.65rem, 2vw, .92rem);
+  letter-spacing: .18em;
+}
+
+.chrome-rings {
+  position: relative;
+  width: min(290px, 55vw);
+  aspect-ratio: 1;
+  margin: 18px auto -22px;
+}
+
+.chrome-ring {
+  position: absolute;
+  border-radius: 50%;
+  background: conic-gradient(#fff, #33434b 12%, #dfffff 21%, #111b21 35%, #fff 50%, #42525a 67%, #bff 79%, #101a20 90%, #fff);
+  box-shadow: 0 0 18px #50fff5, inset 0 0 16px #02080c;
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
+  mask: radial-gradient(circle, transparent 58%, #000 60%);
+}
+
+.chrome-ring-outer {
+  inset: 0;
+  animation: chrome-spin 2.2s linear infinite;
+}
+
+.chrome-ring-middle {
+  inset: 14%;
+  animation: chrome-spin 1.45s linear infinite reverse;
+}
+
+.chrome-ring-inner {
+  inset: 29%;
+  animation: chrome-spin .85s linear infinite;
+}
+
+@keyframes chrome-spin {
+  to { transform: rotate(1turn); }
+}
+
+.chrome-cat {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #071318;
+  font: 900 clamp(1.5rem, 7vw, 3.2rem)/1 monospace;
+  text-shadow: 0 0 10px #68fff5, 0 0 24px #fff;
+}
+
+.chrome-console h1 {
+  position: relative;
+  margin: 0 0 10px;
+  color: transparent;
+  font-size: clamp(3rem, 12vw, 7rem);
+  line-height: .9;
+  letter-spacing: -.06em;
+  background: linear-gradient(#101820 0 12%, #fff 24%, #667680 43%, #fff 61%, #17232a 82%, #eaffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 5px 0 #101820) drop-shadow(0 0 9px #69fff5);
+}
+
+.chrome-progress {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin: 18px auto 0;
+}
+
+.chrome-progress span {
+  height: 12px;
+  border: 2px solid #cfffff;
+  background: #081218;
+  box-shadow: inset 0 0 9px #000;
+  animation: chrome-charge 3.4s steps(1, end) forwards;
+}
+
+.chrome-progress span:nth-child(2) { animation-delay: .65s; }
+.chrome-progress span:nth-child(3) { animation-delay: 1.3s; }
+.chrome-progress span:nth-child(4) { animation-delay: 1.95s; }
+.chrome-progress span:nth-child(5) { animation-delay: 2.6s; }
+
+@keyframes chrome-charge {
+  to { background: #8ffff8; box-shadow: 0 0 17px #3ffff3, inset 0 0 7px #fff; }
+}
+
+.chrome-corner {
+  position: absolute;
+  width: min(23vw, 250px);
+  aspect-ratio: 1;
+  border: 14px double #eefeff;
+  filter: drop-shadow(0 0 8px #5ffff4);
+}
+
+.chrome-corner-tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+.chrome-corner-tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+.chrome-corner-bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; }
+.chrome-corner-br { right: -8px; bottom: -8px; border-left: 0; border-top: 0; }
+
+.chrome-scanline {
+  position: absolute;
+  z-index: 3;
+  top: -12%;
+  left: 0;
+  width: 100%;
+  height: 9%;
+  background: linear-gradient(transparent, rgba(160,255,250,.55), transparent);
+  mix-blend-mode: screen;
+  animation: chrome-scan 1.1s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes chrome-scan {
+  to { transform: translateY(1250%); }
+}
+
+@media (max-width: 700px) {
+  .ode-sheet {
+    margin-right: 12px;
+    margin-left: 12px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .ode-staff {
+    grid-template-columns: repeat(4, 150px);
+    justify-content: start;
+  }
 }
 
 /* Scoped to the hub so it outranks the plain .game-card background below. */

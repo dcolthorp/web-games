@@ -127,3 +127,11 @@ dialog h2 { font-size: 2rem; }
 .medal.earned strong::before { content: "🏅 "; }
 .medal.earned span { color: #ffcf70; }
 dialog button { margin-top: 10px; }
+
+#levels { margin: 0; padding: .55em 1em; background: #171126eb; }
+#levels:hover { background: #952640; }
+#selector { text-align: center; }
+#choices button { width: 100%; text-align: left; background: #302441; border-color: #72567f; }
+#choices button:hover, #choices button:focus-visible { background: #952640; }
+#selector small { margin: 16px auto; color: #e4d3ee; }
+#save-error { color: #ffcc83; text-align: center; }

@@ -1,0 +1,88 @@
+.games9-hub {
+  --ink: #fff1e0;
+  --muted: #e3b9cf;
+  --danger: #ff8a4c;
+  --danger-dark: #96305c;
+  --warn: #ffb547;
+  --panel: #2a1030;
+  --panel-2: #3d1743;
+  background: radial-gradient(ellipse at 75% 0, #7a2a5c, #32123c 55%, #180a22);
+}
+.games9-hub .hero-panel {
+  background: radial-gradient(circle at 80% 45%, #a43d68, transparent 42%), #3a1542;
+}
+.games9-hub .hero-stripes {
+  background: repeating-linear-gradient(-45deg, #f08a3c 0 22px, #b9541a 22px 44px);
+}
+.love { margin-top: 12px; color: #ff5f86; font: 1.7rem/1 Arial, sans-serif; letter-spacing: 3px; }
+.love .is-empty { color: #1d0b26; }
+
+.nine-cat {
+  position: absolute;
+  right: 17%;
+  bottom: 30px;
+  width: 210px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.nine-cat:focus-visible { outline: 4px solid var(--warn); }
+.nine-cat svg { display: block; width: 100%; }
+.nine-cat .fur { fill: #f08a3c; }
+.nine-cat .tail { transform-origin: 150px 160px; animation: nine-tail 1.6s ease-in-out infinite alternate; }
+.nine-cat { transform-origin: bottom; }
+.nine-cat .cloud, .nine-cat .eyes-happy { visibility: hidden; }
+.nine-cat.is-happy .eyes-happy, .nine-cat.is-on-cloud .eyes-happy, .nine-cat.is-on-cloud .cloud { visibility: visible; }
+.nine-cat.is-happy .eyes-open, .nine-cat.is-on-cloud .eyes-open { visibility: hidden; }
+.nine-cat.is-on-cloud svg { animation: nine-float 1.5s ease-in-out infinite alternate; }
+.pet-heart { position: absolute; top: 10%; color: #ff5f86; font: 34px/1 Arial, sans-serif; pointer-events: none; animation: nine-heart .9s ease-out forwards; }
+@keyframes nine-heart { to { transform: translateY(-60px) scale(1.4); opacity: 0; } }
+@keyframes nine-tail { to { transform: rotate(-16deg); } }
+@keyframes nine-float { from { transform: translateY(-8px); } to { transform: translateY(-26px); } }
+
+.games9-hub .game-card { background: linear-gradient(140deg, #7a2a5c, #34123f); }
+.games9-hub .game-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.empty-spot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 190px;
+  padding: 18px;
+  border: 4px dashed #a8527f;
+  text-align: center;
+}
+.games9-hub .trap-floor { color: #fff; text-shadow: 2px 3px 0 #000, 0 0 7px #000; }
+/* A carpet scratching post, instead of the usual caution tape. */
+.games9-hub .games9-trap-floor {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, #00000022 0 3px, transparent 3px 9px), linear-gradient(#d9ab78, #b9854f);
+}
+#floor-label { position: relative; z-index: 1; pointer-events: none; }
+.claw-mark { position: absolute; display: flex; gap: 9px; translate: -50% -50%; pointer-events: none; }
+.claw-mark i {
+  width: 7px;
+  height: 62px;
+  background: #3a1d10;
+  clip-path: polygon(50% 0, 100% 35%, 60% 100%, 0 40%);
+  transform-origin: top;
+  animation: nine-scratch .16s ease-out;
+}
+.games9-trap-floor.is-shredded { animation: nine-shred 1.3s ease-in forwards; pointer-events: none; }
+.games9-trap-floor.is-new { animation: nine-drop .5s ease-out; }
+@keyframes nine-scratch { from { transform: scaleY(0); } }
+@keyframes nine-shred {
+  0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  25%, 45% { transform: rotate(1.5deg); clip-path: polygon(0 0, 100% 0, 100% 80%, 88% 100%, 76% 55%, 64% 100%, 50% 45%, 38% 100%, 25% 60%, 12% 100%, 0 70%); }
+  100% { transform: translateY(260px) rotate(9deg); opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 80%, 88% 100%, 76% 55%, 64% 100%, 50% 45%, 38% 100%, 25% 60%, 12% 100%, 0 70%); }
+}
+@keyframes nine-drop { 0% { transform: translateY(-60px); opacity: 0; } 65% { transform: translateY(8px); opacity: 1; } }
+
+@media (max-width: 800px) {
+  .games9-hub .hero-panel { padding-bottom: 190px; }
+  .nine-cat { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nine-cat .tail, .nine-cat.is-on-cloud svg, .claw-mark i, .games9-trap-floor.is-shredded, .games9-trap-floor.is-new { animation: none; }
+}

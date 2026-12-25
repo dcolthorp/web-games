@@ -8,18 +8,25 @@
   </head>
   <body>
     <main>
-      <nav><a href="../index.html">← Games 8</a><span>✦ SECRET ARCADE</span></nav>
+      <nav><a href="../index.html">← Games 8</a><button id="levels">Level select</button></nav>
+      <dialog id="selector" aria-labelledby="level-title">
+        <h2 id="level-title">Level select</h2>
+        <div id="choices"></div>
+        <small>Replays keep your main run safe. Earn medals in a full run.</small>
+        <form method="dialog"><button>Back</button></form>
+      </dialog>
+      <small id="save-error" role="status" hidden>Autosave unavailable. Progress lasts until you leave this page.</small>
       <section id="intro">
         <h1>Stranger <span>Things</span></h1>
         <p id="story">You’re Eleven. The lab doors just opened. Get to the woods before the lights come back on.</p>
         <button id="start">Run away →</button>
         <button id="medals" hidden>🏅 Medals</button>
-        <dialog aria-labelledby="medal-title">
+        <dialog id="awards" aria-labelledby="medal-title">
           <h2 id="medal-title">Medals</h2>
           <p id="run"></p>
           <div class="medal" id="no-eggos">
             <strong>I hate eggos!!!!!!</strong>
-            <small>Finish all four chapters without eating an Eggo.</small>
+            <small>Finish all seven chapters without eating an Eggo.</small>
             <span>Locked</span>
           </div>
           <div class="medal" id="perfectionist">

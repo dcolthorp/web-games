@@ -6,8 +6,8 @@ const scenes: Record<string, [string, string]> = {
   "a-hard-easy-game": ["#6dd3ff", chase()],
   "oscars-untitled-maze-game": ["#40ffb7", `
     <path stroke="currentColor" opacity=".6" stroke-width="4" fill="none"
-      d="M0 12H42V34H68V12H145V34H170V12H240M20 12V54H88V32H120V54H200V32H222V54H240M0 70H56M78 70H146V54M168 70H240"/>
-    <path class="cool-route" fill="none" stroke="white" stroke-width="4" d="M6 40V62H68V44H78V22H134V44H183V22H233"/>
+      d="M0 8H240M0 74H240M24 8V50H48M72 74V34H98M122 8V32H148M172 74V34H240"/>
+    <path class="cool-route" fill="none" stroke="white" stroke-width="4" d="M6 40V62H60V22H110V44H160V22H229"/>
     <circle cx="6" cy="40" r="5" fill="#ff5882"/><path fill="#ffd447" d="M229 12l10 10-10 10-10-10Z"/>`],
   "tamagotchi-monster": ["#ff8dc5", `
     <g class="cool-bob" fill="currentColor">

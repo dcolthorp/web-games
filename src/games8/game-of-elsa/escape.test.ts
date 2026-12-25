@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { act, chapters, newChapter } from "./escape";
 
-it("lets Eleven reach all four goals with rest stops", () => {
-  const paths = ["RRDDGRRUURRDDGRRUURR", "UUUUURRDGRRURRDDGRRUURRD", "RGRRRDDGRRUURRDDGRRUU", "UUGURRRRRGRDRRUURRU"];
+it("lets Eleven reach all goals with rest stops", () => {
+  const paths = ["RRDDGRRUURRDDGRRUURR", "UUUUURRDGRRURRDDGRRUURRD", "RGRRRDDGRRUURRDDGRRUU", "UUGURRRRRGRDRRUURRU", "RRRRRRRUURRR", "UUUUUG", "URRRRDRRURRRR"];
   let stamina = 100;
   expect(paths).toHaveLength(chapters.length);
   paths.forEach((path, chapter) => {
@@ -42,10 +42,10 @@ it("rewards a waffle once and charges only for an adjacent gate", () => {
   expect(game.eggos).toBe(1);
 });
 
-it("allows a zero-Eggo run across all four chapters", () => {
+it("allows a zero-Eggo run across all chapters", () => {
   let stamina = 100;
   let eggos = 0;
-  const paths = ["DDSSGDDWWDDSSGDDWWDD", "WWWWWDDSGDDSSSDDDDWWWWDDS", "DGDDDSSGDDSSSDDWWWGDDWW", "WWGWDDDDDGDSDDWWDDW"];
+  const paths = ["DDSSGDDWWDDSSGDDWWDD", "WWWWWDDSGDDSSSDDDDWWWWDDS", "DGDDDSSGDDSSSDDWWWGDDWW", "WWGWDDDDDGDSDDWWDDW", "DDDDDDDWWDDD", "WWWWWG", "WDDDDSDDWDDDD"];
   expect(paths).toHaveLength(chapters.length);
   paths.forEach((path, i) => {
     const game = newChapter(i, stamina, eggos);

@@ -116,6 +116,74 @@
       ],
       "port": 5255,
       "autoPort": false
+    },
+    {
+      "name": "games-test-claude",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5288",
+        "--strictPort"
+      ],
+      "url": "http://127.0.0.1:5288",
+      "port": 5288,
+      "autoPort": false
+    },
+    {
+      "name": "games-test-claude-2",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5299",
+        "--strictPort"
+      ],
+      "url": "http://127.0.0.1:5299",
+      "port": 5299,
+      "autoPort": false
+    },
+    {
+      "name": "games-test-claude-3",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5311",
+        "--strictPort"
+      ],
+      "url": "http://127.0.0.1:5311",
+      "port": 5311,
+      "autoPort": false
+    },
+    {
+      "name": "games-test-claude-4",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "5322",
+        "--strictPort"
+      ],
+      "url": "http://127.0.0.1:5322",
+      "port": 5322,
+      "autoPort": false
     }
   ]
 }

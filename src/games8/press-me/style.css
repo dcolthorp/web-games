@@ -1,0 +1,984 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #fff;
+  color: #1d1d24;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.back {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  color: #8a8a96;
+  text-decoration: none;
+  font-size: 15px;
+}
+.back:hover {
+  color: #1d1d24;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.counter-box {
+  text-align: center;
+  min-height: 150px;
+}
+
+#count {
+  font-size: clamp(56px, 12vw, 110px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+#rate {
+  margin: 10px 0 0;
+  color: #8a8a96;
+  font-size: 17px;
+}
+
+#combo {
+  margin: 6px 0 0;
+  min-height: 22px;
+  color: #ff6a1a;
+  font-weight: 700;
+}
+
+.press-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 40px;
+  flex-wrap: wrap;
+}
+
+.press-zone {
+  position: relative;
+  padding: 80px 100px 20px;
+}
+
+/* ---------- Helpers from the shop ---------- */
+
+.helper {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a8a96;
+}
+.helper.have {
+  display: flex;
+}
+.helper svg.art {
+  width: 70px;
+  height: 52px;
+}
+.helper span.art {
+  font-size: 54px;
+  line-height: 1;
+}
+.helper.washer {
+  left: 4px;
+  top: 150px;
+}
+.helper.rocket {
+  left: 4px;
+  top: 40px;
+}
+.helper.sun {
+  right: 10px;
+  top: 0;
+}
+.helper.sun span.art {
+  animation: spin 8s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.shot {
+  position: absolute;
+  font-size: 26px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+}
+.shot svg {
+  display: block;
+}
+
+/* ---------- Cracks and the explosion ---------- */
+
+#press {
+  position: relative;
+}
+#press .label {
+  position: relative;
+  z-index: 1;
+}
+.cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cracks path {
+  fill: none;
+  stroke: #1d1d24;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+#press[data-damage="1"] .c1,
+#press[data-damage="2"] .c1,
+#press[data-damage="2"] .c2,
+#press[data-damage="3"] path {
+  opacity: 0.75;
+}
+#press[data-damage="3"] {
+  animation: shake 0.15s infinite;
+}
+@keyframes shake {
+  25% {
+    translate: -3px 1px;
+  }
+  75% {
+    translate: 3px -1px;
+  }
+}
+#press.gone {
+  visibility: hidden;
+}
+#press.rebuilt {
+  animation: rebuild 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes rebuild {
+  from {
+    scale: 0;
+  }
+}
+.boom {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  translate: -50% -50%;
+  animation: boom 1.1s ease-out forwards;
+}
+.boom svg {
+  display: block;
+}
+/* The whole page shakes when the button blows up. */
+body.quake {
+  animation: quake 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+@keyframes quake {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  10% { translate: -22px 10px; rotate: -1deg; }
+  20% { translate: 20px -14px; rotate: 1deg; }
+  30% { translate: -18px -8px; rotate: -0.8deg; }
+  40% { translate: 16px 12px; rotate: 0.8deg; }
+  55% { translate: -10px 6px; rotate: -0.4deg; }
+  70% { translate: 8px -4px; rotate: 0.3deg; }
+  85% { translate: -4px 2px; rotate: 0deg; }
+}
+.flash {
+  position: fixed;
+  inset: 0;
+  background: #fff6c0;
+  pointer-events: none;
+  z-index: 50;
+  animation: flash 0.5s ease-out forwards;
+}
+@keyframes flash {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
+}
+body {
+  overflow-x: hidden;
+}
+
+@keyframes boom {
+  0% {
+    scale: 0.2;
+    opacity: 1;
+  }
+  30% {
+    scale: 1.1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1.3;
+    opacity: 0;
+  }
+}
+.bit {
+  position: absolute;
+  background: #e8264a;
+  border: 3px solid #1d1d24;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#press.hit {
+  animation: hit 0.12s;
+}
+@keyframes hit {
+  50% {
+    transform: translateY(8px);
+    box-shadow: 0 4px 0 var(--base, #a8122f), 0 10px 18px rgba(232, 38, 74, 0.3);
+  }
+}
+
+/* ---------- The shop: a line that turns into a square ---------- */
+
+.shop-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
+  margin-bottom: 22px;
+}
+
+.stall {
+  position: relative;
+  width: 130px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+  background: #d4d4de;
+  font: inherit;
+  overflow: visible;
+}
+.stall .sign,
+.stall .keeper {
+  display: none;
+}
+.stall.open {
+  height: 130px;
+  background: #fff4d6;
+  border: 4px solid #1d1d24;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 0 #1d1d24;
+}
+.stall.open:active {
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 #1d1d24;
+}
+.stall.open:focus-visible {
+  outline: 4px solid #4a7dff;
+  outline-offset: 5px;
+}
+.stall.open .sign {
+  display: block;
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  padding: 6px 0;
+  border-radius: 14px 14px 0 0;
+  background: repeating-linear-gradient(90deg, #e8264a 0 18px, #fff 18px 36px);
+  border: 4px solid #1d1d24;
+  color: #1d1d24;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff;
+}
+.stall.open .keeper {
+  display: block;
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  translate: -50% 0;
+  width: 92px;
+  height: 92px;
+}
+.stall.open .counter {
+  display: block;
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  height: 26px;
+  background: #b5763a;
+  border: 4px solid #1d1d24;
+  border-radius: 0 0 14px 14px;
+}
+.stall .counter {
+  display: none;
+}
+/* The shopkeeper waves when you point at the shop. */
+.stall .arm {
+  transform-origin: 74px 66px;
+}
+.stall.open:hover .arm,
+.stall.open:focus-visible .arm {
+  animation: wave 0.5s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  to {
+    rotate: 25deg;
+  }
+}
+
+/* Only the first time: the line grows up into a square, then the shopkeeper pops up. */
+.stall.unfolding {
+  animation: unfold 0.7s ease-out;
+}
+.stall.unfolding .sign {
+  animation: appear 0.3s 0.7s both;
+}
+.stall.unfolding .keeper {
+  animation: pop-up 0.5s 0.9s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+@keyframes unfold {
+  0% {
+    height: 4px;
+    background: #d4d4de;
+    border-width: 0;
+    border-radius: 2px;
+    box-shadow: none;
+  }
+  15% {
+    height: 4px;
+    background: #1d1d24;
+    border-width: 0;
+  }
+  100% {
+    height: 130px;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop-up {
+  from {
+    transform: translateY(60px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+#shop-progress,
+#mega-progress {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #b0b0ba;
+  min-height: 18px;
+}
+
+/* ---------- Shop window ---------- */
+
+.shop-window {
+  width: min(460px, 92vw);
+  border: 4px solid #1d1d24;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 10px 0 #1d1d24;
+}
+.shop-window::backdrop {
+  background: rgba(20, 20, 30, 0.4);
+}
+.shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.shop-head h2 {
+  margin: 0;
+}
+.shop-window .close {
+  border: none;
+  background: #f3f3f7;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.shop-hi {
+  color: #8a8a96;
+  font-style: italic;
+  margin: 8px 0 16px;
+}
+.shop-window .list,
+#shop-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 3px dashed #d4d4de;
+  color: #9a9aa6;
+  cursor: not-allowed;
+}
+.item .icon {
+  font-size: 34px;
+}
+.item .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.item .name {
+  font-weight: 800;
+  font-size: 17px;
+}
+.item .cost {
+  white-space: nowrap;
+}
+.item.ready {
+  border: 3px solid #22b35e;
+  color: #1d1d24;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #18904a;
+}
+.item.ready .cost {
+  color: #18904a;
+}
+.item.ready:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #18904a;
+}
+.item:focus-visible {
+  outline: 4px solid #4a7dff;
+  outline-offset: 3px;
+}
+
+#press {
+  width: 200px;
+  height: 200px;
+  border: none;
+  border-radius: 44px;
+  background: linear-gradient(160deg, #ff5b6e, #e8264a);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 0 var(--base, #a8122f), 0 22px 34px rgba(232, 38, 74, 0.3);
+  transition: transform 0.06s, box-shadow 0.06s;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#press:hover {
+  filter: brightness(1.05);
+}
+#press:active {
+  transform: translateY(10px);
+  box-shadow: 0 2px 0 var(--base, #a8122f), 0 8px 16px rgba(232, 38, 74, 0.3);
+}
+#press:focus-visible {
+  outline: 4px solid #4a7dff;
+  outline-offset: 6px;
+}
+
+#pops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pop {
+  position: absolute;
+  top: 20%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  font-size: 22px;
+  color: #e8264a;
+  animation: float 0.8s ease-out forwards;
+}
+.pop.gold {
+  color: #e0a800;
+  font-size: 32px;
+  text-shadow: 0 0 10px #ffe680;
+}
+@keyframes float {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -110px;
+  }
+}
+
+.tree-box {
+  width: 100%;
+  text-align: center;
+}
+.tree-box h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #b0b0ba;
+  margin: 0 0 18px;
+}
+
+.root {
+  display: flex;
+  justify-content: center;
+}
+
+.branches {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  position: relative;
+}
+/* The line from the root down to the branches. */
+.branches::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 3px;
+  height: 14px;
+  background: #e3e3ea;
+}
+
+.branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 168px;
+  padding-top: 14px;
+  border-top: 3px solid #e3e3ea;
+  position: relative;
+}
+/* Little line connecting each node to the one above. */
+.branch > * + *::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 3px;
+  height: 14px;
+  background: #e3e3ea;
+}
+
+.node {
+  position: relative;
+  width: 160px;
+  border-radius: 18px;
+  padding: 10px 12px;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.node .icon {
+  font-size: 24px;
+}
+.node .name {
+  font-weight: 700;
+}
+
+.node.got {
+  flex-direction: row;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: #f3f3f7;
+  color: #6b6b78;
+  padding: 7px 8px;
+  font-size: 13px;
+}
+.node.got .icon {
+  font-size: 18px;
+}
+.node.got .tick {
+  color: #22b35e;
+  font-weight: 800;
+}
+
+.node.next {
+  background: #fff;
+  border: 3px dashed #d4d4de;
+  color: #9a9aa6;
+  cursor: not-allowed;
+}
+.node.next small {
+  font-size: 13px;
+}
+.node.next .cost {
+  font-size: 14px;
+  margin-top: 3px;
+}
+.node.next.ready {
+  border: 3px solid #22b35e;
+  color: #1d1d24;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #18904a;
+  animation: glow 1.2s ease-in-out infinite alternate;
+}
+.node.next.ready .cost {
+  color: #18904a;
+}
+.node.next.ready:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #18904a;
+}
+.node.next:focus-visible {
+  outline: 4px solid #4a7dff;
+  outline-offset: 3px;
+}
+@keyframes glow {
+  from {
+    background: #fff;
+  }
+  to {
+    background: #e9fbef;
+  }
+}
+
+.more {
+  font-size: 13px;
+  color: #b0b0ba;
+}
+
+#reset {
+  margin-top: 60px;
+  background: none;
+  border: none;
+  color: #c4c4cc;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+#reset:hover {
+  color: #e8264a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helper.sun span.art {
+    animation: none;
+  }
+  .node.next.ready {
+    animation: none;
+    background: #e9fbef;
+  }
+}
+
+/* ---------- Mega Shop ---------- */
+
+.stall.mega.open {
+  background: #f1e8ff;
+}
+.stall.mega.open .sign {
+  background: repeating-linear-gradient(90deg, #9b5cff 0 18px, #ffcc1a 18px 36px);
+}
+.shop-window {
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.shop-window h3 {
+  margin: 20px 0 10px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #9b5cff;
+}
+.item .icon svg {
+  display: block;
+  width: 46px;
+  height: 36px;
+}
+.item.owned {
+  border: 3px solid #d4d4de;
+  color: #1d1d24;
+  cursor: pointer;
+}
+.item.wearing {
+  border: 3px solid #9b5cff;
+  color: #1d1d24;
+  cursor: default;
+  background: #f6f0ff;
+}
+.item.wearing .cost {
+  color: #9b5cff;
+}
+.item.maxed {
+  border: 3px solid #d4d4de;
+  color: #6b6b78;
+  cursor: default;
+  background: #f3f3f7;
+}
+.swatch {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 3px solid #1d1d24;
+}
+
+#boost {
+  margin: 4px 0 0;
+  min-height: 22px;
+  color: #9b5cff;
+  font-weight: 800;
+}
+
+/* New helpers around the button */
+.helper.volcano {
+  left: 4px;
+  top: 236px;
+}
+.helper.hole {
+  right: 6px;
+  top: 104px;
+}
+.helper.robot {
+  right: 6px;
+  top: 206px;
+}
+.helper.hole .ring {
+  transform-origin: 32px 24px;
+  animation: wobble 2s ease-in-out infinite alternate;
+}
+@keyframes wobble {
+  to {
+    rotate: 14deg;
+  }
+}
+.helper.volcano .smoke {
+  animation: puff 1.4s ease-in-out infinite alternate;
+}
+@keyframes puff {
+  to {
+    translate: 0 -5px;
+    opacity: 0.4;
+  }
+}
+
+/* The meteor falls from the sky. */
+.meteor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.meteor svg {
+  display: block;
+}
+
+/* ---------- Button skins ---------- */
+#press[data-skin="gold"] {
+  --base: #9a7300;
+  background: linear-gradient(160deg, #fff0a0, #ffcc1a 45%, #e0a000);
+  color: #5a4300;
+}
+#press[data-skin="rainbow"] {
+  --base: #5b2a86;
+  background: #9b5cff;
+  overflow: hidden;
+  text-shadow: 0 0 3px #1d1d24, 0 2px 0 #1d1d24, 0 0 6px rgba(0, 0, 0, 0.5);
+}
+/* A smooth rainbow gradient, top to bottom, slowly scrolling. It ends on
+   the same red it starts with and repeats every 240px, so the loop is
+   seamless. On its own layer, so the shake and hit animations can't stop it. */
+/* A smooth diagonal rainbow gradient that slowly slides. The layer is
+   bigger than the button and moves exactly one rainbow (240px along the
+   diagonal) per loop, so it never jumps. The button's rounded corners clip it. */
+#press[data-skin="rainbow"]::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  left: -180px;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    #ff3b4f 0,
+    #ff9f1c 40px,
+    #ffe14d 80px,
+    #3ddc84 120px,
+    #3d8bff 160px,
+    #9b5cff 200px,
+    #ff3b4f 240px
+  );
+  animation: rainbow 5s linear infinite;
+}
+@keyframes rainbow {
+  to {
+    /* 240px along the diagonal = 169.7px right and 169.7px down */
+    transform: translate(169.706px, 169.706px);
+  }
+}
+#press[data-skin="lava"] {
+  --base: #4a1000;
+  background: radial-gradient(circle at 30% 30%, #ffdc5a 0 8%, transparent 18%), radial-gradient(circle at 70% 65%, #ffb020 0 10%, transparent 22%),
+    linear-gradient(160deg, #ff6a1a, #b81d00 60%, #6a1200);
+}
+#press[data-skin="diamond"] {
+  --base: #2f7ea3;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.85) 40%, transparent 50%),
+    linear-gradient(160deg, #e6fbff, #8ee0ff 50%, #c9f3ff);
+  color: #1d5b7a;
+}
+#press[data-skin="galaxy"] {
+  --base: #0d0626;
+  background: radial-gradient(circle at 20% 25%, #fff 0 1.5%, transparent 2.5%), radial-gradient(circle at 75% 35%, #fff 0 1%, transparent 2%),
+    radial-gradient(circle at 60% 80%, #fff 0 1.5%, transparent 2.5%), radial-gradient(circle at 35% 65%, #ffcc1a 0 1%, transparent 2%),
+    radial-gradient(circle at 70% 30%, rgba(255, 80, 200, 0.55), transparent 45%), linear-gradient(160deg, #1b0f4a, #5a2aa0);
+}
+@media (prefers-reduced-motion: reduce) {
+  #press[data-skin="rainbow"]::before {
+    animation: none;
+  }
+  .helper.hole .ring,
+  .helper.volcano .smoke {
+    animation: none;
+  }
+}
+
+/* The Mega Press branch stands out: it's the strongest one. */
+.branch.mega .node.next.ready {
+  border-color: #9b5cff;
+  box-shadow: 0 6px 0 #6a2fd0;
+  animation-name: glow-mega;
+}
+.branch.mega .node.next.ready .cost {
+  color: #6a2fd0;
+}
+@keyframes glow-mega {
+  from {
+    background: #fff;
+  }
+  to {
+    background: #f1e8ff;
+  }
+}
+
+/* ---------- Giga Shop: light blue and dark blue ---------- */
+.stall.giga.open {
+  background: #dff6ff;
+}
+.stall.giga.open .sign {
+  background: repeating-linear-gradient(90deg, #8ee0ff 0 18px, #1a3a8a 18px 36px);
+}
+.shop-window.giga {
+  border-color: #1a3a8a;
+  box-shadow: 0 10px 0 #1a3a8a;
+  background: #f2fbff;
+}
+.shop-window.giga h2 {
+  color: #1a3a8a;
+}
+.shop-window.giga .shop-hi {
+  font-style: normal;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 2px;
+  color: #3ab8f0;
+  text-shadow: 2px 2px 0 #1a3a8a;
+}
+.shop-window.giga .item.ready {
+  border-color: #3ab8f0;
+  box-shadow: 0 5px 0 #1a3a8a;
+}
+.shop-window.giga .item.ready .cost {
+  color: #1a3a8a;
+}
+#giga-progress {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #b0b0ba;
+  min-height: 18px;
+}
+
+/* Giga helpers sit in a row above the button. */
+.helper.nova {
+  left: 104px;
+  top: 0;
+}
+.helper.galaxy {
+  left: 172px;
+  top: 0;
+}
+.helper.multiverse {
+  left: 240px;
+  top: 0;
+}
+.helper.nova svg.art,
+.helper.galaxy svg.art,
+.helper.multiverse svg.art {
+  width: 60px;
+  height: 46px;
+}
+.helper.nova svg {
+  animation: spin 10s linear infinite;
+}
+.helper.galaxy .spiral {
+  transform-origin: 32px 24px;
+  animation: spin 6s linear infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .helper.nova svg,
+  .helper.galaxy .spiral {
+    animation: none;
+  }
+}
+
+/* The sleeping tabby on the Multiverse needs a taller picture. */
+.helper.multiverse svg.art {
+  width: 84px;
+  height: 81px;
+}
+.helper.multiverse {
+  top: -18px;
+}
+.item .icon svg[viewBox="0 -14 64 62"] {
+  height: 46px;
+}
+.helper.multiverse .zzz {
+  animation: snooze 2s ease-in-out infinite alternate;
+}
+@keyframes snooze {
+  to {
+    translate: 2px -3px;
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .helper.multiverse .zzz {
+    animation: none;
+  }
+}

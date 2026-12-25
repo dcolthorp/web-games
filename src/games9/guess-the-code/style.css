@@ -1,0 +1,84 @@
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; background: linear-gradient(#141d33, #2c2436 60%, #1c1721); color: #f4ead6; font: 17px/1.4 "Trebuchet MS", sans-serif; }
+main { width: min(960px, 100% - 24px); margin: 0 auto; padding: 14px 0 90px; }
+.back { color: #ffcd6b; }
+header { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 36px; margin: 6px 0 12px; }
+h1 { font: clamp(2rem, 6vw, 3.2rem)/1 Impact, sans-serif; letter-spacing: .03em; }
+.score { display: flex; gap: 20px; }
+.score b { color: #ffcd48; font-size: 1.35em; }
+.levels { display: flex; flex-wrap: wrap; gap: 8px; }
+.levels button { border: 3px solid var(--level); border-radius: 8px; padding: 7px 14px; background: #17141f; color: #fff; font: bold 1rem "Trebuchet MS", sans-serif; cursor: pointer; }
+.levels button[aria-pressed="true"] { background: var(--level); color: #17121a; }
+.levels button:disabled { border-style: dashed; color: #b7aebd; cursor: not-allowed; }
+.levels button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.top-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
+.open-shop, #shop button { border: 0; border-radius: 8px; padding: 9px 16px; background: #ffcd48; color: #2b1d00; font: bold 1rem "Trebuchet MS", sans-serif; cursor: pointer; }
+#shop button:disabled { background: #57505f; color: #c4bccb; cursor: not-allowed; }
+.open-shop:focus-visible, #shop button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.keypad .finder { grid-column: 1 / -1; background: #27649e; box-shadow: 0 5px #153a5e; font-size: 1.05rem; }
+#shop { width: min(680px, 100% - 24px); margin: auto; padding: 0; border: 4px solid #a98046; border-radius: 14px; background: #29222f; color: #f4ead6; }
+#shop::backdrop { background: #0b0812c9; }
+.shop-inside { padding: 20px; }
+#shop header { align-items: center; margin: 0 0 14px; }
+#shop header b { color: #ffcd48; }
+#shop #close-shop { margin-left: auto; background: #6d6670; color: #fff; }
+#shop h2 { font: 2rem/1 Impact, sans-serif; }
+#shelf { list-style: none; padding: 0; display: grid; gap: 10px; }
+#shelf li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px; border-radius: 10px; background: #3a3143; }
+#shelf div { flex: 1 1 200px; }
+.thing { width: 46px; font-size: 2rem; text-align: center; }
+.swatch { display: block; width: 44px; height: 38px; border: 4px solid; border-radius: 48% 52% 40% 44%; }
+.buys { display: flex; flex-wrap: wrap; gap: 8px; }
+.small { padding-top: 12px; color: #c9bdd0; font-size: .95rem; }
+canvas { display: block; width: 100%; border-radius: 10px; }
+/* What Mustache Rashley is saying, right over his helmet. */
+.scene { position: relative; }
+#bubble { position: absolute; left: 1.2%; bottom: 48%; width: 21.5%; padding: 8px 10px; border-radius: 12px; background: #fff8e6; color: #2b1d00; font-size: .92rem; line-height: 1.25; text-align: center; pointer-events: none; }
+#bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff8e6; border-bottom: 0; }
+@media (max-width: 760px) {
+  #bubble { position: relative; left: auto; bottom: auto; width: auto; margin-top: 12px; font-size: 1rem; }
+  #bubble::after { left: 11%; top: auto; bottom: 100%; border: 8px solid transparent; border-bottom-color: #fff8e6; border-top: 0; }
+}
+#message { min-height: 2.8em; padding: 10px 0; text-align: center; font-size: 1.25rem; font-weight: bold; }
+.tip { padding-bottom: 14px; text-align: center; color: #c9bdd0; font-size: .95rem; }
+.desk { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-content: start; }
+.keypad button { height: 58px; border: 0; border-radius: 8px; background: #6d6670; color: #fff; font: bold 1.6rem "Trebuchet MS", sans-serif; box-shadow: 0 5px #3c3742; cursor: pointer; touch-action: manipulation; }
+.keypad button:active { transform: translateY(4px); box-shadow: 0 1px #3c3742; }
+.keypad button:focus-visible, .back:focus-visible { outline: 3px solid #ffcd48; outline-offset: 2px; }
+.keypad .go { background: #2d9b56; box-shadow: 0 5px #17582f; }
+.keypad button:disabled { opacity: .45; cursor: default; }
+.keypad.is-open button { display: none; }
+.keypad.is-open .go { display: block; grid-column: 1 / -1; height: auto; padding: 16px; }
+.notebook { min-width: 0; background: #f3e5c3; color: #40312a; border-radius: 4px; padding: 12px 18px; height: 320px; overflow-y: auto; }
+h2 { font-size: 1.1rem; }
+#history { padding-left: 2.4em; }
+#history li { padding: 3px 0; }
+#history li span { display: grid; grid-template-columns: repeat(var(--across), minmax(0, 32px)); gap: 5px; }
+#history i { position: relative; min-width: 0; margin: 0; }
+#history i b { position: absolute; top: -4px; right: -4px; min-width: 15px; padding: 0 2px; border-radius: 8px; background: #0c2238; color: #8fd0ff; font-size: .7rem; line-height: 15px; text-align: center; }
+#history li:only-child.none { list-style: none; margin-left: -2.4em; }
+i { display: inline-grid; place-items: center; min-width: 32px; height: 32px; margin-right: 5px; border-radius: 6px; font: bold 1.15rem Arial, sans-serif; }
+.red { background: #c93636; color: #fff; }
+.yellow { background: #f7c92e; color: #362800; }
+.blue { background: #4db4ff; color: #0c2238; }
+.green { background: #23874a; color: #fff; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 26px; list-style: none; padding: 20px 0 0; }
+@media (max-width: 640px) { .desk { grid-template-columns: 1fr; } }
+
+.badges { display: flex; gap: 6px; align-self: center; }
+.title-badge { padding: 5px 10px; border-radius: 6px; background: #ffcd48; color: #2b1d00; font-weight: bold; font-size: 1rem; }
+.title-badge.free { background: #39f07c; color: #06260f; }
+.title-badge[hidden] { display: none; }
+#title-card { width: min(440px, 100% - 24px); margin: auto; padding: 26px 20px; border: 10px solid; border-image: repeating-linear-gradient(135deg, #ffcd48 0 16px, #1c1720 16px 32px) 10; background: #29222f; color: #f4ead6; text-align: center; font-size: 1.1rem; }
+#title-card::backdrop { background: #0b0812c9; }
+#title-card .hat { font-size: 5rem; line-height: 1.2; }
+#title-card h2 { font: 3.6rem/1 Impact, sans-serif; }
+#title-card h2 b { color: #ffcd48; font-weight: inherit; }
+#title-card .fours { display: flex; justify-content: center; gap: 8px; padding: 14px 0; }
+#title-card .fours i { display: block; width: 44px; height: 44px; border-radius: 6px; background: #218346; color: #fff; font: bold 1.5rem/44px "Trebuchet MS", sans-serif; }
+#title-card button { margin-top: 18px; border: 0; border-radius: 8px; padding: 11px 22px; background: #ffcd48; color: #2b1d00; font: bold 1.1rem "Trebuchet MS", sans-serif; cursor: pointer; }
+#title-card button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#title-card.is-free { border-image: linear-gradient(135deg, #39f07c, #4db4ff) 10; }
+#title-card.is-free h2 b { color: #39f07c; }
+#title-card.is-free button { background: #39f07c; }

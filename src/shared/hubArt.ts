@@ -63,10 +63,34 @@ const bigArt: Record<string, [string, string]> = {
     dot(38, 20, 2, gold) + dot(195, 60, 2, pink) + dot(176, 21, 9, gold)
     + move("bob", dot(120, 40, 34, "#488bff") + path("M90 26L110 10L125 14L119 24L106 29L104 44L94 41ZM129 38L150 29L153 43L140 48L130 67L122 53Z", "#54e4a8")
       + line("M88 38C27 82 201 39 151 30", "#fff0bc"))],
+  "guess-the-code": ["#1b2341",
+    dot(24, 16, 7, "#ffefc2") + dot(66, 12, 1.5, ice) + dot(214, 20, 1.5, ice) + dot(190, 9, 1.5, ice)
+    + repeat(3, i => path(`M${176 + i * 18} 68l3 -11h10l3 11Z`, gold)) + repeat(2, i => path(`M${185 + i * 18} 56l3 -11h10l3 11Z`, gold))
+    + path("M58 74L52 42L70 14L108 4L146 10L168 36L164 74Z", "#77747b") + path("M70 14L108 4L146 10L128 16L112 10L94 18Z", "#5f8246")
+    + `<rect x="68" y="24" width="84" height="42" rx="5" fill="#29262e"/>`
+    + ["#ff3b3b", "#ffd52e", "#39f07c", "#ff3b3b"].map((c, i) => dot(81 + i * 19.5, 35, 6, c) + label(81 + i * 19.5, 60, "4709"[i]!, "#ffe9b0", 16)).join("")
+    + box(0, 70, 240, 10, "#3f5a37")],
+  "press-me": ["#fff",
+    dot(206, 18, 11, gold) + repeat(8, i => `<g transform="translate(206 18) rotate(${i * 45})">${box(-2, -19, 4, 5, gold)}</g>`)
+    + `<rect x="91" y="17" width="58" height="56" rx="14" fill="#a8122f"/>`
+    + at(120, 40, move("pulse", `<rect x="-29" y="-29" width="58" height="56" rx="14" fill="#e8264a" stroke="${ink}" stroke-width="2.5"/>`
+      + label(0, 4, "PRESS", "#fff", 13) + line("M-22 -22L-14 -12L-17 -4", ink, 2)))
+    + move("slide", at(46, 34, path("M-20 -5H8Q18 0 8 5H-20Z", "#dfe3ea", ink, 2) + path("M8 -5Q18 0 8 5Z", pink, ink, 2)
+      + path("M-20 -5L-26 -10V10L-20 5Z", pink, ink, 2) + path("M-26 -3L-36 0L-26 3Z", gold)))],
   "pet-the-cat": ["#fff",
     `<image href="${tabby}" x="49" width="142" height="80"/>`
     + at(29, 39, move("pulse", heart), .72)
     + move("bob", label(199, 48, "z", "#735099") + label(217, 32, "Z", "#735099", 24))],
+  "shrink-ray": ["#1d1636",
+    box(0, 64, 240, 16, "#3a3d55")
+    + line("M70 36L158 40", "#4fd8ff", 6) + line("M70 36L158 40", ice, 2)
+    + at(42, 36, path("M-26 -9H18Q24 0 18 9H-26Z", "#cfd6e6", ink, 2)
+      + box(-18, -12, 5, 24, "#4fd8ff") + box(-8, -12, 5, 24, "#4fd8ff")
+      + path("M18 -9L30 -16V16L18 9Z", "#8d96ad", ink, 2) + dot(33, 0, 5, "#4fd8ff")
+      + path("M-14 9L-6 9L-2 28L-12 28Z", "#3d3a52", ink, 2))
+    + at(184, 64, move("pulse", path("M-26 0Q-30 -34 0 -36Q30 -34 26 0Z", "#a9a5b6", ice, 2)
+      + path("M-14 -22Q-6 -30 4 -28", "#e6e2ee", "#e6e2ee", 3)), 1.4)
+    + label(214, 22, "✦", "#ff5fb4", 18)],
   "game-of-elsa": ["#292059", at(120, 41, move("hop", cat)) + label(54, 34, "★", gold, 24) + label(183, 54, "★", pink, 30)],
   "pocket-panic": ["#047257",
     dot(203, 40, 25, gold) + dot(203, 40, 21, ink) + dot(114, 15, 11, pink) + dot(114, 65, 11, pink)

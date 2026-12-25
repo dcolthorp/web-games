@@ -47,6 +47,26 @@ export async function restoreSaveFile(name: string, prefix: string): Promise<voi
   }
 }
 
+/**
+ * Writes the game's saves to the file right now (for a Save button).
+ * Resolves to "file" when the file got it, "browser" when this page only saves
+ * in the browser (not localhost), or "failed" when the file couldn't be written.
+ */
+export async function saveFileNow(name: string, prefix: string): Promise<"file" | "browser" | "failed"> {
+  if (!enabled) return "browser";
+  if (broken) return "failed";
+  try {
+    const res = await fetch(`/api/save/${name}`, {
+      method: "POST",
+      body: JSON.stringify({ keys: collect(prefix) }),
+      headers: { "Content-Type": "application/json" },
+    });
+    return res.ok ? "file" : "failed";
+  } catch {
+    return "failed";
+  }
+}
+
 /** Writes the game's saves to the file every few seconds, and on leaving the page. */
 export function keepSaveFile(name: string, prefix: string): void {
   if (!enabled) return;
@@ -59,7 +79,9 @@ export function keepSaveFile(name: string, prefix: string): void {
     fetch(`/api/save/${name}`, {
       method: "POST",
       body: json,
-      keepalive: true,
+      // Browsers refuse keepalive requests over 64 KB, so a big save goes the
+      // normal way instead of never being written at all.
+      keepalive: new Blob([json]).size < 60_000,
       headers: { "Content-Type": "application/json" },
     }).catch(() => {
       // The server's not there right now; try again next time.

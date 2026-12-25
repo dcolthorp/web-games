@@ -8,7 +8,7 @@ installForceRefreshHotkey();
 // Every game from every hub in one big list. Secret games only show up once
 // you've found them, and the lost ones only once you've been lost.
 
-type Hub = "Games 1" | "Games 2" | "Games 3" | "Games 4" | "Games 5" | "Games 6" | "Games 7" | "Games 8" | "Penelope's Games" | "BIG games" | "Lost";
+type Hub = "Games 1" | "Games 2" | "Games 3" | "Games 4" | "Games 5" | "Games 6" | "Games 7" | "Games 8" | "Games 9" | "Penelope's Games" | "BIG games" | "Lost";
 
 interface BigGame {
   id: string;
@@ -57,6 +57,7 @@ const GAMES: BigGame[] = [
   { id: "cross-your-fingers", name: "Cross Your Fingers", path: "../games5/cross-your-fingers/index.html", hubs: ["Games 5"], blurb: "A new piece of land every time. Hope there's a black coin in it." },
   { id: "double-or-take-it", name: "Double or Take It", path: "../games5/double-or-take-it/index.html", hubs: ["Games 5"], blurb: "Ask people to take it or double it. Shop your way from diamonds down to plain air." },
   { id: "behind-the-door", name: "Behind the Door", path: "../games5/behind-the-door/index.html", hubs: ["Games 5"], blurb: "A hallway of doors. One of them is the way out.", secret: () => flag("games4-kicked-out") },
+  { id: "catcoon", name: "Catcoon", path: "../games/catcoon/index.html", hubs: ["Games 5"], blurb: "Make cats, sell them, give them away, or keep them in your store to earn money.", secret: () => localStorage.getItem("catcoon-save-v1") !== null },
 
   { id: "cat-math", name: "Cat Math", path: "../games/cat-math/index.html", hubs: ["Penelope's Games"], blurb: "Solve cozy math facts, earn coins, and dress up Penelope's cat." },
   { id: "cats-for-kitties", name: "Catch the Kitties!!!", path: "../games/cats-for-kitties/index.html", hubs: ["Penelope's Games"], blurb: "Kitties pop up in the rainbow room. Catch the rare ones for big points!" },
@@ -65,6 +66,8 @@ const GAMES: BigGame[] = [
   { id: "math-with-ollie", name: "Math with Ollie", path: "../games/math-with-ollie/index.html", hubs: ["Penelope's Games"], blurb: "A monster smashed Sunny Village! Help Ollie fix it all up with math." },
   { id: "draw-switch", name: "Drawing Switch", path: "../games/draw-switch/index.html", hubs: ["Penelope's Games"], blurb: "Draw with a friend on another computer. One minute each, then switch!" },
   { id: "things-i-love", name: "Things I Love", path: "../games/things-i-love/index.html", hubs: ["Penelope's Games"], blurb: "Boxes all over the room. Open one and write something you love inside." },
+  { id: "my-cozy-sewing", name: "My Cozy Sewing", path: "../games/my-cozy-sewing/index.html", hubs: ["Penelope's Games"], blurb: "Sew dresses, shoes, scarves, quilts and more in your pink shop, and sell them!" },
+  { id: "make-pixels", name: "Make Pictures", path: "../games/make-pixels/index.html", hubs: ["Penelope's Games"], blurb: "Open the white canvas, pick a color, and put down pixels one at a time." },
 
   { id: "fact-quest", name: "Fact Quest", path: "../games6/fact-quest/index.html", hubs: ["Games 6"], blurb: "Rebuilt from Dad's, with a remainder box for division." },
   { id: "game-factory", name: "Game Factory", path: "../games6/game-factory/index.html", hubs: ["Games 6"], blurb: "Paint sprites, give them rules, and make any game you want." },
@@ -76,9 +79,13 @@ const GAMES: BigGame[] = [
   { id: "end-of-the-world", name: "End of the World", path: "../games7/end-of-the-world/index.html", hubs: ["Games 7"], blurb: "A giant meteor hits in one hour. Dig a bunker big enough for everybody in the world.", secret: () => flag("end-of-the-world-unlocked") },
 
   { id: "pet-the-cat", name: "Pet the Cat", path: "../games8/pet-the-cat/index.html", hubs: ["Games 8"], blurb: "Collect fur to hire Cat Ladies or save up for a breadstick." },
+  { id: "press-me", name: "Press Me", path: "../games8/press-me/index.html", hubs: ["Games 8"], blurb: "Press the button. Then press it more. Grow an upgrade tree that never ends." },
   { id: "simulate-things", name: "Simulate Things", path: "../games8/simulate-things/index.html", hubs: ["Games 8"], blurb: "Name a planet, speed up time and see what survives a random disaster." },
+  { id: "shrink-ray", name: "Shrink Ray", path: "../games8/shrink-ray/index.html", hubs: ["Games 8"], blurb: "Zap things tiny, zap them huge, and shrink yourself to sneak through mouse holes." },
   { id: "game-of-elsa", name: "Stranger Things", path: "../games8/game-of-elsa/index.html", hubs: ["Games 8"], blurb: "Escape the lab as Eleven and find your way through the woods.", secret: () => false },
   { id: "pocket-panic", name: "Pocket Panic", path: "../games8/index.html", hubs: ["Games 8"], blurb: "Bounce past the bumpers and sink the 8 ball in the gold pocket. Can you clear all eight tables?" },
+
+  { id: "guess-the-code", name: "Guess the Code", path: "../games9/guess-the-code/index.html", hubs: ["Games 9"], blurb: "Gold is hiding behind an old rock. No hints, just lights. Guess, guess and guess again." },
 
   { id: "gem-smasher", name: "Gem Smasher", path: "./gem-smasher/index.html", hubs: ["BIG games"], blurb: "Smash the gems in the dark before they fade away!", secret: () => false },
 
@@ -119,6 +126,7 @@ function filterChoices(): { value: Filter; label: string }[] {
     { value: "Games 6", label: "Games 6" },
     { value: "Games 7", label: "Games 7" },
     { value: "Games 8", label: "Games 8" },
+    { value: "Games 9", label: "Games 9" },
     { value: "Penelope's Games", label: "Penelope's Games" },
     { value: "secret", label: "Secret games" },
   ];

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guess the Code</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../index.html">← Games 9</a>
+      <header>
+        <h1>Guess the Code</h1>
+        <div class="badges"><p class="title-badge" id="title-badge" hidden>👷 FOREman</p><p class="title-badge free" id="free-badge" hidden>🔓 FREEman</p></div>
+        <p class="score"><span>Gold <b id="gold">0</b></span><span>Guesses <b id="guesses">0</b></span><span>Best <b id="best">-</b></span></p>
+      </header>
+      <div class="top-row">
+        <div class="levels" id="levels" role="group" aria-label="Difficulty"></div>
+        <button class="open-shop" id="open-shop" type="button">🛒 Shop</button>
+      </div>
+      <div class="scene">
+        <canvas id="view" width="960" height="460" role="img" aria-label="An old rock with a number lock and a light over each number, blocking a secret bunker. Mustache Rashley, an old miner, stands next to it"></canvas>
+        <p id="bubble" aria-live="polite"></p>
+      </div>
+      <p id="message" aria-live="polite"></p>
+      <p class="tip">Misclicked? Click any number on the rock, or use the arrow keys, and type a new one.</p>
+      <div class="desk">
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button data-key="erase" aria-label="Erase">⌫</button><button data-key="0">0</button><button data-key="go" class="go">GO</button>
+          <button data-key="find" class="finder" id="finder"></button>
+        </div>
+        <section class="notebook">
+          <h2>Old guesses</h2>
+          <ol id="history" reversed></ol>
+        </section>
+      </div>
+      <ul class="legend">
+        <li><i class="red">✕</i> wrong number</li>
+        <li><i class="yellow">↔</i> right number, wrong spot</li>
+        <li><i class="blue">2</i> right number, wrong spot, and there are 2 of them</li>
+        <li><i class="green">✓</i> right number, right spot</li>
+      </ul>
+    </main>
+    <dialog id="shop" aria-labelledby="shop-title">
+      <div class="shop-inside">
+        <header><h2 id="shop-title">Gold Shop</h2><p>You have <b id="shop-gold">0</b> gold</p><button id="close-shop" type="button">Close</button></header>
+        <ul id="shelf"></ul>
+        <p class="small">Using a Number Finder still wins the gold, but it won't change your best score.</p>
+      </div>
+    </dialog>
+    <dialog id="title-card" aria-labelledby="title-name">
+      <p class="secret">You found a secret title!</p>
+      <p class="hat" id="title-hat">👷</p>
+      <h2 id="title-name"><b>FORE</b>man</h2>
+      <p class="fours" id="title-count"><i>4</i><i>4</i><i>4</i><i>4</i></p>
+      <p id="title-how">You beat every rock in four guesses.</p>
+      <button id="close-title" type="button">Back to work!</button>
+    </dialog>
+    <script type="module" src="./boot.ts"></script>
+  </body>
+</html>

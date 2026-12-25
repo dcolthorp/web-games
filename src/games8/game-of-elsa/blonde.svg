@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".75">
+      <stop stop-color="#0cbed6"/><stop offset=".5" stop-color="#252352"/><stop offset="1" stop-color="#f8336c"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".92" y2=".4">
+      <stop stop-color="#fff1cc"/><stop offset=".7" stop-color="#ffbd91"/><stop offset="1" stop-color="#ee866f"/>
+    </linearGradient>
+    <linearGradient id="hair" x2="1" y2=".5">
+      <stop stop-color="#42759b"/><stop offset=".3" stop-color="#45344b"/><stop offset=".75" stop-color="#251d35"/><stop offset="1" stop-color="#742e4c"/>
+    </linearGradient>
+    <path id="ear" d="M48 89C19 72 27 127 54 124L50 103Q34 85 40 107"/>
+    <g id="eye">
+      <path fill="#fff8e7" d="M53 95Q68 78 89 99Q71 113 53 95Z"/>
+      <circle cx="73" cy="97" r="10" fill="#713e38" stroke-width="3"/>
+      <circle cx="74" cy="95" r="6" fill="#20182d" stroke="none"/>
+      <circle cx="69" cy="92" r="3.5" fill="white" stroke="none"/>
+      <path d="M50 91L54 95Q67 78 89 99" fill="none" stroke-width="5"/>
+    </g>
+    <path id="brow" d="M51 79Q61 70 74 75L91 81Q91 87 82 85L65 79Z" stroke-width="1.5"/>
+    <path id="lid" d="M55 97Q71 104 86 97" fill="none" stroke-width="5"/>
+    <path id="tuft" d="M63 44l3 -6m6 4 2 -7m7 4 1 -6" stroke="#997284" stroke-width="2" opacity=".62"/>
+  </defs>
+  <g stroke="#553747" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#ebbc73" d="M39 65Q32 120 13 156L72 168H178Q164 114 161 65Z"/>
+    <g fill="#f89d78"><use href="#ear"/><use href="#ear" transform="translate(200) scale(-1 1)"/></g>
+    <path fill="url(#skin)" d="M43 77Q44 21 100 21Q156 21 157 77L153 113Q151 134 115 153Q100 161 85 153Q49 134 47 113Z"/>
+    <path fill="#cf5861" opacity=".42" stroke="none" d="M135 50L155 67L151 113Q145 135 112 152L91 153Q127 141 136 118L128 110L142 108L146 79Z"/>
+    <path fill="#ffe4a2" d="M87 13Q16 6 30 114L16 168L58 155Q36 59 87 37Q138 45 147 95L141 155L182 166Q170 130 170 85Q170 4 87 13Z"/>
+    <path fill="none" stroke="#fff4ce" stroke-width="7" d="M78 24Q29 34 41 127M99 25Q160 28 158 118"/>
+    <path stroke="#ec8571" stroke-width="6" d="M58 114l11 2m62 0 11 -2"/>
+    <g id="open"><use href="#eye"/><use href="#eye" transform="translate(200) scale(-1 1)"/></g>
+    <g id="closed" display="none"><use href="#lid"/><use href="#lid" transform="translate(200) scale(-1 1)"/></g>
+    <g fill="#372437"><use href="#brow"/><use href="#brow" transform="translate(200) scale(-1 1)"/></g>
+    <path fill="none" stroke="#ba5651" stroke-width="3" d="M99 105L95 116L102 118"/>
+    <path fill="#a44150" stroke-width="3" d="M86 134Q100 128 114 134Q100 139 86 134Z"/>
+  </g>
+</svg>

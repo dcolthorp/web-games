@@ -55,6 +55,45 @@ export const chapters = [
       "#############",
     ],
   },
+  {
+    name: "The walk home",
+    story: "Follow the path through the pines to Mike, Dustin, and Lucas on the porch.",
+    map: [
+      "#############",
+      "#############",
+      "########...E#",
+      "########.####",
+      "#S.......####",
+      "#############",
+      "#############",
+      "#############",
+    ],
+  },
+  {
+    name: "The pillow fort",
+    story: "Walk into the pillow fort beside the couch to sit down.",
+    map: [
+      "#############",
+      "#.....T.....#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#...........#",
+      "#.....S.....#",
+      "#############",
+    ],
+  },
+  {
+    name: "The ride to school",
+    story: "Eleven rides on Mike’s bike. Follow Dustin and Lucas to school. Steer up and down to dodge the cones.",
+    map: [
+      "#############",
+      "#.....C....E#",
+      "#S..C...C..E#",
+      "#.C.......CE#",
+      "#############",
+    ],
+  },
 ];
 
 export function newChapter(index: number, stamina = 100, eggos = 0) {
@@ -122,6 +161,13 @@ export function act(game: ReturnType<typeof newChapter>, key: string) {
     game.message = "You stop to catch your breath.";
     return;
   }
+  const ride = tiles.includes("C");
+  if (ride && key === "Space") return;
+  if (key === "Space" && tiles.includes("T")) {
+    if (tiles[position] === "T") game.status = "escaped";
+    else game.message = "Walk to the pillow fort under the lights to sit down.";
+    return;
+  }
   if (key === "Space" && game.diner) {
     if (game.frozen) return;
     game.stamina -= 30;
@@ -142,12 +188,26 @@ export function act(game: ReturnType<typeof newChapter>, key: string) {
     const next = position + delta;
     const tile = tiles[next];
     if (tile === "#") return;
+    if (tile === "C") {
+      game.message = "Cone ahead! Switch lanes to ride around it.";
+      return;
+    }
     if (tile === "G") {
       game.message = "Lift the gate with Space. You need more than 30 stamina.";
       return;
     }
     game.position = next;
     game.message = game.diner ? "Get through the kitchen door and grab the fries." : "Reach the green light.";
+    if (ride) {
+      game.message = "Keep pedaling toward the school crossing!";
+      if (tile === "E") game.status = "escaped";
+      return;
+    }
+    const room = tiles.includes("T");
+    if (room) {
+      game.message = tile === "T" ? "You’re sitting in the fort. Move to get up or press Space to finish."
+        : "Sit in the pillow fort beside the couch.";
+    }
     if (tile === "W" && game.stamina > 0) {
       game.eggos++;
       game.stamina = Math.min(100, game.stamina + 35);
@@ -166,7 +226,7 @@ export function act(game: ReturnType<typeof newChapter>, key: string) {
     game.stamina = 0;
     game.status = "fainted";
     game.message = "Eleven fainted. Rest before you run out of stamina.";
-  } else if (game.stamina <= 30 && game.status === "playing" && !game.frozen) {
+  } else if (game.stamina <= 30 && !tiles.includes("T") && game.status === "playing" && !game.frozen) {
     game.message = "Low stamina! Press R to rest before you faint.";
   }
 }

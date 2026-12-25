@@ -96,10 +96,51 @@ renderGameList();
 // The caution tape under the title is a synthesizer: every stripe is a key.
 // Each finger (or the mouse) holds its own note, so on a phone you can mash as
 // many stripes at once as the screen will count, and slide along to play runs.
-// Minor pentatonic, so any pile of keys pressed together still sounds nice.
-const TAPE_SCALE = [0, 3, 5, 7, 10];
-const TAPE_LOWEST_NOTE = 45; // A2, as a MIDI note number
+// Diatonic notes from D3 upward. Middle C stays on the seventh stripe, and the
+// neighbouring stripes can play the tune hidden in the tape.
+const TAPE_NOTES = [
+  50, 52, 53, 55, 57, 59, 60, 62, 64, 65, 67, 69, 71,
+  72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 89, 91,
+];
+const MIDDLE_C_NOTE = 60; // C4
 const TAPE_KEY_WIDTH = 40;
+const CATCOON_PATH = "../games/catcoon/index.html";
+
+interface OdeNote {
+  keyIndex: number;
+  name: string;
+  beats: 1 | 2;
+}
+
+// Four measures of Ode to Joy, moved so its first note is middle C. The last
+// B is a half note, which completes the fourth measure.
+const ODE_MEASURES: OdeNote[][] = [
+  [
+    { keyIndex: 6, name: "C", beats: 1 },
+    { keyIndex: 6, name: "C", beats: 1 },
+    { keyIndex: 7, name: "D", beats: 1 },
+    { keyIndex: 8, name: "E", beats: 1 },
+  ],
+  [
+    { keyIndex: 8, name: "E", beats: 1 },
+    { keyIndex: 7, name: "D", beats: 1 },
+    { keyIndex: 6, name: "C", beats: 1 },
+    { keyIndex: 5, name: "B", beats: 1 },
+  ],
+  [
+    { keyIndex: 4, name: "A", beats: 1 },
+    { keyIndex: 4, name: "A", beats: 1 },
+    { keyIndex: 5, name: "B", beats: 1 },
+    { keyIndex: 6, name: "C", beats: 1 },
+  ],
+  [
+    { keyIndex: 6, name: "C", beats: 1 },
+    { keyIndex: 5, name: "B", beats: 1 },
+    { keyIndex: 5, name: "B", beats: 2 },
+  ],
+];
+
+const ODE_MELODY = ODE_MEASURES.flat();
 
 interface TapeVoice {
   stop(): void;
@@ -114,6 +155,14 @@ function installCautionTapeSynth(): void {
   const AudioContextClass =
     window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   let engine: { audio: AudioContext; output: AudioNode } | null = null;
+  let tapeClicks = 0;
+  let melodyProgress = 0;
+  let portalOpening = false;
+
+  const sheet = makeOdeSheet();
+  document.querySelector(".games5-hero")?.insertAdjacentElement("afterend", sheet);
+  const sheetNotes = [...sheet.querySelectorAll<HTMLElement>(".ode-note")];
+  const sheetStatus = sheet.querySelector<HTMLElement>(".ode-sheet-status");
 
   // Browsers only allow sound after a tap, so the synth wakes up on the first one.
   function wakeAudio(): { audio: AudioContext; output: AudioNode } | null {
@@ -173,10 +222,12 @@ function installCautionTapeSynth(): void {
     };
   }
 
+  function noteNumber(index: number): number {
+    return TAPE_NOTES[index] ?? TAPE_NOTES[TAPE_NOTES.length - 1] ?? MIDDLE_C_NOTE;
+  }
+
   function noteFrequency(index: number): number {
-    const octave = Math.floor(index / TAPE_SCALE.length);
-    const note = TAPE_LOWEST_NOTE + 12 * octave + (TAPE_SCALE[index % TAPE_SCALE.length] ?? 0);
-    return 440 * 2 ** ((note - 69) / 12);
+    return 440 * 2 ** ((noteNumber(index) - 69) / 12);
   }
 
   const held = new Map<number, { key: HTMLElement; voice: TapeVoice | null }>();
@@ -192,6 +243,7 @@ function installCautionTapeSynth(): void {
         const key = document.createElement("span");
         key.className = "tape-key";
         key.dataset["keyIndex"] = String(index);
+        if (noteNumber(index) === MIDDLE_C_NOTE) key.classList.add("is-middle-c");
         return key;
       })
     );
@@ -203,9 +255,109 @@ function installCautionTapeSynth(): void {
   }
 
   function press(pointerId: number, key: HTMLElement): void {
-    const voice = startVoice(noteFrequency(Number(key.dataset["keyIndex"])));
+    const keyIndex = Number(key.dataset["keyIndex"]);
+    const voice = startVoice(noteFrequency(keyIndex));
     key.classList.add("is-pressed");
     held.set(pointerId, { key, voice });
+    checkOdeNote(keyIndex);
+  }
+
+  function revealOdeSheet(): void {
+    sheet.hidden = false;
+    sheet.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => sheet.classList.add("is-unrolled"));
+    updateOdeSheet();
+  }
+
+  function updateOdeSheet(): void {
+    sheetNotes.forEach((note, index) => {
+      note.classList.toggle("is-played", index < melodyProgress);
+      note.classList.toggle("is-next", index === melodyProgress);
+    });
+    if (sheetStatus) {
+      sheetStatus.textContent = melodyProgress === 0
+        ? "Start on the outlined middle C."
+        : `${melodyProgress} / ${ODE_MELODY.length} notes`;
+    }
+  }
+
+  function checkOdeNote(keyIndex: number): void {
+    if (!sheet.classList.contains("is-unrolled") || portalOpening) return;
+    if (keyIndex === ODE_MELODY[melodyProgress]?.keyIndex) {
+      melodyProgress += 1;
+      updateOdeSheet();
+      if (melodyProgress === ODE_MELODY.length) finishOde();
+      return;
+    }
+
+    melodyProgress = keyIndex === ODE_MELODY[0]?.keyIndex ? 1 : 0;
+    sheet.classList.remove("is-wrong");
+    void sheet.offsetWidth;
+    sheet.classList.add("is-wrong");
+    updateOdeSheet();
+  }
+
+  function finishOde(): void {
+    portalOpening = true;
+    sheet.classList.add("is-complete");
+    if (sheetStatus) sheetStatus.textContent = "ODE TO JOY!";
+    document.body.classList.add("ode-portal-opening");
+    releaseEverything();
+    releaseMusicNotes();
+
+    window.setTimeout(showSteelPortal, 900);
+    window.setTimeout(() => {
+      window.location.href = CATCOON_PATH;
+    }, 5000);
+  }
+
+  function releaseMusicNotes(): void {
+    const notes = document.createElement("div");
+    notes.className = "ode-flying-notes";
+    notes.setAttribute("aria-hidden", "true");
+    notes.innerHTML = Array.from({ length: 32 }, (_, index) => {
+      const symbol = ["♪", "♫", "♩", "♬"][index % 4];
+      const left = 4 + Math.random() * 92;
+      const delay = Math.random() * 0.7;
+      const drift = -90 + Math.random() * 180;
+      return `<span style="--note-left:${left}vw;--note-delay:${delay}s;--note-drift:${drift}px">${symbol}</span>`;
+    }).join("");
+    document.body.appendChild(notes);
+  }
+
+  function showSteelPortal(): void {
+    const portal = document.createElement("main");
+    portal.className = "stainless-portal chrome-portal";
+    portal.setAttribute("aria-label", "A futuristic chrome portal opening a route to Catcoon");
+    const steel = paintBrushedSteel(
+      Math.max(800, Math.min(1800, window.innerWidth)),
+      Math.max(600, Math.min(1200, window.innerHeight))
+    );
+    if (steel) portal.style.backgroundImage = `url(${steel})`;
+    portal.innerHTML = `
+      <div class="chrome-grid" aria-hidden="true"></div>
+      <div class="chrome-corner chrome-corner-tl" aria-hidden="true"></div>
+      <div class="chrome-corner chrome-corner-tr" aria-hidden="true"></div>
+      <div class="chrome-corner chrome-corner-bl" aria-hidden="true"></div>
+      <div class="chrome-corner chrome-corner-br" aria-hidden="true"></div>
+      <div class="chrome-console">
+        <p class="chrome-kicker">FUTURE FACTORY LINK</p>
+        <div class="chrome-rings" aria-hidden="true">
+          <span class="chrome-ring chrome-ring-outer"></span>
+          <span class="chrome-ring chrome-ring-middle"></span>
+          <span class="chrome-ring chrome-ring-inner"></span>
+          <span class="chrome-cat">◉ᴥ◉</span>
+        </div>
+        <h1>CATCOON</h1>
+        <p class="chrome-status">CHROME ROUTE LOCKED</p>
+        <div class="chrome-progress" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="chrome-scanline" aria-hidden="true"></div>
+    `;
+    document.body.className = "games5-hub ode-steel-only";
+    document.body.replaceChildren(portal);
   }
 
   function release(pointerId: number): void {
@@ -228,7 +380,10 @@ function installCautionTapeSynth(): void {
     event.preventDefault();
     tape.setPointerCapture(event.pointerId);
     fingersDown.add(event.pointerId);
+    const shouldRevealSheet = !sheet.classList.contains("is-unrolled") && ++tapeClicks >= 3;
     press(event.pointerId, key);
+    // Let the third tap sound normally, then curl the clue out underneath it.
+    if (shouldRevealSheet) revealOdeSheet();
   });
 
   // Sliding a finger along the tape plays each stripe it crosses.
@@ -258,6 +413,38 @@ function installCautionTapeSynth(): void {
 }
 
 installCautionTapeSynth();
+
+function makeOdeSheet(): HTMLElement {
+  const sheet = document.createElement("section");
+  sheet.className = "ode-sheet";
+  sheet.hidden = true;
+  sheet.setAttribute("aria-hidden", "true");
+  sheet.setAttribute("aria-label", "The first four measures of Ode to Joy, starting on middle C");
+  let noteIndex = 0;
+  sheet.innerHTML = `
+    <div class="ode-sheet-curl" aria-hidden="true"></div>
+    <p class="ode-sheet-kicker">A SONG WAS HIDING IN THE TAPE</p>
+    <h2>Ode to Joy</h2>
+    <div class="ode-staff">
+      ${ODE_MEASURES.map((measure) => `
+        <div class="ode-measure">
+          ${measure.map((note) => {
+            const index = noteIndex++;
+            const pitch = note.keyIndex - 4;
+            return `
+              <span class="ode-note${note.beats === 2 ? " is-half-note" : ""}" data-note-index="${index}" style="--pitch:${pitch};--beats:${note.beats}">
+                <span class="ode-note-head" aria-hidden="true"></span>
+                <span class="ode-note-name">${note.name}</span>
+              </span>
+            `;
+          }).join("")}
+        </div>
+      `).join("")}
+    </div>
+    <p class="ode-sheet-status" aria-live="polite">Start on the outlined middle C.</p>
+  `;
+  return sheet;
+}
 
 // This hub's floor is fragile: every hit cracks it a little more, and one hit
 // too many breaks it clean off the page. It's back in one piece after a reload.
