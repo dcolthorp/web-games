@@ -86,6 +86,7 @@ const GAMES: BigGame[] = [
   { id: "pocket-panic", name: "Pocket Panic", path: "../games8/index.html", hubs: ["Games 8"], blurb: "Bounce past the bumpers and sink the 8 ball in the gold pocket. Can you clear all eight tables?" },
 
   { id: "guess-the-code", name: "Guess the Code", path: "../games9/guess-the-code/index.html", hubs: ["Games 9"], blurb: "Gold is hiding behind an old rock. No hints, just lights. Guess, guess and guess again." },
+  { id: "text-game", name: "Text Game", path: "../games9/text-game/index.html", hubs: ["Games 9"], blurb: "Everything is made out of text. The people, the trees, even the sun. People text you. Pick the best reply and win stars." },
 
   { id: "gem-smasher", name: "Gem Smasher", path: "./gem-smasher/index.html", hubs: ["BIG games"], blurb: "Smash the gems in the dark before they fade away!", secret: () => false },
 

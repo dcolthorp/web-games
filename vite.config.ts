@@ -298,6 +298,7 @@ export default defineConfig({
         games8: resolve(__dirname, "src/games8/index.html"),
         games9: resolve(__dirname, "src/games9/index.html"),
         guessTheCode: resolve(__dirname, "src/games9/guess-the-code/index.html"),
+        textGame: resolve(__dirname, "src/games9/text-game/index.html"),
         makeElements: resolve(__dirname, "src/games7/make-elements/index.html"),
         destroyTheGame: resolve(__dirname, "src/games7/destroy-the-game/index.html"),
         makeFractals: resolve(__dirname, "src/games7/make-fractals/index.html"),

@@ -1,0 +1,85 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #10131f;
+}
+
+#view {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  touch-action: none;
+}
+
+.back {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  font: 700 16px Menlo, Consolas, monospace;
+  color: #8f9bc4;
+  text-decoration: none;
+}
+
+.back:hover,
+.back:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.unseen {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.name {
+  border: 0;
+  padding: 24px;
+  background: #1d2238;
+  font: 700 18px Menlo, Consolas, monospace;
+  color: #ffd75e;
+}
+
+.name::backdrop {
+  background: rgb(16 19 31 / 75%);
+}
+
+.name form {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+.name input {
+  width: 17ch;
+  padding: 8px;
+  border: 0;
+  border-bottom: 3px dashed #8f9bc4;
+  background: #10131f;
+  font: inherit;
+  font-size: 22px;
+  color: #fff;
+  text-align: center;
+}
+
+.name button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #8dffb0;
+  cursor: pointer;
+}
+
+.name button[type="button"] {
+  color: #ff8f8f;
+}
+
+/* The showcase is only the level. */
+.showing :is(.back, .site-settings, .site-credits, .site-message-board) {
+  visibility: hidden;
+}

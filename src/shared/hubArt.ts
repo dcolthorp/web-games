@@ -63,6 +63,10 @@ const bigArt: Record<string, [string, string]> = {
     dot(38, 20, 2, gold) + dot(195, 60, 2, pink) + dot(176, 21, 9, gold)
     + move("bob", dot(120, 40, 34, "#488bff") + path("M90 26L110 10L125 14L119 24L106 29L104 44L94 41ZM129 38L150 29L153 43L140 48L130 67L122 53Z", "#54e4a8")
       + line("M88 38C27 82 201 39 151 30", "#fff0bc"))],
+  "text-game": ["#10131f",
+    label(200, 26, "sun", gold, 18) + label(120, 76, "grass grass grass grass", "#58c77a", 14)
+    + move("bob", label(60, 26, "O", "#fff", 26) + `<g transform="translate(60 39) rotate(90)">${label(0, 9, "=", "#fff", 28)}</g>` + label(60, 62, "| |", "#fff", 14))
+    + move("slide", label(130, 44, "hi!! :)", "#8dffb0", 20))],
   "guess-the-code": ["#1b2341",
     dot(24, 16, 7, "#ffefc2") + dot(66, 12, 1.5, ice) + dot(214, 20, 1.5, ice) + dot(190, 9, 1.5, ice)
     + repeat(3, i => path(`M${176 + i * 18} 68l3 -11h10l3 11Z`, gold)) + repeat(2, i => path(`M${185 + i * 18} 56l3 -11h10l3 11Z`, gold))

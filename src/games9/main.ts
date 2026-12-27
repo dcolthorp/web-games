@@ -21,6 +21,13 @@ const games: Game[] = [
     genre: "Code Cracker",
     blurb: "Gold is hiding behind an old rock. No hints, just lights. Guess, guess and guess again.",
   },
+  {
+    id: "text-game",
+    name: "Text Game",
+    path: "./text-game/index.html",
+    genre: "Only Text",
+    blurb: "Everything is made out of text. The people, the trees, even the sun. People text you. Pick the best reply and win stars.",
+  },
 ];
 
 const list = document.querySelector<HTMLUListElement>("#game-list")!;
