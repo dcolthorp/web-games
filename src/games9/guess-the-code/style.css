@@ -2,7 +2,7 @@
 body { min-height: 100vh; background: linear-gradient(#141d33, #2c2436 60%, #1c1721); color: #f4ead6; font: 17px/1.4 "Trebuchet MS", sans-serif; }
 main { width: min(960px, 100% - 24px); margin: 0 auto; padding: 14px 0 90px; }
 .back { color: #ffcd6b; }
-header { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 36px; margin: 6px 0 12px; }
+header { display: flex; flex-wrap: wrap; align-items: end; gap: 4px 24px; margin: 6px 0 12px; }
 h1 { font: clamp(2rem, 6vw, 3.2rem)/1 Impact, sans-serif; letter-spacing: .03em; }
 .score { display: flex; gap: 20px; }
 .score b { color: #ffcd48; font-size: 1.35em; }
@@ -19,6 +19,11 @@ h1 { font: clamp(2rem, 6vw, 3.2rem)/1 Impact, sans-serif; letter-spacing: .03em;
 .restart:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .open-shop:focus-visible, #shop button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .keypad .finder { grid-column: 1 / -1; background: #27649e; box-shadow: 0 5px #153a5e; font-size: 1.05rem; }
+.keypad .dud { background: #8a3b2c; box-shadow: 0 5px #4f2017; }
+.keypad .sniff { background: #5d5870; box-shadow: 0 5px #35313f; }
+.keypad .bite { background: #94541f; box-shadow: 0 5px #54300f; }
+#shelf .goods.pet { grid-template-columns: 1fr; }
+.keypad .is-dud { background: #3a343e; color: #ff8d8d; text-decoration: line-through 4px; }
 #shop { width: min(680px, 100% - 24px); margin: auto; padding: 0; border: 4px solid #a98046; border-radius: 14px; background: #29222f; color: #f4ead6; }
 #shop::backdrop { background: #0b0812c9; }
 .shop-inside { padding: 20px; }
@@ -26,17 +31,25 @@ h1 { font: clamp(2rem, 6vw, 3.2rem)/1 Impact, sans-serif; letter-spacing: .03em;
 #shop header b { color: #ffcd48; }
 #shop #close-shop { margin-left: auto; background: #6d6670; color: #fff; }
 #shop h2 { font: 2rem/1 Impact, sans-serif; }
-#shelf { list-style: none; padding: 0; display: grid; gap: 10px; }
-#shelf li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px; border-radius: 10px; background: #3a3143; }
-#shelf div { flex: 1 1 200px; }
+#shelf h3 { margin: 18px 0 8px; font-size: 1.2rem; }
+#shelf h4 { font-size: 1rem; }
+#shelf ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+#shelf li { padding: 12px; border-radius: 10px; background: #3a3143; }
+#shelf .helpers li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#shelf .goods { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+#shelf .goods li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+#shelf .goods h4 { flex: 1; }
+#shelf button[aria-pressed="true"] { background: #39d67c; }
+#shelf .helpers div { flex: 1 1 200px; }
 .thing { width: 46px; font-size: 2rem; text-align: center; }
 .swatch { display: block; width: 44px; height: 38px; border: 4px solid; border-radius: 48% 52% 40% 44%; }
+.swatch.mustache { height: 22px; margin: 8px 0; border: 0; border-radius: 50% 50% 60% 60% / 30% 30% 90% 90%; }
 .buys { display: flex; flex-wrap: wrap; gap: 8px; }
 .small { padding-top: 12px; color: #c9bdd0; font-size: .95rem; }
 canvas { display: block; width: 100%; border-radius: 10px; }
 /* What Mustache Rashley is saying, right over his helmet. */
 .scene { position: relative; }
-#bubble { position: absolute; left: 1.2%; bottom: 48%; width: 21.5%; padding: 8px 10px; border-radius: 12px; background: #fff8e6; color: #2b1d00; font-size: .92rem; line-height: 1.25; text-align: center; pointer-events: none; }
+#bubble { position: absolute; left: 1.2%; bottom: 49.5%; width: 21.5%; padding: 8px 10px; border-radius: 12px; background: #fff8e6; color: #2b1d00; font-size: .92rem; line-height: 1.25; text-align: center; pointer-events: none; }
 #bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff8e6; border-bottom: 0; }
 @media (max-width: 760px) {
   #bubble { position: relative; left: auto; bottom: auto; width: auto; margin-top: 12px; font-size: 1rem; }
@@ -53,7 +66,7 @@ canvas { display: block; width: 100%; border-radius: 10px; }
 .keypad button:disabled { opacity: .45; cursor: default; }
 .keypad.is-open button { display: none; }
 .keypad.is-open .go { display: block; grid-column: 1 / -1; height: auto; padding: 16px; }
-.notebook { min-width: 0; background: #f3e5c3; color: #40312a; border-radius: 4px; padding: 12px 18px; height: 320px; overflow-y: auto; }
+.notebook { min-width: 0; background: #f3e5c3; color: #40312a; border-radius: 4px; padding: 12px 18px; min-height: 386px; contain: size; overflow-y: auto; }
 h2 { font-size: 1.1rem; }
 #history { padding-left: 2.4em; }
 #history li { padding: 3px 0; }

@@ -32,6 +32,9 @@
           <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
           <button data-key="erase" aria-label="Erase">⌫</button><button data-key="0">0</button><button data-key="go" class="go">GO</button>
           <button data-key="find" class="finder" id="finder"></button>
+          <button data-key="dud" class="finder dud" id="dud"></button>
+          <button data-key="sniff" class="finder sniff" id="sniff" hidden></button>
+          <button data-key="bite" class="finder bite" id="bite" hidden></button>
         </div>
         <section class="notebook">
           <h2>Old guesses</h2>
@@ -48,8 +51,8 @@
     <dialog id="shop" aria-labelledby="shop-title">
       <div class="shop-inside">
         <header><h2 id="shop-title">Gold Shop</h2><p>You have <b id="shop-gold">0</b> gold</p><button id="close-shop" type="button">Close</button></header>
-        <ul id="shelf"></ul>
-        <p class="small">Using a Number Finder still wins the gold, but it won't change your best score.</p>
+        <div id="shelf"></div>
+        <p class="small">If you use a helper on a rock, you still win the gold, but it won't change your best score.</p>
       </div>
     </dialog>
     <dialog id="title-card" aria-labelledby="title-name">
