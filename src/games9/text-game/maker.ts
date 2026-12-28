@@ -1,5 +1,5 @@
 import { drawPieces, FLOOR, playMine, showMine, stillWins, STYLES, watchMine, type Tape, type Win } from "./dash";
-import { ceilingOf, FINE_TICK, fromSpots, PORTALS, SIZES, UNIT, type Level, type Mode, type Spot } from "./level";
+import { ceilingOf, FAST, FINE_TICK, fromSpots, PORTALS, SIZES, UNIT, type Level, type Mode, type Spot } from "./level";
 import { rehearse, type Rehearsal } from "./robot";
 
 // The level maker. You get it by beating The Challenge. xaM promised.
@@ -34,9 +34,9 @@ const LONGEST = 600;
 /** How far apart things can go. A square is 10 units by 10 units. */
 const SPACINGS: [name: string, size: number][] = [["FULL", 1], ["HALF", 1 / 2], ["UNIT", 1 / 10]];
 const TOOLS: [kind: string, label: string][] = [["#", "##"], ["/", "/#"], ["\\", "#\\"], ["<", "#/"], [">", "\\#"], ["^", "/\\"], ["v", "\\/"], ["o", "(o)"], ["O", "(@)"], ["Q", "(^)"], ["_", "[_]"], ["", "ERASE"]];
-const MODES: [kind: string, name: string][] = [...Object.entries(PORTALS), ["x", "mini"], ["X", "BIG"]];
-/** Anything you fly through: a new mode or a new size. */
-const isPortal = (kind: string): boolean => !!PORTALS[kind] || !!SIZES[kind];
+const MODES: [kind: string, name: string][] = [...Object.entries(PORTALS), ["x", "mini"], ["X", "BIG"], ["F", "240"], ["T", "1000"]];
+/** Anything you fly through: a new mode, a new size, or a faster FPS. */
+const isPortal = (kind: string): boolean => !!PORTALS[kind] || !!SIZES[kind] || !!FAST[kind];
 
 export const maker = {
   on: false,

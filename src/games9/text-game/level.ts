@@ -431,6 +431,9 @@ export const PORTALS: Record<string, Mode> = { C: "cube", S: "ship", B: "ball", 
 /** Portals that change how big you are. */
 export const SIZES: Record<string, number> = { x: 0.6, X: 1 };
 
+/** Portals that chop time up finer, so frame perfects get tighter: 240 FPS, and 1000 FPS (Oscar's idea). */
+export const FAST: Record<string, number> = { F: 240, T: 1000 };
+
 /** How high the ceiling is. Cubes and robots don't have one. */
 export function ceilingOf(mode: Mode): number {
   if (mode === "cube" || mode === "robot") return Infinity;
@@ -496,6 +499,8 @@ export const LEVELS: Record<LevelName, Level> = {
 /** y is how high the bottom of the cube is. The floor is 0. */
 export interface Runner {
   level: Level;
+  /** How long one tick is. A 240 or 1000 FPS portal makes it shorter. */
+  tick: number;
   x: number;
   y: number;
   vy: number;
@@ -524,7 +529,7 @@ export interface Runner {
 }
 
 export function newRunner(level: Level): Runner {
-  return { level, x: 0, y: 0, vy: 0, ground: true, mode: "cube", size: 1, pull: 1, slope: 0, boost: 0, lift: 0, slam: false, orbs: [], pressed: false, used: null, dead: false, won: false };
+  return { level, tick: level.tick, x: 0, y: 0, vy: 0, ground: true, mode: "cube", size: 1, pull: 1, slope: 0, boost: 0, lift: 0, slam: false, orbs: [], pressed: false, used: null, dead: false, won: false };
 }
 
 const MINI_HOP = 0.8;
@@ -536,7 +541,7 @@ const thinOf = (size: number): number => (size < 1 ? 2 : 6);
 /** Moves one tick. Always the same size of tick, so the level always plays the same. */
 export function step(run: Runner, held: boolean): void {
   const before = run.y;
-  const { tick } = run.level;
+  const { tick } = run;
   run.x += run.level.speed * tick;
   if (run.pressed) useOrb(run);
   if (run.slam && slamming(run)) run.vy = -run.pull * SLAM;
@@ -585,7 +590,7 @@ function move(run: Runner, held: boolean): void {
 
 function drive(run: Runner, held: boolean): void {
   const press = run.pressed;
-  const { tick } = run.level;
+  const { tick } = run;
   const mini = run.size < 1;
   // Mini jumps are smaller and quicker, and a mini ship turns faster.
   const hop = mini ? MINI_HOP : 1;
@@ -808,6 +813,8 @@ function touch(run: Runner, piece: Piece, before: number): void {
     run.pull = 1;
     run.boost = 0;
     run.pressed = false;
+  } else if (FAST[kind]) {
+    if (away < 10) run.tick = 1 / FAST[kind]!;
   } else if (away < 10 && SIZES[kind] && size !== SIZES[kind]) {
     // Your feet stay where they are. Flying things shrink around their middle.
     const extra = UNIT * (size - SIZES[kind]!);

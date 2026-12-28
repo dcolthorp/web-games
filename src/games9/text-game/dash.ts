@@ -1,4 +1,4 @@
-import { ceilingOf, LEVELS, newRunner, PORTALS, SIZES, SLOPES, step, UNIT, type Level, type LevelName, type Mode, type Runner } from "./level";
+import { ceilingOf, FAST, LEVELS, newRunner, PORTALS, SIZES, SLOPES, step, UNIT, type Level, type LevelName, type Mode, type Runner } from "./level";
 
 // Totally Not Geometry Dash: Max's level, drawn with nothing but text.
 
@@ -59,6 +59,8 @@ export const recording = (): Tape => tape;
 let modeTime = 99;
 /** You just got mini or big, instead of a new mode. */
 let sizeNews = false;
+/** Seconds since you went through a 240 or 1000 FPS portal. */
+let fastTime = 99;
 /** How big you look. It shrinks and grows smoothly. */
 let look = 1;
 
@@ -76,6 +78,7 @@ const PORTAL_COLORS: Record<Mode, string> = {
   cube: "#8dffb0", ship: "#ff9fd0", ball: "#ff7f7f", ufo: "#ffb35c",
   wave: "#7fe0ff", robot: "#ffffff", spider: "#c9a0ff", swing: "#ffd75e",
 };
+const FAST_COLORS: Record<string, string> = { F: "#ff4d4d", T: "#ff1f8f" };
 const SIZE_COLORS: Record<string, string> = { x: "#ff6fdc", X: "#7dff5c" };
 let leave: (won: boolean) => void = () => {};
 let keep: () => void = () => {};
@@ -96,6 +99,7 @@ function restart(): void {
   extra = 0;
   turn = 0;
   modeTime = 99;
+  fastTime = 99;
   look = 1;
   showTime = 0;
   startMusic();
@@ -251,9 +255,11 @@ export function updateDash(dt: number, now: number): void {
   }
   extra += dt;
   modeTime += dt;
+  fastTime += dt;
   const { mode, size } = run;
-  const { tick: small } = run.level;
-  while (extra >= small && !run.dead && !run.won) {
+  const slow = run.tick;
+  while (extra >= run.tick && !run.dead && !run.won) {
+    const small = run.tick;
     if (dash.watching) {
       for (; played < tape.length && tape[played]![0] <= tick; played++) dash.held = run.pressed = tape[played]![1] === 1;
     } else usePresses(now - (extra - small) * 1000);
@@ -261,6 +267,7 @@ export function updateDash(dt: number, now: number): void {
     tick++;
     extra -= small;
   }
+  if (run.tick !== slow) fastTime = 0;
   look += (run.size - look) * Math.min(1, dt * 16);
   if (run.size !== size) {
     modeTime = 0;
@@ -318,6 +325,9 @@ export function drawPieces(glyph: Glyph, level: Level, camera: number, width: nu
       const mini = SIZES[piece.kind]! < 1;
       for (let i = 0; i < 5; i++) glyph(")", x, y - 70 + i * 36, mini ? 26 : 58, SIZE_COLORS[piece.kind]!);
       glyph(mini ? "mini" : "BIG", x, y - 104, mini ? 13 : 22, SIZE_COLORS[piece.kind]!);
+    } else if (FAST[piece.kind]) {
+      for (let i = 0; i < 5; i++) glyph("|", x, y - 70 + i * 36, 40, FAST_COLORS[piece.kind]!);
+      glyph(`${FAST[piece.kind]} FPS`, x, y - 104, 18 + beat * 3, FAST_COLORS[piece.kind]!);
     } else {
       const mode = PORTALS[piece.kind];
       if (!mode) continue;
@@ -365,6 +375,10 @@ export function drawDash(glyph: Glyph, width: number): void {
   if (modeTime < 2.2 && !dash.showing && !run.dead && !run.won && !dash.paused) {
     const [words, tint] = !sizeNews ? [HOW[run.mode], PORTAL_COLORS[run.mode]] : run.size < 1 ? [run.mode === "wave" ? "mini wave! you zigzag twice as steep" : "mini! you're tiny now", SIZE_COLORS["x"]!] : ["BIG! back to normal", SIZE_COLORS["X"]!];
     glyph(words, width / 2, 255, Math.min(24, width / 24), tint);
+  }
+  if (fastTime < 2.2 && !dash.showing && !run.dead && !run.won && !dash.paused) {
+    const fps = Math.round(1 / run.tick);
+    glyph(fps > 240 ? `${fps} FPS! good luck. you need it` : `${fps} FPS! every click is twice as tight`, width / 2, 225, Math.min(24, width / 24), fps > 240 ? FAST_COLORS["T"]! : FAST_COLORS["F"]!);
   }
 
   const y = GROUND - run.y - (UNIT * run.size) / 2;
